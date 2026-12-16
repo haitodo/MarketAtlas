@@ -1,0 +1,102 @@
+.ml-parallel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-color: #415568 transparent;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.ml-parallel-inner {
+  position: relative;
+  height: 100%;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ml-parallel-inner > canvas,
+.ml-parallel-inner > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ml-parallel-zone { touch-action: none; cursor: ns-resize; }
+.ml-parallel-zone:hover { fill: #4edac414; }
+.ml-parallel-handle:focus-visible rect { stroke: #ffffff; stroke-width: 1.5; }
+.ml-parallel-labels {
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  color: #8fa2b6;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+.ml-parallel-heading,
+.ml-parallel-labels span,
+.ml-parallel-tip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ml-parallel-heading {
+  color: #dce5ee;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 18px;
+  pointer-events: auto;
+}
+.ml-parallel-heading.is-compact {
+  font-size: 11px;
+  letter-spacing: -.025em;
+}
+.ml-parallel-heading small {
+  color: #8fa2b6;
+  font-size: 10px;
+  font-weight: 400;
+  padding-left: 4px;
+}
+.ml-parallel-labels.is-filtered,
+.ml-parallel-labels.is-filtered .ml-parallel-heading { color: #4edac4; }
+.ml-parallel-upper,
+.ml-parallel-lower {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.ml-parallel-upper { top: 18px; }
+.ml-parallel-lower { bottom: 1px; }
+.ml-parallel-value,
+.ml-parallel-tip {
+  position: absolute;
+  transform: translateX(-50%);
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.ml-parallel-value {
+  left: 50%;
+  padding: 1px 5px;
+  color: #9affea;
+  background: #102431f2;
+  font-weight: 600;
+}
+.ml-parallel-tip {
+  max-width: 160px;
+  padding: 4px 9px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  background: #182a3b;
+  border: 1px solid #456578;
+  color: #e7f5fa;
+  box-shadow: 0 3px 14px #0004;
+}

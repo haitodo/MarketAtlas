@@ -1,0 +1,34 @@
+{
+  "customers_panel.csv": {
+    "sha256": "6d1310cb329dbffef82069f682efe831e51c006ce0fd7732110f6a0c9959a477",
+    "url": "https://raw.githubusercontent.com/GerritPro/edgar-supply-chain/f4bb885c3b473553a806410329c00383db402880/data/history/customers_panel.csv"
+  },
+  "reports_panel.csv": {
+    "sha256": "3d0d090a47c4dc830cccdffccc6433ea248f684a58e7b27e57b2f94cfc113697",
+    "url": "https://raw.githubusercontent.com/GerritPro/edgar-supply-chain/f4bb885c3b473553a806410329c00383db402880/data/history/reports_panel.csv"
+  },
+  "ai.parquet": {
+    "sha256": "04e7b2d48c3fc0188c99b2c7060025d93384788133c4bc205d6e1d7f23688b64",
+    "url": "https://huggingface.co/datasets/sarahcen/ai-supply-chain/resolve/379876fd89037ec292d44d06b758c0784cea9afa/data/gsearch_relationship_results.parquet"
+  },
+  "sam2026-07-31.csv": {
+    "sha256": "ef295398d36e2b0bc0b1c23ea8cc4e7abb4b6efebdabd72695f5c9497d8f4cfd",
+    "url": "https://huggingface.co/datasets/SAMPOQ/supply-chain-10k/resolve/d13f34aa6912805b59f27cec0c1c29d05e2b3814/sampoq-supply-chain-2026-07-31.csv"
+  },
+  "sam2026-08-31.csv": {
+    "sha256": "9e6cc8cf0aca75063164dfeb632d3cad10209d26df2d273835c927b7a40be70a",
+    "url": "https://huggingface.co/datasets/SAMPOQ/supply-chain-10k/resolve/d13f34aa6912805b59f27cec0c1c29d05e2b3814/sampoq-supply-chain-2026-08-31.csv"
+  },
+  "sam2026-09-30.csv": {
+    "sha256": "573996e54aecb2f4bd908b49bfe581f4a9acd58c941c0037da238485dddf54b6",
+    "url": "https://huggingface.co/datasets/SAMPOQ/supply-chain-10k/resolve/d13f34aa6912805b59f27cec0c1c29d05e2b3814/sampoq-supply-chain-2026-09-30.csv"
+  },
+  "sam2026-10-31.csv": {
+    "sha256": "9b9aa9908c99f5eebf2ca17119a1e065f1cdeeea734bfcd28ff8875fe02bd588",
+    "url": "https://huggingface.co/datasets/SAMPOQ/supply-chain-10k/resolve/d13f34aa6912805b59f27cec0c1c29d05e2b3814/sampoq-supply-chain-2026-10-31.csv"
+  },
+  "sam2026-11-30.csv": {
+    "sha256": "cbd876fd73a9f3faaecaaa96f0dc0c7f18836221fb9220457f52b529e8ea03b2",
+    "url": "https://huggingface.co/datasets/SAMPOQ/supply-chain-10k/resolve/d13f34aa6912805b59f27cec0c1c29d05e2b3814/sampoq-supply-chain-2026-11-30.csv"
+  }
+}

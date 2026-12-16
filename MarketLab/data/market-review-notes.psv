@@ -1,0 +1,59 @@
+UPST|数値報告|000027|91% of Upstart-powered loans|2025年の融資件数の91%を完全自動化。2020年12月の上場時は約70%。手作業の削減に機械学習、製品、エンジニアリングの改善が寄与したと説明。|自動化率の比較は上場時が基準。単年の人件費削減率やAI単独の寄与率は不明。延滞債権の回収は通常外注しており、新たな外注化とは断定できない。|外注|Borrower payment collections for loans
+HUBS|定性報告|046646|Employee-related costs decreased as a result of improved resource|顧客の問い合わせ解決にAIを使い、人員配置の見直しと合わせて人件費の減少に寄与したと説明。|別の専門サービス部門では導入支援をパートナーに任せ、外部費用が増え人件費が減った。AI寄与分は未分離。|外注|Solutions Partners to deliver
+DLO|数値報告|000110|AI-driven automation delivered productivity gains|AI自動化の効果を常勤換算93人相当と報告。加盟店サポートは25%少ない人員で54%多い件数を処理し、応答時間は約66%短縮。|常勤換算は効果の換算値。実際の解雇数を意味しない。別資料で委託先の活用も説明。|外注|
+TTAM|社内導入|000047|We have adopted AI/ML technologies|工場稼働、製品品質、保守費やエネルギー効率の改善を目的にAI・機械学習を導入。|削減工数や営業利益への寄与額は未確認。||
+BRLT|計画・検討|018794|We are building and improving machine learning|仮想試着などで使う機械学習モデルを開発・改良中。|運営効率の向上は目標として記載。利益への貢献は未確認。||
+KSS|社内導入|115982|We continue to incorporate artificial intelligence|生成AIや機械学習を自社の業務と顧客体験に組み込んでいると説明。|AIによる費用減や売上の押し上げ額を特定できず。||
+FLEX|社内導入|000012|We are incorporating AI solutions|製造、設計・エンジニアリング、社内プロセスにAIを組み込み。|人員再編や買収も要確認。導入効果の金額は未確認。||
+DAN|社内導入|006076|We currently incorporate AI-powered|生産工程や一部管理業務でAIツールを利用。|売却や人員再編との切り分けが必要。||
+INGM|AI関連売上|013588|net sales of advanced solutions offerings increased by 10%|サーバー・ストレージが伸び、先進ソリューションの売上は10%増加。AI向け製品の成長に言及。|AI向け製品は低採算と説明。CloudBlueの売却もあり、増収と利益率を別々に見る。|売却・分離|divestiture of CloudBlue
+TASK|社内導入|000012|In combination with well-trained|従業員のスキル、業務自動化、データ分析、生成AIを組み合わせて効率化に活用。|生成AI単独の利益寄与額は未確認。||
+EVER|計画・検討|063953|Our team has been effectively managing costs|コア業務を自動化し、AI機能等への投資を継続。|コスト管理への貢献は自動化全体についての説明で、AI単独の実績は未確認。||
+SEZL|数値報告|000132|Support AutoQA|8月の決算資料では苦情への応答がAIにより50%速くなり、サポート案件の98%を自動採点したと説明。|従業員数は地域や雇用形態で範囲が異なる。自動採点率は自動解決率とは異なる。|集計範囲|
+NWG|数値報告|016245|AI has reduced complaints handling time|苦情処理を1件あたり約19分短縮し、2025年に22,000時間超相当の削減と報告。|個別工程での効果。全社利益への転換額は未確認。||
+TBBK|数値報告|051050|Project Beacon AI-enabled|金融犯罪対策のAI自動化で調査担当者の生産性が2倍になり、計画した費用削減のペースに達したと報告。|対象部門の生産性。金融業の営業利益や売上倍率は比較できない場合がある。||
+CHRW|定性報告|000005|evergreen productivity improvements|Lean AI戦略による継続的な生産性の改善を報告。|市場シェア、売上管理、調達コストの優位性も同時に挙げている。||
+LBRT|数値報告|000003|Leveraging Liberty developed AI|自社のAI資産最適化ソフトと技術移行の組み合わせで、作業量当たりの保守費を約14%削減。|技術移行も同時に実施しており、AI単独の削減額は未確認。||
+WCC|計画・検討|000004|The centerpiece of our new tech stack|社内データ基盤を使ってAIによる業務改善に取り組む。|目的の記載。改善の実績値を確認できず。||
+NICE|AI関連売上|000567|Our strong cloud revenue growth|クラウド増収へのAI商材の寄与に言及。|大企業向け販売や海外市場の貢献と買収も含めて確認。||
+IBEX|社内導入|000025|Our proprietary internal solutions|従業員の生産性とサービス品質の向上を目的に独自の社内AIを活用。|生産性向上は目的の記載で、削減額は未確認。||
+EGHT|AI関連売上|000041|Usage revenue increased by 56%|2026年度の従量課金収入は56%増。通信APIとAIによる対話の活用拡大が背景と説明。|APIとAIの効果は分離できず。社内のAI活用も進めている。||
+DOX|言及のみ|036120|our first quarter profitability improved|社内効率の改善と生成AI投資の拡大に言及。|効率改善の原因が生成AIであるとは判断できない。||
+BLKB|社内導入|000016|We also continued to apply AI internally|開発、マーケティング、顧客支援、間接部門の効率化にAIを使い続けていると説明。|効率化の金額や工数は未確認。||
+LZ|製品・顧客|000012|We are investing in and integrating AI tools|顧客向けの業務フロー、意思決定、コンテンツの各機能にAIを導入。|顧客が得る便益と提供企業の利益を区別する必要がある。||
+SNX|社内導入|003598|We currently incorporate AI technology|一部の製品と自社業務にAIを導入。|活用の範囲と削減効果の金額は未確認。||
+TEL|AI関連売上|086509|Our organic net sales increased 34.0%|2026年度第3四半期にデジタルデータネットワークの既存事業売上が34%増。会社はAI用途の伸びを主因として説明。|特定部門の売上の説明。全社の利益寄与率は未確認。||
+ARW|AI関連売上|056650|The increase in Global Components sales|部品事業の増収要因として、市況の強さとAI関連需要の拡大を挙げている。|流通業は利益率が低く、売上倍率だけでは割安と判断しにくい。市場全体の回復も寄与。||
+DIOD|AI関連売上|212380|For the three months ended March 31, 2026, net sales grew|2026年第1四半期の売上は前年比22.1%増。AIサーバー向け用途などで需要の回復に言及。|自動車・産業用途を含む複数分野の効果。AI向け単独の金額は未確認。||
+ZKH|数値報告|031639|In 2025, the AI Smart Workbench|AI業務システムが2025年に52万件超の操作を自動実行。顧客対応と調達の生産性は前年比で約45%と約50%改善したと発表。|部門単位の生産性であり、全社の利益率や人員の増減とは分けて確認する。||
+KLAR|数値報告|000007|over 850 full-time agents|AIアシスタントはフルタイム担当者850人超に相当する業務を担い、2025年の費用削減額は会社推計で約5,900万ドル。|人員換算の基準はチャット・電話件数の変化。雇用の実減人数や純利益への影響とは異なる。||
+PUBM|定性報告|000008|40% of new code from engineering|2025年下期は新規コードの40%超をAIが作成し、生産性と市場投入までのスピードが改善したと説明。|40%は生成コードの構成比。生産性の改善幅を表していない。||
+RNG|社内導入|000021|disciplined headcount management|人員管理や経営効率向上の施策の一つとして、社内AI利用の拡大を挙げている。|海外委託と外注の拡大、取引業者の集約も同時進行。|外注|expanded use of offshore and outsourced service providers
+XYZ|計画・検討|076557|workforce by over 40%|組織規模を縮小しAI自動化で速度を高める方針を表明。|人員を40%超削減するとの発表。削減自体からAIの実現効果は算出できない。|人員再編|workforce by over 40%
+CHRD|社内導入|000004|In 2025, Chord scaled AI-driven|ロッドリフト採用井の約99%に機械学習を展開。|99%は適用範囲。他の設備の交換期間や故障率の改善とは区別。||
+MELI|数値報告|000014|productivity KPIs are growing|AI投資の成果として、テクノロジー部門で生産性指標の伸びが人員増加率の7〜10倍と説明。2026年1〜3月の人数は前年同期比8%増。|採用の時期も影響。会社独自の生産性指標で、売上や営業利益の増加率ではない。||
+MNY|数値報告|049716|Our AI automation now touches|2025年12月に顧客照会の47%を人手を介さずAIで解決したと発表。|AIが処理に関与した割合と完全に解決した割合を区別。会社全体が黒字とは限らない。||
+FRGT|数値報告|023206|During 2025, automation enabled by these AI capabilities|AI自動化によって顧客サービス水準を維持しながら人員を約34%減らせたと説明。|人員削減効果があっても全社の営業損益を確認する必要がある。|人員再編|reduce total headcount by approximately
+SYY|計画・検討|002526|Introducing $500 Million Annualized Efficiency|AIを使う年換算5億ドル規模の効率化プログラムを発表。|複数年に及ぶ目標。既に実現した費用削減額とは区別。||
+GEMI|社内導入|000023|AI is used in more than 40%|本番コード変更の40%超でAIを利用していると説明。|利用率の実績で、工数や費用の削減幅は不明。将来の目標は含めない。||
+LUV|定性報告|000004|Generative AI copy testing|生成AIで広告文をテストし、マーケティング施策当たりの売上増加に寄与したと説明。|広告効率に関する記述。全社利益は運賃、輸送量や人員施策などの影響も受ける。||
+ON|AI関連売上|018868|AI data center revenue more than doubled|複数の半導体企業と大規模クラウド事業者で採用が広がり、AIデータセンター向け収益が前年の2倍を超えたと発表。|AI関連は事業の一部。製造拠点の再編も比較に影響し得る。||
+SMCI|AI関連売上|000014|increased sales for AI GPU related products|AI向けGPU関連製品の売上高が前年同期比で約51.6億ドル、150.5%増えたと説明。|単価の高いサーバーの構成比上昇にも言及。売上の伸びと粗利・キャッシュの獲得を区別する。||
+QNST|AI関連売上|211965|strong growth in revenue from AI media|GoogleやOpenAIの広告基盤など、AI関連メディアからの収益の強い伸びを報告。|該当チャネルの売上構成比と利益寄与額は不明。||
+TSSI|AI関連売上|004536|We delivered strong growth in our higher margin|システム統合事業の第1四半期売上が前年同期比88%増。特にAI関連の伸びが大きいと説明。|88%は当該事業全体の伸びで、AIだけの増加率ではない。||
+ORCL|AI関連売上|265848|The large increases in Oracle|AIの学習・推論向けクラウドの需要が売上と残存履行義務の増加を牽引したと説明。|残存履行義務は将来の収入を含む。設備投資負担と再編費用も確認する。||
+DELL|AI関連売上|000030|The increase in ISG net revenue was primarily driven by growth in our AI|インフラ部門の増収を主にAI向けサーバーが牽引したと説明。|従来型サーバー、ネットワークやストレージも寄与。製品構成による採算の差に注意。||
+HPE|製品・顧客|000080|Net revenue of $12.2 billion represented|クラウド・AI部門の平均単価上昇と、合併によるネットワーク部門の増収を説明。|AI需要だけの売上効果は分離困難。|買収・統合|higher revenue in the Networking segment from the Merger
+SANM|製品・顧客|000048|acquisition of ZT Systems that contributed|AI向けの製造体制を拡大。ZT Systems買収に伴う売上の伸びを報告。|買収が約50億ドルの売上に寄与。既存事業の自然成長として扱わない。|買収・統合|acquisition of ZT Systems that contributed
+CRWV|AI需要|000429|Revenue Backlog: $104.2 billion|企業とAI関連顧客への分散で受注残が前年同期比246%伸びたと説明。|受注残は未実現売上を含む。利益や入金を確定できない。||
+PATH|製品・顧客|000037|embedding AI agents and end-to-end|顧客がAIエージェントにより業務効率や処理費用を改善する用途を紹介。|導入先の効率化と、提供者自身の利益改善を区別。||
+NIQ|定性報告|012571|Embedded AI across engineering|技術開発、データ運用、営業、管理部門でAIを使い、生産性向上とサービス提供コストの低下に寄与したと報告。|現金支出ベースのデータ費用は2025年の売上比15%だが、AIが何ポイント下げたかは非開示。|人員再編|In February 2026, the Company approved an incremental cost
+AMKR|AI関連売上|000014|The computing end market increased 16%|2025年のコンピューティング向け売上は前年比16%増。会社はAI関連PCとネットワーク機器の強さを主因に挙げた。|同社は受託側。顧客の委託増とAI機器の需要増は同時に起こり得る。AI単独の金額は不明。||Korean severance plan to a defined contribution plan
+KLIC|AI関連売上|000040|Ball Bonding Equipment net revenue increased by|2026年度のボールボンディング装置売上は4億7,500万ドル増。AI導入とデータセンター建設に伴う能力増強が販売数量を押し上げたと説明。|装置の増収全額をAIに帰属できない。他装置では不利な製品構成による粗利率低下も開示。|人員再編|The accrued costs amounting to $1.2 million
+BW|AI関連売上|000030|The increase is primarily driven by an increase in large project volume|2026年1〜3月の増収6,580万ドルの主因は大型案件の増加。背景としてAI、データセンター、経済成長による電力需要増を挙げた。|大型案件のうちBase Electronが3,100万ドル。間接的な電力需要であり、AI向けの売上金額の内訳は不明。|売却・分離|recorded an additional gain of $3.5 million
+AMBR|定性報告|106504|cost savings from AI-enhanced process optimization|2026年上期の費用増をAIによる工程の最適化で一部相殺したと開示。|2025年通期の急増収より後の実績であり、当該通期のAI効果としては扱えない。|集計範囲|consolidated since March 12, 2025
+CINT|AI関連売上|002933|Revenue reached US$136.6 million in 1Q26|2026年1〜3月の売上は前年同期比23.2%増、為替一定で15.5%増。AI導入と幅広い需要が寄与したと説明。|比較可能な2025年通期より後の開示。2025年の従業員関連費減少には2024年の組織再編も影響。|人員再編|
+CRM|AI需要|000187|Agentforce ARR exceeded|Agentforceの年間経常収益（ARR）は15億ドル超、前年比240%超の成長。ただし集計対象にSlackbot等が加わった。|ARRは契約ベースの年換算指標。買収による売上増もあり、この数値だけでは会計上の増収寄与を確定できない。|集計範囲|Effective Q2 FY27, Agentforce ARR includes
+UIS|社内導入|069244|Agentic AI and automation are displacing|AIエージェントと自動化による手作業の代替、単位費用の低下に言及。将来の粗利率の説明に含まれるため実績への寄与額は保留。|2026年4〜6月に人員削減費用を計上。英国の業務委託関連の合弁取引も粗利率に寄与した。|人員再編|
+SNAP|AI需要|000024|Lens+ contributing to higher subscription ARPU|AI機能を含むLens+が加入者当たりの売上と粗利率の向上に寄与したと報告。|限定レンズも含む製品で、全社のAI由来の増収は未分離。2026年4月に正社員約16%の削減計画を公表。|人員再編|
+JBL|AI需要|063890|Our teams supported significant growth in AI infrastructure|AIインフラの成長を支えたと決算発表で言及。|他市場の好調や能力増強を併記。この記載から自社のAI関連売上の伸びや利益寄与は切り分けられない。||

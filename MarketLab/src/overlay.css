@@ -1,0 +1,37 @@
+.ov{min-width:0;padding:16px 20px 12px;display:flex;flex-direction:column;background:#101a26;gap:13px}
+.ov-top,.ov-options,.ov-read,.ov-top label{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ov-top label,.ov-top small,.ov-help{font-size:12px;color:#a1b4c7}
+.ov-top label{gap:6px}
+.ov-top select{height:27px}
+.ov-options{gap:7px}
+.ov-options button{color:#95a8ba;gap:7px;border:1px solid #314151;border-radius:6px;padding:4px 10px;font-size:12px}
+.ov-options button i{height:9px;width:9px;border-radius:50%;border:1px solid currentColor}
+.ov-options button[aria-pressed=true] i{background:currentColor}
+.ov-options .ov-log{margin-left:auto}
+.ov-options .ov-log[aria-pressed=true]{color:#f4bd78;background:#f4bd7810;border-color:#f4bd7866}
+.ov-options button:not(:disabled):hover{filter:brightness(1.22)}
+.ov-note{font-size:12px;color:#f7c680}
+.ov-view{min-width:0;overflow:hidden;flex:1;display:flex;flex-direction:column;border-top:1px solid #283849;padding-top:12px}
+.ov-read{gap:9px 24px;align-items:flex-start}
+.ov-read>div{display:grid;gap:1px}
+.ov-read>div:first-child{color:#d7e2ee}
+.ov-read>div:first-child b{font-size:15px;padding-top:2px}
+.ov-read b{font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.02em}
+.ov-read small{font-size:12px;color:inherit}
+.ov-read span{color:#a5b6cc;font-size:11px}
+.ov-plot{width:100%;margin:auto 0;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.ov-plot:focus-visible{outline:1px solid #57958e;outline-offset:-1px}
+.ov-plot text{fill:#9cb0c5}
+.ov-help{font-size:11px}
+@media(max-width:740px){
+ .ov{padding:12px;gap:10px}
+ .ov-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .ov-read>div:first-child{display:flex;align-items:center;gap:6px;grid-column:1/-1}
+ .ov-read b,.ov-read>div:first-child b{font-size:14px}
+ .ov-read span,.ov-read small{font-size:10px}
+ .ov-options button{font-size:11px;padding:4px 7px}
+ .ov-top{gap:7px}
+ .ov-top .spacer{display:none}
+ .ov-top select,.ov-top label,.ov-top small{font-size:11px}
+ .ov-plot text{font-size:10px}
+}

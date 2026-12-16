@@ -1,0 +1,3226 @@
+[
+ {
+  "issuer": "MSFT",
+  "cik": "0000789019",
+  "accession": "0001193125-26-323660",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "株主書簡でMicrosoft 365 Copilotの有料3,000万席超を報告。脅威検知等にもAIを活用。席数は顧客側の導入規模。",
+  "other": "Azureが増収に寄与した一方、AIインフラ投資と利用増が粗利率を圧迫。クラウドの効率改善が一部相殺。",
+  "tags": [
+   "需要",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-07-29",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/MSFT/10-k-microsoft-corp-files-annual-report-dad8ba40699d.html",
+    "sha256": "d51fde82e76abd47643ace0e4e389817949559f0ea6ff22086ddec28623b7527"
+   },
+   {
+    "date": "2026",
+    "title": "Microsoft Annual Report 2026",
+    "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+    "sha256": "3b5abf07580e90ebfe5138cda73f03b01abf63d69a64ff56d338560398c3d279"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Azure grew 41 percent year-over-year and surpassed $100 billion for the first time, while Microsoft 365 Copilot reached over 30 million paid seats.",
+    "ref": 1,
+    "line": 23
+   },
+   {
+    "topic": "AI",
+    "text": "…of Power BI, Exchange, SharePoint, Microsoft Teams, Microsoft 365 Security and Compliance, and Microsoft 365 Copilot; and Microsoft 365 Commercial products, comprising Windows Commercial on-premises and Office licensed on-premises.",
+    "ref": 0,
+    "line": 88
+   },
+   {
+    "topic": "AI",
+    "text": "This includes continuously engineering more secure products and services, and enhancing security, threat detection, and reliability features, including through the deployment of AI-based and automated defenses.",
+    "ref": 0,
+    "line": 477
+   },
+   {
+    "topic": "他要因",
+    "text": "Intelligent Cloud revenue increased driven by Azure.",
+    "ref": 0,
+    "line": 888
+   },
+   {
+    "topic": "他要因",
+    "text": "Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.",
+    "ref": 0,
+    "line": 893
+   }
+  ]
+ },
+ {
+  "issuer": "AVGO",
+  "cik": "0001730168",
+  "accession": "0001730168-25-000121",
+  "kind": "AI需要",
+  "impact": "効果未確認",
+  "ai": "カスタムAIアクセラレーターとAIネットワーク製品の需要が半導体部門の増収・増益を牽引。",
+  "other": "VMware統合に伴う雇用終了費用の減少も利益の比較に影響。",
+  "tags": [
+   "買収・統合",
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2025-12-18",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/AVGO/10-k-broadcom-inc-files-annual-report-1cab62b51a6e.html",
+    "sha256": "c1d6caf96a2c7129a73b351bab281b6260ecfac550ef74d0b31a5de3a2a47307"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…Infrastructure software 42 42 Total net revenue 100 % 100 % Net revenue from our semiconductor solutions segment increased due to strong demand for our networking solutions, primarily custom AI accelerators and AI networking products.",
+    "ref": 0,
+    "line": 865
+   },
+   {
+    "topic": "AI",
+    "text": "…Total operating income $ 25,484 $ 13,463 $ 12,021 89 % Operating income from our semiconductor solutions segment increased due to strong demand for our networking solutions, primarily custom AI accelerators and AI networking products.",
+    "ref": 0,
+    "line": 884
+   },
+   {
+    "topic": "他要因",
+    "text": "…charges recognized in operating expenses decreased $942 million, or 61%, in fiscal year 2025, compared to the prior fiscal year primarily due to lower employee termination costs associated with the integration of the VMware business.",
+    "ref": 0,
+    "line": 876
+   }
+  ]
+ },
+ {
+  "issuer": "CSCO",
+  "cik": "0000858877",
+  "accession": "0000858877-26-000132",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "事業運営と製品でAIを利用。大規模クラウド事業者向けAIインフラ需要は売上の約6%で、前年は2%未満。",
+  "other": "人員関連費用と買収関連費用が減少。退職給付を含む再編計画があり、営業利益率改善の主因は増収。",
+  "tags": [
+   "人員再編",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-09-02",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/CSCO/10-k-cisco-systems-inc-files-annual-report-87999ad16e4d.html",
+    "sha256": "6beb2fa9cd04efb4193d52edacef349fe13abfc8aa2042da4e23110aa437339e"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We incorporate AI technology in certain of our commercial offerings and in our business operations.",
+    "ref": 0,
+    "line": 473
+   },
+   {
+    "topic": "AI",
+    "text": "We saw demand in fiscal 2026 for AI infrastructure from our hyperscaler customers, which represented approximately 6% of total revenue in fiscal 2026 compared with less than 2% in fiscal 2025.",
+    "ref": 0,
+    "line": 787
+   },
+   {
+    "topic": "他要因",
+    "text": "G&A Expenses G&A expenses decreased primarily due to lower acquisition-related costs and lower headcount-related expenses, partially offset by higher discretionary spending.",
+    "ref": 0,
+    "line": 968
+   },
+   {
+    "topic": "他要因",
+    "text": "The total pre-tax charges are estimated to be up to $1 billion consisting of severance and other one-time termination benefits, and other costs.",
+    "ref": 0,
+    "line": 1503
+   },
+   {
+    "topic": "他要因",
+    "text": "Operating income as a percentage of revenue increased by 3.5 percentage points primarily driven by revenue growth, partially offset by lower gross margin and higher operating expenses in fiscal 2026.",
+    "ref": 0,
+    "line": 792
+   },
+   {
+    "topic": "財務照合",
+    "text": "…ervices 15,030 15,046 14,550 Total revenue 63,325 56,654 53,803 COST OF SALES: Product 17,781 15,121 14,33…",
+    "ref": 0,
+    "line": 1208
+   },
+   {
+    "topic": "財務照合",
+    "text": "…nses 25,492 25,030 22,647 OPERATING INCOME 15,368 11,760 12,181 Interest income 866 1,001 1,365 Interest e…",
+    "ref": 0,
+    "line": 1208
+   }
+  ],
+  "statement_usd": [
+   56654000000,
+   63325000000,
+   11760000000,
+   15368000000
+  ]
+ },
+ {
+  "issuer": "ORCL",
+  "cik": "0001341439",
+  "accession": "0001193125-26-277521",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "クラウド製品のAI自動化と分析機能を開示。顧客の業務改善を想定。",
+  "other": "2026年度再編計画の退職費用を計上。既存契約からのクラウド移行も寄与。",
+  "tags": [
+   "人員再編",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-06-22",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/ORCL/10-k-oracle-corp-files-annual-report-0f62043423f9.html",
+    "sha256": "7413590d6f661824f5782e306d1a8a2428b8719cf78123bd3cfe215978c17a62"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…services include enterprise applications and infrastructure offerings that incorporate and are enhanced by artificial intelligence (AI) technologies, including embedded AI-driven automation and analytics and generative AI capabilities.",
+    "ref": 0,
+    "line": 47
+   },
+   {
+    "topic": "AI",
+    "text": "AI technologies embedded in Oracle Cloud offerings are designed to support the improvement of our customers’ existing and new workflows and business processes, including automation and data analyses.",
+    "ref": 0,
+    "line": 54
+   },
+   {
+    "topic": "他要因",
+    "text": "…assets, net $ 3,229 (2) Restructuring and other expenses in fiscal 2026 consist of employee severance costs in connection with the Fiscal 2026 Oracle Restructuring Plan (2026 Restructuring Plan) and certain other operating expenses, net.",
+    "ref": 0,
+    "line": 1027
+   },
+   {
+    "topic": "他要因",
+    "text": "During the past three fiscal years, customers with annual software 2 Table of Contents support contracts that migrated to the Oracle Cloud contributed to the increase in annualized cloud revenue by $5.4 billion.",
+    "ref": 0,
+    "line": 86
+   }
+  ]
+ },
+ {
+  "issuer": "TXN",
+  "cik": "0000097476",
+  "accession": "0000097476-26-000059",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "情報システムのリスク要因としてAIツールに言及。業務の改善幅は確認できない。",
+  "other": "アナログと組み込み処理の需要増が売上を押し上げた。",
+  "tags": [
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-06",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/TXN/10-k-texas-instruments-inc-files-annual-report-02f0325fd32d.html",
+    "sha256": "9e774da4011a404e7854d3a39bbee76aa31efc020fdb1fde2cb5aef00d6f48c8"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…viruses, ransomware, malware, software vulnerabilities, system failures, restricted network access, unauthorized access, terrorism, nation-state espionage, employee malfeasance, use of artificial intelligence (AI) tools, or human error.",
+    "ref": 0,
+    "line": 186
+   },
+   {
+    "topic": "他要因",
+    "text": "20 Details of financial results – 2025 compared with 2024 Revenue of $17.68 billion increased $2.04 billion, or 13.0%, due to higher revenue from increased demand in our Analog segment and, to a lesser extent, in our Embedded Processing…",
+    "ref": 0,
+    "line": 384
+   }
+  ]
+ },
+ {
+  "issuer": "DELL",
+  "cik": "0001571996",
+  "accession": "0001571996-26-000008",
+  "kind": "AI需要",
+  "impact": "効果未確認",
+  "ai": "AI向けサーバー需要が増加。組み込みソフトにもAIと機械学習を活用。",
+  "other": "コスト管理施策による退職・給付費用を開示。AI向けサーバーへの構成変化で製品粗利率は2.1ポイント低下。",
+  "tags": [
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-16",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/DELL/10-k-dell-technologies-inc-files-annual-report-2fc87771d589.html",
+    "sha256": "416b22f5428e20e2320d8451eb469b090560104bc0bf9e7cd40fb26a7f61090d"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…commercial offerings, resulting in moderate CSG net revenue growth. •Demand for AI-optimized servers: Our ISG business continued to benefit from significant increased demand for our AI-optimized servers offerings as customers continue to adopt…",
+    "ref": 0,
+    "line": 792
+   },
+   {
+    "topic": "AI",
+    "text": "Our embedded software simplifies the complex through automation, increasingly leveraging artificial intelligence and machine-learning technology.",
+    "ref": 0,
+    "line": 113
+   },
+   {
+    "topic": "他要因",
+    "text": "Severance costs are primarily related to severance and benefits for employees impacted by cost management initiatives.",
+    "ref": 0,
+    "line": 869
+   },
+   {
+    "topic": "他要因",
+    "text": "During Fiscal 2026, product gross margin percentage and non-GAAP product gross margin percentage decreased 210 basis points to 13.7% and 230 basis points to 13.9%, respectively, primarily due to a shift in mix towards our AI-optimized…",
+    "ref": 0,
+    "line": 932
+   },
+   {
+    "topic": "財務照合",
+    "text": "…ces 23,133 24,147 24,072 Total net revenue 113,538 95,567 88,425 Cost of net revenue (a): Products 78,057 …",
+    "ref": 0,
+    "line": 1262
+   },
+   {
+    "topic": "財務照合",
+    "text": "…nses 14,558 15,013 15,658 Operating income 8,149 6,237 5,411 Interest and other, net (886) (1,189) (1,324)…",
+    "ref": 0,
+    "line": 1262
+   }
+  ],
+  "statement_usd": [
+   95567000000,
+   113538000000,
+   6237000000,
+   8149000000
+  ]
+ },
+ {
+  "issuer": "SHOP",
+  "cik": "0001594805",
+  "accession": "0001594805-26-000007",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "加盟店向けにSidekickとAgentic Storefrontsを提供。",
+  "other": "流通総額の増加が手数料収入に波及。Vantageの技術と人員も取得。",
+  "tags": [
+   "買収・統合",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-11",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SHOP/10-k-shopify-inc-files-annual-report-b62a5b66c76b.html",
+    "sha256": "b8c44f6a4aec47ceb685ed00257f69682552fa503f227d6f95e003aa09709149"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "For example, Shopify provides a suite of AI-enabled features integrated across the Shopify platform, including Sidekick, our AI-enabled commerce assistant, and Agentic Storefronts, which enables agent-assisted product discovery and checkout…",
+    "ref": 0,
+    "line": 85
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase was also driven by higher GMV resulting in an increase in subscription fees from the variable component of certain subscription contracts.",
+    "ref": 0,
+    "line": 926
+   },
+   {
+    "topic": "他要因",
+    "text": "Goodwill from the Vantage acquisition is attributable to the expected synergies that will result from integrating Vantage's technology with Shopify's Search offering, and the acquisition of the assembled workforce.",
+    "ref": 0,
+    "line": 1424
+   }
+  ]
+ },
+ {
+  "issuer": "APP",
+  "cik": "0001751008",
+  "accession": "0001751008-26-000010",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "広告推薦エンジンAxon AIを開発。内部システムにもAIを使用と記載。",
+  "other": "2025年6月にApps事業を売却。人員削減による費用減も記載。売却前後の人数の範囲を要確認。",
+  "tags": [
+   "売却・分離",
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-19",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/APP/10-k-app-lovin-corp-files-annual-report-1ac4617c2900.html",
+    "sha256": "c0ec5f5d0b6fccc2f8a72989d0c6cfd1c2916b542d394c9b7fac5bb154ad6023"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We use AI technologies in connection with the development of our advertising solutions, including Axon AI, our advertising recommendation engine, and other product offerings, as well as in other aspects of our business, and we will continue…",
+    "ref": 0,
+    "line": 537
+   },
+   {
+    "topic": "AI",
+    "text": "Our advertising solutions, as well as our internal systems, rely on software and hardware, including AI technologies, that are highly technical and complex.",
+    "ref": 0,
+    "line": 341
+   },
+   {
+    "topic": "他要因",
+    "text": "AppLovin Apps On June 30, 2025, we completed the sale of our Apps business.",
+    "ref": 0,
+    "line": 111
+   },
+   {
+    "topic": "他要因",
+    "text": "…203,651 $ 252,863 $ 228,025 (19) % 11 % Percentage of revenue 4 % 8 % 12 % Sales and marketing expenses in 2025 decreased by $49.2 million, or 19%, compared to 2024 due primarily to a decrease of $57.1 million in personnel-related expenses…",
+    "ref": 0,
+    "line": 983
+   }
+  ]
+ },
+ {
+  "issuer": "MCK",
+  "cik": "0000927653",
+  "accession": "0000927653-26-000069",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "社内運営と業務プロセスでAIを活用。",
+  "other": "人員削減と拠点縮小を伴う施策を実施。腫瘍領域などの専門医薬品売上も増加。",
+  "tags": [
+   "人員再編",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-05-08",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/MCK/10-k-mckesson-corp-files-annual-report-b224b86752d4.html",
+    "sha256": "6cd4d9162c7aed143842033a47c83ab57068939f1698f1298e0125e4d0b57cab"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We increasingly rely on technologies powered by or incorporating AI in our internal operations and business processes.",
+    "ref": 0,
+    "line": 409
+   },
+   {
+    "topic": "他要因",
+    "text": "This initiative includes headcount reductions, the exit or downsizing of certain facilities, and other costs.",
+    "ref": 0,
+    "line": 806
+   },
+   {
+    "topic": "他要因",
+    "text": "Revenue growth was also favorably impacted by growth in our Oncology & Multispecialty segment primarily due to higher specialty pharmaceutical sales.",
+    "ref": 0,
+    "line": 780
+   }
+  ]
+ },
+ {
+  "issuer": "NTES",
+  "cik": "0001110646",
+  "accession": "0001104659-26-043468",
+  "kind": "具体的な業務",
+  "impact": "定性報告",
+  "ai": "開発者がプログラミング、作画・動画制作、品質保証に独自AIツールを使用。制作効率向上を説明。",
+  "other": "ゲーム関連収益はオンラインゲームの伸びで10.2%増。開発効率と販売増の寄与は分離できない。",
+  "tags": [
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-04-15",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/NTES/20-f-net-ease-inc-files-annual-report-foreign-issuer-0892d70983f6.html",
+    "sha256": "f23d1afc6c716c947600e17d718ed0cbbfaa2d80f8abc20521ec0699cbe3f31c"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "AI-powered full-stack toolchains: We integrate AI across multiple stages of our development workflows, including programming assistance, art and animation production and quality assurance.",
+    "ref": 0,
+    "line": 1687
+   },
+   {
+    "topic": "AI",
+    "text": "For example, we utilize AI to model diverse player behaviors for quality assurance, augmenting traditional manual testing with data-driven validation.",
+    "ref": 0,
+    "line": 1689
+   },
+   {
+    "topic": "AI",
+    "text": "Equipped with proprietary AI tools, our developers are enabled to improve productivity, streamline content creation and manage increasingly complex game environments more efficiently.",
+    "ref": 0,
+    "line": 1688
+   },
+   {
+    "topic": "他要因",
+    "text": "…Value-added Services Net revenues from games and related value-added services increased by 10.2% to RMB92.1 billion (US$13.2 billion) in 2025 from RMB83.6 billion in 2024 due to an increase in net revenues from online games of RMB9.2 billion…",
+    "ref": 0,
+    "line": 2444
+   }
+  ]
+ },
+ {
+  "issuer": "TEL",
+  "cik": "0001385157",
+  "accession": "0001104659-26-124497",
+  "kind": "AI需要",
+  "impact": "効果未確認",
+  "ai": "AI用途拡大によりデジタルデータネットワーク事業の既存事業売上が43.5%増加。",
+  "other": "粗利には数量増、製造生産性の改善と価格施策が寄与。製造改善をAIに帰属させる記述は未確認。",
+  "tags": [
+   "工程改善",
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-11-09",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/TEL/10-k-te-connectivity-plc-files-annual-report-92bcf6080c05.html",
+    "sha256": "0f7152ddd32124692b065bbfe2b1e13f485c1c3ceb9acf69fa95fd6d627da73a"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Digital data networks—Our organic net sales increased 43.5% in fiscal 2026 primarily as a result of growth in AI applications.",
+    "ref": 0,
+    "line": 710
+   },
+   {
+    "topic": "他要因",
+    "text": "In fiscal 2026, gross margin increased $1,127 million as compared to fiscal 2025 primarily as a result of higher volume, improved manufacturing productivity, and the positive impact of net pricing actions.",
+    "ref": 0,
+    "line": 666
+   }
+  ]
+ },
+ {
+  "issuer": "ADSK",
+  "cik": "0000769397",
+  "accession": "0000769397-26-000015",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "設計製品へのAI機能と開発者向けのワークフロー自動化を開示。",
+  "other": "2026年1月に約1,000人、全従業員の約7%の削減計画。計画数と期末までの削減実績は別。",
+  "tags": [
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-03",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/ADSK/10-k-autodesk-inc-files-annual-report-2d0f229c4613.html",
+    "sha256": "5f884b1f8bea8a06e43def8c4d0f77e9edfd550c92e225a38545043b4f7ab44a"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…research and development to deliver additional automation and insights to our customers through artificial intelligence (“AI”), machine learning, and generative design, which increase efficiency and sustainability and reduce waste.",
+    "ref": 0,
+    "line": 96
+   },
+   {
+    "topic": "AI",
+    "text": "As part of the ongoing development of APS, we are integrating Model Context Protocol (“MCP”) servers to provide a standardized foundation to support AI-enabled integrations and workflow automation for developers and partners.",
+    "ref": 0,
+    "line": 889
+   },
+   {
+    "topic": "他要因",
+    "text": "The January 2026 Plan includes a reduction in force that will result in the aggregate termination of approximately 7% of the Company’s workforce, or approximately 1,000 employees, and facility reductions.",
+    "ref": 0,
+    "line": 1675
+   }
+  ]
+ },
+ {
+  "issuer": "PAYX",
+  "cik": "0000723531",
+  "accession": "0001193125-26-307785",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "WISEを活用した製品と社内プロセスにAIを組み込み、従業員の効率向上を図る。",
+  "other": "Paycor買収で平均顧客数と期中平均人数が増加。期末の人数は減少しているため、1人当たり増益の解釈に注意。",
+  "tags": [
+   "買収・統合",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-07-17",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PAYX/10-k-paychex-inc-files-annual-report-a77aae817892.html",
+    "sha256": "6766f33f26ce7c29b384523e284c9bb53c8de576064efb3768b9bcd5894571b6"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We have and are increasingly incorporating AI capabilities into many of our solutions, enabled by WISE, and internal processes to enable our customers and our employees to improve efficiency, scalability, and productivity.",
+    "ref": 0,
+    "line": 274
+   },
+   {
+    "topic": "他要因",
+    "text": "Management Solutions revenue increased due to the following: o Growth in the number of average clients served, primarily driven by the acquisition of Paycor, and HR outsourcing solutions worksite employees; and o Higher revenue per client…",
+    "ref": 0,
+    "line": 585
+   },
+   {
+    "topic": "他要因",
+    "text": " Compensation-related expenses: $2.1 billion for fiscal 2026, reflecting a 13% increase: o Increase in average headcount, driven by the acquisition of Paycor.",
+    "ref": 0,
+    "line": 598
+   }
+  ]
+ },
+ {
+  "issuer": "CIEN",
+  "cik": "0000936395",
+  "accession": "0001628280-26-078523",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "自社業務とITシステムの改善で、AIを含む自動化に投資。",
+  "other": "AI向けネットワーク需要とクラウド設備投資の拡大も同時に進行。社内効率化分は未分離。",
+  "tags": [
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-12-11",
+    "title": "10-K 公開転載（一部）",
+    "url": "https://www.stocktitan.net/sec-filings/CIEN/10-k-ciena-corp-files-annual-report-a411f86097ea.html",
+    "sha256": "e25d653011c1425a63e3c6a10b5d96791902008fd467f99fdef7a133920de744"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We regularly pursue initiatives to scale, transform and optimize our business operations and IT systems through the reengineering of certain processes and investment in automation, including the use of AI.",
+    "ref": 0,
+    "line": 411
+   },
+   {
+    "topic": "他要因",
+    "text": "We use the term \"AI-WAN\" to refer to the networks and applications that connect data centers to one another to support AI and cloud workloads.",
+    "ref": 0,
+    "line": 68
+   },
+   {
+    "topic": "他要因",
+    "text": "For example, the electro-optical component and semiconductor industries have been experiencing increased demand as a result of significant spending related to AI and other cloud-based applications, which has led to a constrained 17 Table…",
+    "ref": 0,
+    "line": 382
+   }
+  ]
+ },
+ {
+  "issuer": "RYAAY",
+  "cik": "0001038683",
+  "accession": "0001104659-26-076131",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料で具体的な社内AI利用の成果を確認できず。",
+  "other": "定期旅客収入は旅客数4%増、平均運賃10%増で14%増加。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-06-22",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/RYAAY/20-f-ryanair-holdings-plc-files-annual-report-foreign-issuer-f084b6c8be63.html",
+    "sha256": "591cdb1525b8683a591fa8d8fe55dcb1a4fdb59c7ac2ab41673a7ab6e411fd61"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "Ryanair's scheduled passenger revenues increased by 14%, from €9.23bn in FY25 to €10.56bn in FY26, primarily reflecting a 4% increase in traffic to over 208m passengers and a 10% increase in the average fare to c.€51.",
+    "ref": 0,
+    "line": 1254
+   }
+  ]
+ },
+ {
+  "issuer": "DLTR",
+  "cik": "0000935703",
+  "accession": "0000935703-26-000025",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "事業でAI搭載技術を利用。記載箇所での具体的な削減時間は不明。",
+  "other": "Family Dollarの売却により連結範囲が変化。売上は既存店の成長と比較対象外店舗の売上も寄与。",
+  "tags": [
+   "売却・分離",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-16",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/DLTR/10-k-dollar-tree-inc-files-annual-report-885b5c66d5a4.html",
+    "sha256": "910337b2c0c9c968934e2a5e38d695eb6ed0a61e33b67c2df8d4a51e6aaa0f0a"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We utilize artificial intelligence-enabled technologies in our business, and advancements in technology may allow us to expand the use or applications of artificial intelligence, including generative artificial intelligence, into key…",
+    "ref": 0,
+    "line": 447
+   },
+   {
+    "topic": "他要因",
+    "text": "…2025 compared with fiscal 2024 primarily due to $680.0 million of net proceeds received for the sale of Family Dollar, and lower capital expenditures, partially offset by $246.0 million of cash divested from the sale of Family Dollar.",
+    "ref": 0,
+    "line": 731
+   },
+   {
+    "topic": "他要因",
+    "text": "Net sales increased 10.4% to $19,395.7 million due to a 5.3% comparable store net sales increase and net sales of $1.4 billion at non-comparable stores. •Gross profit increased 12.2% to $7,050.7 million primarily due to the 5.3% comparable…",
+    "ref": 0,
+    "line": 618
+   },
+   {
+    "topic": "財務照合",
+    "text": "…Other revenue 16.1 12.7 10.8 Total revenue 19,411.8 17,578.5 16,781.1 Cost of sales 12,345.0 11,284.1 10,7…",
+    "ref": 0,
+    "line": 850
+   },
+   {
+    "topic": "財務照合",
+    "text": "…ment income, net 54.9 — — Operating income 1,653.1 1,462.0 1,774.5 Interest expense, net 85.5 107.5 112.5 …",
+    "ref": 0,
+    "line": 850
+   }
+  ],
+  "statement_usd": [
+   17578500000,
+   19411800000,
+   1462000000,
+   1653100000
+  ]
+ },
+ {
+  "issuer": "NI",
+  "cik": "0001111711",
+  "accession": "0001111711-26-000027",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "AI利用に伴う技術リスクや普及ペースに言及。社内の省力化効果は未確認。",
+  "other": "寒さによるガス販売・輸送量の増加を開示。気温の影響を考慮。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-11",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/NI/10-k-nisource-inc-files-annual-report-32e42cccf2fa.html",
+    "sha256": "cefa2eaa3bd95d663b0409320d655c0bfa1621a6ff6fc5e521212fbf3a3707d4"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…loyment or adoption of new or emerging business technologies, including artificial intelligence, Internet of Things (IoT) devices, and cloud-based platforms, increased reliance on third-party vendors, cloud service providers and software…",
+    "ref": 0,
+    "line": 502
+   },
+   {
+    "topic": "AI",
+    "text": "…affected as a result of any actual or perceived slowdown in the adoption of artificial intelligence technology, the regulation or proposed regulation of such technology, or actual or perceived changes in the strategic or financial position…",
+    "ref": 0,
+    "line": 824
+   },
+   {
+    "topic": "他要因",
+    "text": "Throughput The increase in total volumes sold and transported in 2025 compared to 2024 of 46.2 MMDth is primarily attributable to the effects of colder weather.",
+    "ref": 0,
+    "line": 1042
+   }
+  ]
+ },
+ {
+  "issuer": "SW",
+  "cik": "0002005951",
+  "accession": "0001628280-26-012555",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "業務プロセスで生成AIを活用し、製品にも機械学習とロボットを利用。",
+  "other": "Smurfit KappaとWestRockの経営統合により比較範囲が変化。増収率には統合の影響を含み得る。",
+  "tags": [
+   "買収・統合",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-27",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SW/10-k-smurfit-westrock-plc-files-annual-report-c88c3a444e62.html",
+    "sha256": "479db5e912b33cbb19dc5ed56051de2f63c770057e55155e63912945633d2d9e"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We also utilize and intend to expand our use of automation, robotics and machine learning in many of our products, including consumer-facing features, and we leverage generative artificial intelligence in our business processes.",
+    "ref": 0,
+    "line": 570
+   },
+   {
+    "topic": "他要因",
+    "text": "Background Smurfit Westrock was incorporated and registered in Ireland on July 6, 2017, under the Irish Companies Act as a private company limited by shares with registered number 607515, with the name “Cepheidway Limited.” On September…",
+    "ref": 0,
+    "line": 54
+   },
+   {
+    "topic": "他要因",
+    "text": "As a result of the Combination, former Smurfit Kappa shareholders and WestRock shareholders became holders of Smurfit Westrock ordinary shares.",
+    "ref": 0,
+    "line": 56
+   },
+   {
+    "topic": "財務照合",
+    "text": "…rs ended December 31, 2025 2024 Net sales $31,179 $21,109 Cost of goods sold (25,136) (16,914) Gross profi…",
+    "ref": 0,
+    "line": 1029
+   },
+   {
+    "topic": "財務照合",
+    "text": "…e Combination (120) (395) Operating profit 1,719 1,007 Interest expense, net (729) (398) Pension and other…",
+    "ref": 0,
+    "line": 1029
+   }
+  ],
+  "statement_usd": [
+   21109000000,
+   31179000000,
+   1007000000,
+   1719000000
+  ]
+ },
+ {
+  "issuer": "AMCR",
+  "cik": "0001748790",
+  "accession": "0001748790-26-000022",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "研究開発や業務工程にデータ分析と機械学習を導入。",
+  "other": "Berryとの統合を進め、別の再編に伴う従業員関連費用も計上。",
+  "tags": [
+   "買収・統合",
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-08-14",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/AMCR/10-k-amcor-plc-files-annual-report-4b50235f8e4f.html",
+    "sha256": "c59d44def5f6735c75eed8d040822d8c26229670dc6a2c63d05f4fcf4f8bdc15"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We are increasingly leveraging AI technologies, including data analytics and machine learning, across our business, including in R&D, operational processes, and other functional areas.",
+    "ref": 0,
+    "line": 350
+   },
+   {
+    "topic": "他要因",
+    "text": "As we continue to integrate and transform our business following the combination with Berry, we remain focused on building a purpose-driven, high-performing, and inclusive culture that supports innovation, operational excellence, and…",
+    "ref": 0,
+    "line": 132
+   },
+   {
+    "topic": "他要因",
+    "text": "…$21 million in restructuring and related expenses classified within Other Restructuring Plans of which $2 million related to employee related expenses, $2 million to fixed asset related expenses, $5 million related to other restructuring…",
+    "ref": 0,
+    "line": 1213
+   }
+  ]
+ },
+ {
+  "issuer": "NVT",
+  "cik": "0001720635",
+  "accession": "0001628280-26-008608",
+  "kind": "AI需要",
+  "impact": "効果未確認",
+  "ai": "AI利用の拡大がデータセンターを含むインフラ向け売上に寄与。",
+  "other": "Thermal Managementを売却。損益は全期間で非継続事業に組み替え。前年の人数の範囲と照合が必要。",
+  "tags": [
+   "売却・分離",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-17",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/NVT/10-k-n-vent-electric-plc-files-annual-report-6294070aea7d.html",
+    "sha256": "3b5e80a09ea6c00bc380eb6d1e83107865aad20f1620a7a77a8ee138007d5970"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…everything, sustainability and digitalization, including the increased use of artificial intelligence, have led to sales growth, particularly in the infrastructure vertical, which includes our data centers business that is primarily in our…",
+    "ref": 0,
+    "line": 630
+   },
+   {
+    "topic": "他要因",
+    "text": "The Thermal Management business was previously disclosed as a stand-alone reporting segment, and is now presented as a discontinued operations in our Consolidated Financial Statements for all periods presented.",
+    "ref": 0,
+    "line": 62
+   },
+   {
+    "topic": "他要因",
+    "text": "the repayment of certain outstanding term loan facilities during 2025; and •interest income earned on the cash proceeds from the sale of the Thermal Management business.",
+    "ref": 0,
+    "line": 650
+   }
+  ]
+ },
+ {
+  "issuer": "WMG",
+  "cik": "0001319161",
+  "accession": "0001319161-26-000042",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "音楽事業で時間のかかる業務のAI自動化を技術戦略に明記。削減工数は未確認。",
+  "other": "再編計画による雇用終了に言及。人員変化との因果関係は切り分けが必要。",
+  "tags": [
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-11-19",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/WMG/10-k-warner-music-group-corp-files-annual-report-4edc9737f703.html",
+    "sha256": "5c915a22b793613f7d1906a754f10b4a5c634e25f90aa5aebb3ebc7f0f8c1728"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We continue to invest in technology, including AI, to strengthen our competitive edge, standardize and scale our operations across Recorded Music and Music Publishing, and improve the services we provide to our artists, songwriters and employees.",
+    "ref": 0,
+    "line": 291
+   },
+   {
+    "topic": "AI",
+    "text": "…discovery through deal-making, rights management, distribution, marketing and royalty payment, to establish a single source of truth; automating time-intensive workflows through AI; and empowering our teams with self-service tools.",
+    "ref": 0,
+    "line": 292
+   },
+   {
+    "topic": "他要因",
+    "text": "Non-cash stock-based compensation and other related costs Our non-cash stock-based compensation and other related costs increased $4 million to $65 million for the fiscal year ended September 30, 2026 from $61 million for the fiscal…",
+    "ref": 0,
+    "line": 1195
+   }
+  ]
+ },
+ {
+  "issuer": "HTHT",
+  "cik": "0001483994",
+  "accession": "0001104659-26-048058",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "ホテル運営でAI、機械学習、データ分析を活用。",
+  "other": "外部委託の従業員は委託先に所属。2014年以降の施策であり、対象期の人数減への寄与は不明。",
+  "tags": [
+   "外注",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-04-24",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/HTHT/20-f-h-world-group-ltd-files-annual-report-foreign-issuer-d979bb902590.html",
+    "sha256": "f16e5682da10dd62723923b12cb00dfdc7759322c43b46480448d37ff1e3e0ff"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "These initiatives encompass our hotel operations, utilizing cutting-edge technologies like algorithms, big data analytics, data mining, AI, machine learning, and Internet of Things (“IoT”).",
+    "ref": 0,
+    "line": 1647
+   },
+   {
+    "topic": "他要因",
+    "text": "To comply with the labor dispatch regulation, we have reduced the percentage of dispatched employees since January 2014 by using service outsourcing arrangement.",
+    "ref": 0,
+    "line": 734
+   },
+   {
+    "topic": "他要因",
+    "text": "Under the service outsourcing arrangement, we have entered into service outsourcing agreements with a service outsourcing firm and relevant employees are deemed as employees of this service outsourcing firm.",
+    "ref": 0,
+    "line": 735
+   }
+  ]
+ },
+ {
+  "issuer": "FSLR",
+  "cik": "0001274494",
+  "accession": "0001274494-26-000021",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "顧客と従業員の双方で生成AIを含むツールを利用。",
+  "other": "第三者向けのモジュール販売量増加と米国の先進製造税額控除が影響。",
+  "tags": [
+   "価格・数量",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/FSLR/10-k-first-solar-inc-files-annual-report-9a5c2da2e4e0.html",
+    "sha256": "6137d7441617f0ce6ab03167e9d886048d5443d795f5ea028ee671f995ef88fe"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We use systems and tools that incorporate AI-based technologies, including generative AI, for customers and our workforce.",
+    "ref": 0,
+    "line": 784
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase in net sales was primarily driven by an increase in the volume of modules sold to third parties.",
+    "ref": 0,
+    "line": 1018
+   },
+   {
+    "topic": "他要因",
+    "text": "As a percentage of net sales, these decreases in gross profit were partially offset by (v) the recognition of higher advanced manufacturing production credits under Section 45X of the IRC.",
+    "ref": 0,
+    "line": 1196
+   }
+  ]
+ },
+ {
+  "issuer": "BTSG",
+  "cik": "0001865782",
+  "accession": "0001193125-26-079454",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "効率や意思決定の改善を目的に、業務でAI利用を拡大。",
+  "other": "Community Living事業を売却。サービス原価の伸びを抑えた業務改善も報告しているが、AI分は未分離。",
+  "tags": [
+   "売却・分離",
+   "工程改善"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-27",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/BTSG/10-k-bright-spring-health-services-inc-files-annual-report-3ba06f5623ab.html",
+    "sha256": "e58f884218de2fc5184876deced103d948246f094f0375a4c390f12c9674079b"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Our company is increasingly integrating Artificial Intelligence (AI) technologies into our operations to enhance efficiency, decision-making, and customer experience.",
+    "ref": 0,
+    "line": 1122
+   },
+   {
+    "topic": "他要因",
+    "text": "Since January 1, 2018, we have opened 150 de novo offices (branches/agencies) and clinics in new locations across our pharmacy and provider services (not including offices divested as a part of the sale of the Community Living business).",
+    "ref": 0,
+    "line": 1827
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase primarily resulted from the aforementioned revenue growth and included operational improvements resulting in lower cost of services increases compared to revenue growth.",
+    "ref": 0,
+    "line": 1937
+   }
+  ]
+ },
+ {
+  "issuer": "FICO",
+  "cik": "0000814547",
+  "accession": "0000814547-26-000042",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "プラットフォームでAIとデータ分析を組み合わせ、顧客向けワークフローを自動化。",
+  "other": "住宅ローン向けスコアの単価と数量が上昇。高採算ソフトを優先。",
+  "tags": [
+   "価格・数量",
+   "構成変化"
+  ],
+  "sources": [
+   {
+    "date": "2026-11-06",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/FICO/10-k-fair-isaac-corp-files-annual-report-2a459335c5fc.html",
+    "sha256": "29326c89c39fdda7337d2586e167e10fd9dce77282756b4f287b2dcc0cbca67f"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Users of FICO Platform can bring together data from multiple sources, apply AI and other analytics to derive insights, and translate those insights into responses and automated workflows that can be executed in real-time.",
+    "ref": 0,
+    "line": 133
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase in business-to-business scores revenue was primarily attributable to both a higher unit price and an increase in volume of mortgage origination scores.",
+    "ref": 0,
+    "line": 851
+   },
+   {
+    "topic": "他要因",
+    "text": "The decrease in professional services revenue was primarily attributable to our strategy to emphasize higher-margin software over professional services.",
+    "ref": 0,
+    "line": 857
+   }
+  ]
+ },
+ {
+  "issuer": "MLI",
+  "cik": "0000089439",
+  "accession": "0000089439-26-000008",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料で社内AI利用と生産性向上の関係を確認できず。",
+  "other": "銅管、継ぎ手、黄銅棒などの売価上昇が増収に大きく寄与。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-25",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/MLI/10-k-mueller-industries-inc-files-annual-report-5311ca21da31.html",
+    "sha256": "8817dc6e55894f621ffe0db49425aad77ae0382801efd56d4200b879388b23df"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "2024 Net sales $ 4,178,547 $ 3,768,766 10.9 % Operating income 958,542 770,389 24.4 Net income 765,191 604,879 26.5 The increase in net sales in 2025 was primarily due to (i) higher net selling prices of $336.9 million in our core product…",
+    "ref": 0,
+    "line": 438
+   },
+   {
+    "topic": "財務照合",
+    "text": "…2024 Net sales $ 4,178,547 $ 3,768,766 10.9 % Operating income 958,542 770,389 2…",
+    "ref": 0,
+    "line": 438
+   },
+   {
+    "topic": "財務照合",
+    "text": "…78,547 $ 3,768,766 10.9 % Operating income 958,542 770,389 24.4 Net income 765,191 604,879 26.5 The increa…",
+    "ref": 0,
+    "line": 438
+   }
+  ],
+  "statement_usd": [
+   3768766000,
+   4178547000,
+   770389000,
+   958542000
+  ]
+ },
+ {
+  "issuer": "HMY",
+  "cik": "0001023514",
+  "accession": "0001628280-25-047726",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "ITシステムと外部ベンダー製品でAIを活用。",
+  "other": "ヘッジ込み平均金販売価格は27.3%上昇。金価格感応度の高い事業。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2025-10-31",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/HMY/20-f-harmony-gold-mining-co-ltd-files-annual-report-foreign-issuer-0ce7c5dcf6aa.html",
+    "sha256": "c2726a6ab4c8720da0025010b26b74b89d98461ac0687deb915b177a1f8d0d38"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Harmony is adopting Artificial Intelligence (\"AI\") and other emerging technologies in its IT systems, and leverages AI that is embedded within third party solutions being used in its mining operations.",
+    "ref": 0,
+    "line": 925
+   },
+   {
+    "topic": "他要因",
+    "text": "Results of Operations Years Ended 30 June 2025 and 2024 Revenue Revenue increased by R12,517 million to R73,896 million in fiscal 2025, compared to R61,379 million in fiscal 2024, mainly due to the increase in the average US$ gold price received.",
+    "ref": 0,
+    "line": 4077
+   },
+   {
+    "topic": "他要因",
+    "text": "The average gold price received (including hedging) increased by 27.3% from R1,201,653 per kilogram in fiscal 2024 to R1,529,358 per kilogram in fiscal 2025.",
+    "ref": 0,
+    "line": 4079
+   }
+  ]
+ },
+ {
+  "issuer": "PAYP",
+  "cik": "0002080845",
+  "accession": "0001193125-26-289382",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "開発にAIコーディング支援、管理部門に生成AIによる翻訳と文書要約を導入。",
+  "other": "PayPayクレジットやカード普及による取扱高増加が売上の主な伸びを説明。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-06-30",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PAYP/20-f-pay-pay-corp-files-annual-report-foreign-issuer-7313a667943b.html",
+    "sha256": "db7dd38513ed1d573315580126431d1614df05f521ea61161e48de501779629d"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We increasingly integrate artificial intelligence (“AI”) tools into our operations, including the use of AI-enabled coding assistants in our engineering processes, generative AI platforms to support corporate functions, such as translation…",
+    "ref": 0,
+    "line": 719
+   },
+   {
+    "topic": "AI",
+    "text": "Initial analysis of alerts is partially automated, including through the use of AI-based processes, with further analysis conducted by internal teams.",
+    "ref": 0,
+    "line": 3074
+   },
+   {
+    "topic": "他要因",
+    "text": "Revenue has continued to grow steadily over the past three fiscal years primarily driven by growth in Payment Segment GMV supported by increased adoption of PayPay Credit and PayPay Card as well as continued increase in Payment Segment…",
+    "ref": 0,
+    "line": 1923
+   }
+  ]
+ },
+ {
+  "issuer": "YOU",
+  "cik": "0001856314",
+  "accession": "0001856314-26-000006",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "AI規制と生体認証に関する記載。本人確認の省人化をAI単独の効果とは判定できず。",
+  "other": "CLEAR+会員数が6%増加し、価格も上昇。期末人数が減る一方で直接給与・給付費は11%増加。",
+  "tags": [
+   "価格・数量",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-25",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/YOU/10-k-clear-secure-inc-files-annual-report-7af920cb15cd.html",
+    "sha256": "41670e7965e749365318a98752ccf7c2588ddd76bae5f6e6154deaa7263001b6"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…are considering, or recently have passed or issued laws, regulations or directives governing the use of artificial intelligence or automated decisionmaking technology for certain use cases, which may be interpreted to apply to CLEAR.",
+    "ref": 0,
+    "line": 637
+   },
+   {
+    "topic": "AI",
+    "text": "…technology that would apply to the use of “physical or biological identification or profiling” in certain contexts, and the EU has implemented the AI Act which prohibits certain types of high risk biometric systems from being deployed.",
+    "ref": 0,
+    "line": 638
+   },
+   {
+    "topic": "他要因",
+    "text": "The change was primarily due to 6% increase in the number of Active CLEAR+ Members as of December 31, 2025 compared to December 31, 2024 and increases to the price of a CLEAR+ membership compared to the price as of December 31, 2024.",
+    "ref": 0,
+    "line": 1110
+   },
+   {
+    "topic": "他要因",
+    "text": "…salaries and benefits $ 192.6 $ 173.0 $ 19.6 11 % 51 Table of Contents Cost of direct salaries and benefits expenses increased by $19.6 million, or 11%, for the year ended December 31, 2025 compared to the year ended December 31, 2024.",
+    "ref": 0,
+    "line": 1115
+   }
+  ]
+ },
+ {
+  "issuer": "JBTM",
+  "cik": "0001433660",
+  "accession": "0001433660-26-000053",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "AXINの機械学習と予測分析で、顧客の機械最適化や部品・保守計画を支援。",
+  "other": "2025年1月2日にMarel買収を完了。連結規模拡大を含む増収率を有機的成長とみなせない。",
+  "tags": [
+   "買収・統合",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-02",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/JBTM/10-k-jbt-marel-corp-files-annual-report-51097fe5295f.html",
+    "sha256": "b34feca9adcc1d5ebd1b950d8694c7f120c21363ba59d1f4b65184a54d7c11bb"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Those include service, parts availability, and machine optimization capabilities - powered by AXIN built on a digital infrastructure leveraging AI, machine learning, and predictive analytics.",
+    "ref": 0,
+    "line": 136
+   },
+   {
+    "topic": "他要因",
+    "text": "On January 2, 2025, we completed the acquisition of Marel hf.",
+    "ref": 0,
+    "line": 58
+   }
+  ]
+ },
+ {
+  "issuer": "SEZL",
+  "cik": "0001662991",
+  "accession": "0001662991-26-000016",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "不正防止、リスク管理、マーケティング、顧客対応にAIと機械学習を使用。",
+  "other": "201人は米加の従業員。他地域は雇用代行会社や独立請負人と契約。労働投入が半減したとは判断できない。",
+  "tags": [
+   "外注",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-26",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SEZL/10-k-sezzle-inc-files-annual-report-701e205530f4.html",
+    "sha256": "7cc1e0bff9a497aac65e269b58a05ac38e7d09b231ee059da4a5378c654ef21a"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Artificial Intelligence and Machine Learning Technology (AI/ML) Regulations We use AI/ML in various aspects of our operations, including fraud prevention, risk management, marketing and customer service.",
+    "ref": 0,
+    "line": 336
+   },
+   {
+    "topic": "他要因",
+    "text": "As of December 31, 2025, we had 201 employees across the United States and Canada.",
+    "ref": 0,
+    "line": 165
+   },
+   {
+    "topic": "他要因",
+    "text": "In other jurisdictions, we contract with professional employer organizations (“PEOs”) and/or independent contractors.",
+    "ref": 0,
+    "line": 166
+   },
+   {
+    "topic": "他要因",
+    "text": "The highest concentration of these workers is in Colombia and Mexico.",
+    "ref": 0,
+    "line": 167
+   }
+  ]
+ },
+ {
+  "issuer": "CCC",
+  "cik": "0001818201",
+  "accession": "0001193125-26-067448",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "保険金請求に伴う見積作成をAIで自動化するソリューションを提供。",
+  "other": "2025年1月にAIを使う保険請求支援企業EvolutionIQを買収。取得事業の売上を含む。",
+  "tags": [
+   "買収・統合"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/CCC/10-k-ccc-intelligent-solutions-holdings-inc-files-annual-report-73b41d3e63a4.html",
+    "sha256": "3a550356bc135dfcaa8acbfd7776bcd4468677e56bc2a64a6c4fa1edef14202a"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Our CCC Intelligent Estimating solution takes estimate automation to the next level by combining AI, digital workflows, data, and partner connections to automatically initiate and populate detailed estimates within seconds.",
+    "ref": 0,
+    "line": 219
+   },
+   {
+    "topic": "他要因",
+    "text": "In January 2025, we completed the acquisition of EvolutionIQ, the leading AI guidance platform for disability and injury claims management, with claims solutions spanning disability and workers’ compensation lines of business.",
+    "ref": 0,
+    "line": 201
+   }
+  ]
+ },
+ {
+  "issuer": "SON",
+  "cik": "0000091767",
+  "accession": "0000091767-26-000008",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "業務でAIの活用法を探索中。生産性向上の実績は当該記載から確認できない。",
+  "other": "TFPとThermoSafe売却後の約2.2万人はフルタイム換算。工場閉鎖や人員削減もコスト施策に含む。",
+  "tags": [
+   "売却・分離",
+   "人員再編",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-26",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SON/10-k-sonoco-products-co-files-annual-report-36595b99d6d6.html",
+    "sha256": "c480c79212ee52391412b2486555e66d5842aee03990e52f5a04e1b10b3abe5f"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We have continued to explore AI use cases in our operations, but there is no guarantee that our investment in such technologies will result in improvements in productivity, efficiency, or other anticipated benefits.",
+    "ref": 0,
+    "line": 605
+   },
+   {
+    "topic": "他要因",
+    "text": "Following the divestitures of TFP and ThermoSafe in 2025, Sonoco had approximately 22,000 full-time equivalent employees as of December 31, 2025, of which approximately 35% are located in the United States, 42% in Europe, and 23% in…",
+    "ref": 0,
+    "line": 170
+   },
+   {
+    "topic": "他要因",
+    "text": "As such, plant closures in connection with footprint rationalization and headcount reductions are an important component of the Company’s cost control initiatives.",
+    "ref": 0,
+    "line": 905
+   }
+  ]
+ },
+ {
+  "issuer": "CARG",
+  "cik": "0001494259",
+  "accession": "0001193125-26-059435",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "購入者向け生成AIアシスタントCG Discoverと販売店向け予測ツールを提供。",
+  "other": "2025年末にCarOffer事業の清算が完了。非継続事業で退職等を伴う再編費用を開示。",
+  "tags": [
+   "売却・分離",
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-19",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/CARG/10-k-car-gurus-inc-files-annual-report-3292d7fc8072.html",
+    "sha256": "9b7d06ad42ee4f5ef99f4f63437000c152d5438535cd6fa27b99e26123096d3d"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "CG Discover: To support shoppers as they refine their preferences and explore listings, we offer CG Discover, or Discover, a GenAI-powered shopping assistant built for agentic expansion.",
+    "ref": 0,
+    "line": 126
+   },
+   {
+    "topic": "AI",
+    "text": "We leverage this dataset, along with our artificial intelligence, or AI, capabilities, to develop predictive tools and insights that support dealer decision-making and performance.",
+    "ref": 0,
+    "line": 190
+   },
+   {
+    "topic": "他要因",
+    "text": "The wind-down of CarOffer was completed and the business was considered abandoned for accounting purposes as of December 31, 2025.",
+    "ref": 0,
+    "line": 106
+   },
+   {
+    "topic": "他要因",
+    "text": "Of this amount, the Company incurred and paid $5.4 million of one-time restructuring costs, including severance and other employee-related costs and contract termination charges, attributable to discontinued operations.",
+    "ref": 0,
+    "line": 1769
+   }
+  ]
+ },
+ {
+  "issuer": "ADMA",
+  "cik": "0001368514",
+  "accession": "0001140361-26-006815",
+  "kind": "具体的な業務",
+  "impact": "定性報告",
+  "ai": "2024年にASCENIVの血漿混合工程でADMAlyticsを初使用。ばらつきと作業時間の削減を報告。削減幅は未確認。",
+  "other": "主な増収要因はASCENIVの販売増。導入開始は比較対象期より前で、当期の人員減への寄与は不明。",
+  "tags": [
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-25",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/ADMA/10-k-adma-biologics-inc-files-annual-report-baeeaffdbbfe.html",
+    "sha256": "99047edf9c5a95f13a0e1e983d1693ef89b3d55af10bc0045b9a636940d62201"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "In February 2024, we announced the successful initial use of our Artificial Intelligence (AI) program, named ADMAlytics.",
+    "ref": 0,
+    "line": 234
+   },
+   {
+    "topic": "AI",
+    "text": "In early 2024, we successfully produced our first batch of ASCENIV utilizing our innovative ADMAlytics software to prospectively automate and realize efficiency improvements to plasma pooling during commercial manufacturing.",
+    "ref": 0,
+    "line": 236
+   },
+   {
+    "topic": "AI",
+    "text": "The benefits of ADMAlytics include increased production efficiency, enhanced visibility into the 7–12-month manufacturing process, optimized commercial planning, streamlined plasma pooling, and reduced variability and personnel hours.",
+    "ref": 0,
+    "line": 239
+   },
+   {
+    "topic": "他要因",
+    "text": "72 Table of Contents The increase in total revenue is primarily related to increased sales of ASCENIV, as we continue to experience increased physician, payer and patient acceptance and utilization of this product, partially offset by…",
+    "ref": 0,
+    "line": 1824
+   }
+  ]
+ },
+ {
+  "issuer": "CENX",
+  "cik": "0000949157",
+  "accession": "0001628280-26-013788",
+  "kind": "AI需要",
+  "impact": "効果未確認",
+  "ai": "高性能計算・AIデータセンター事業への持分について記載。自社工程の効率化とは別。",
+  "other": "アルミ相場・数量が売上を左右。工場用地の売却は2026年2月で対象期後のため、当期の人数減に算入しない。",
+  "tags": [
+   "価格・数量",
+   "売却・分離"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-03",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/CENX/10-k-century-aluminum-co-files-annual-report-e8b4da89ea43.html",
+    "sha256": "26fec46c8ec5290d383efccb839687ee7c9611eb61ad0ab0862091aced085993"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…million in cash and a 6.8% non-dilutive minority equity interest in the Terawulf affiliate that intends to develop and own a high-performance computing/artificial intelligence data center on the site (the “Data Center Minority Interest”).",
+    "ref": 0,
+    "line": 138
+   },
+   {
+    "topic": "他要因",
+    "text": "Our net sales are impacted primarily by the LME price for aluminum, regional and value-added premiums, and the volume and product mix of aluminum we ship during the period.",
+    "ref": 0,
+    "line": 915
+   },
+   {
+    "topic": "他要因",
+    "text": "On February 2, 2026, we sold our aluminum smelter property in Hawesville, Kentucky, which had been fully curtailed since 2022, to an affiliate of Terawulf Inc. for $200.0 million and a 6.8% non-dilutive interest in a data center project…",
+    "ref": 0,
+    "line": 95
+   }
+  ]
+ },
+ {
+  "issuer": "FLOC",
+  "cik": "0002035149",
+  "accession": "0001193125-26-077219",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料でAIの導入効果を確認できず。",
+  "other": "地上設備の月平均稼働台数が102台増加し、平均月額料も1,877ドル上昇。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-26",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/FLOC/10-k-flowco-holdings-inc-files-annual-report-03d27af32a1a.html",
+    "sha256": "c02d729b9bab25e87f509f12c5522d4311cade5a76c85f4b17d2889c710dc27e"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": " Surface equipment fleet size experienced an increase of 102 average active systems per month from 1,434 during the year ended December 31, 2024, to 1,536 average active surface equipment systems per month during the year ended December 31, 2025.",
+    "ref": 0,
+    "line": 1185
+   },
+   {
+    "topic": "他要因",
+    "text": "Additionally, average rental rate also had a $1,877 increase in 59 average monthly price from $11,195 per unit during the year ended December 31, 2024 to $13,072 per unit during the year ended December 31, 2025.",
+    "ref": 0,
+    "line": 1186
+   }
+  ]
+ },
+ {
+  "issuer": "IMAX",
+  "cik": "0000921582",
+  "accession": "0001628280-26-011770",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "調査、データ分析、マーケティング、劇場運営、上映作品の編成でAIを使用。",
+  "other": "人員削減を含む効率化を明記。一方で興行収入の増加も賃貸収益を押し上げた。",
+  "tags": [
+   "人員再編",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-25",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/IMAX/10-k-imax-corp-files-annual-report-57bbb6a45367.html",
+    "sha256": "4f023901564f5b2e235835dd50896e4f8a3e210f04c9b3817deb4ba868d92f73"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "In its business operations, the Company employs AI in various functions, including research, data analysis, marketing, theater operations, slate programming, and general productivity improvements.",
+    "ref": 0,
+    "line": 108
+   },
+   {
+    "topic": "他要因",
+    "text": "For the year ended December 31, 2025, SG&A includes higher annual performance driven incentive compensation costs and fringe benefits, partially offset by management’s continued focus on operational efficiencies, including workforce reductions.",
+    "ref": 0,
+    "line": 1024
+   },
+   {
+    "topic": "他要因",
+    "text": "Rental revenues increased by $18.9 million or 30%, driven by IMAX GBO generated by locations under JRSAs, which increased by $141.8 million or 34% when compared to the prior year, from $418.4 million to $560.2 million.",
+    "ref": 0,
+    "line": 1015
+   }
+  ]
+ },
+ {
+  "issuer": "PLUS",
+  "cik": "0001022408",
+  "accession": "0001140361-26-023171",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "顧客向けにAIと自動化を使った問い合わせ対応を提案。社内の効果は未確認。",
+  "other": "Bailiwick買収で人員も取得。増収の主因は大企業顧客。",
+  "tags": [
+   "買収・統合",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-05-28",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PLUS/10-k-eplus-inc-files-annual-report-c0d31a618d82.html",
+    "sha256": "9ccee10a98a959cbf73ef48862e63ad718fc31ad86fbaf749bf20a288dbc267e"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Collaboration solutions deliver significant value to our customers by enhancing communication, increasing productivity, facilitating remote and hybrid work, and improving customer interactions and engagement.",
+    "ref": 0,
+    "line": 143
+   },
+   {
+    "topic": "AI",
+    "text": "AI and automation offer personalized experiences, faster resolutions and 24/7 availability, ultimately enhancing customer satisfaction resulting in stronger brand loyalty. o Audio/Visual (“AV”) design and installation services help our…",
+    "ref": 0,
+    "line": 146
+   },
+   {
+    "topic": "他要因",
+    "text": "The goodwill recognized in the Bailiwick acquisition is attributable to the acquired assembled workforce and expected synergies, none of which qualify for recognition as a separate intangible asset.",
+    "ref": 0,
+    "line": 1379
+   },
+   {
+    "topic": "他要因",
+    "text": "Our increase in sales was primarily driven by large enterprise customers.",
+    "ref": 0,
+    "line": 636
+   }
+  ]
+ },
+ {
+  "issuer": "VCYT",
+  "cik": "0001384101",
+  "accession": "0001384101-26-000010",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "AIを用いたTrueMRD検査手法による分析効率の改善を説明。全社の工数への影響は不明。",
+  "other": "2025年8月にフランス子会社の受託製造部門を売却。",
+  "tags": [
+   "売却・分離"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-26",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/VCYT/10-k-veracyte-inc-files-annual-report-98123e5b840e.html",
+    "sha256": "ac6dd1e3eaaca48cc5f700ff7d2f77ade662378bff3b81b88e78d54a2c955d34"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "TrueMRD, our whole-genome, AI-powered approach generates broad signatures from blood more quickly and efficiently than bespoke tumor informed panels.",
+    "ref": 0,
+    "line": 125
+   },
+   {
+    "topic": "AI",
+    "text": "…leverages broad genomic and clinical data, our deep bioinformatics and artificial intelligence, or AI, capabilities to detect pathology features and support genomic variant identification, and a powerful evidence-generation engine to…",
+    "ref": 0,
+    "line": 70
+   },
+   {
+    "topic": "他要因",
+    "text": "On August 1, 2025, we completed the divestiture of the contract manufacturing portion of our French subsidiary, Veracyte SAS, to Helio Diagnostics SAS in connection with a restructuring proceeding.",
+    "ref": 0,
+    "line": 673
+   }
+  ]
+ },
+ {
+  "issuer": "KMT",
+  "cik": "0000055242",
+  "accession": "0001628280-26-056143",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "従業員教育で200人超がAIコーチング等を利用。利用人数は工数削減の指標とは異なる。",
+  "other": "原料価格に連動した価格改定の時期とコスト変動の差が営業増益に大きく影響。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-08-12",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/KMT/10-k-kennametal-inc-files-annual-report-425a70542199.html",
+    "sha256": "3f368129f3b67ae8d2ad5c6ac33c4ba0531eef1b567f48642fa65f0c8cb99bb8"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…and completed over 16,900 courses with over 200 learners engaging with AI-powered features, including AI Coaching for real-time guidance, AI Course Companion for in-course support, and AI Role-Playing to practice and apply skills in…",
+    "ref": 0,
+    "line": 157
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase in operating income was driven by the favorable timing of raw material-related pricing compared to costs of approximately $316 million, non-raw material-related pricing and tariff surcharges in Metal Cutting, higher sales…",
+    "ref": 0,
+    "line": 385
+   }
+  ]
+ },
+ {
+  "issuer": "LMAT",
+  "cik": "0001158895",
+  "accession": "0001193125-26-073360",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "EUのAI規制に言及。業務導入の実績は未確認。",
+  "other": "弁切開器などの平均販売価格の上昇が近年の増収に寄与。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-26",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/LMAT/10-k-lemaitre-vascular-inc-files-annual-report-e5b2b19c7898.html",
+    "sha256": "81138f925ae0afa534d9cbdd9ed2bbb0b75bb19aa2f604d3080838c08bfe0de8"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "In 2023, Europe finalized the first-ever comprehensive legal framework for governance of the use of artificial intelligence, the EU Artificial Intelligence Act, with a rolling effective date that commenced in 2025.",
+    "ref": 0,
+    "line": 731
+   },
+   {
+    "topic": "他要因",
+    "text": "In recent years a material portion of our sales growth has been driven by higher average selling prices, particularly with respect to our valvulotome and carotid shunt products.",
+    "ref": 0,
+    "line": 531
+   }
+  ]
+ },
+ {
+  "issuer": "AEE",
+  "cik": "0001002910",
+  "accession": "0001002910-26-000009",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "電力網への攻撃リスクの文脈で生成AIに言及。業務導入は未確認。",
+  "other": "設備投資の収益、新電気料金、天候による小売電力販売増が増益に寄与。",
+  "tags": [
+   "価格・数量",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-11",
+    "title": "Ameren Announces 2025 Results, Affirms Guidance for 2026 Earnings and Issues Long-Term Growth Guidance",
+    "url": "https://www.stocktitan.net/news/AEE/ameren-announces-2025-results-affirms-guidance-for-2026-earnings-and-5jayeg7hm8yv.html",
+    "sha256": "d3d58ec4643bff18a275b20d7f5ff342091164b70455797b31dfbfca39d5a436"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…other entities on the grid, including those arising from generative or agentic artificial intelligence, which could, among other things, result in the loss of operational control of energy centers and electric and natural gas transmission…",
+    "ref": 0,
+    "line": 51
+   },
+   {
+    "topic": "他要因",
+    "text": "Higher earnings were primarily the result of increased earnings on infrastructure investments, new electric service rates and higher electric retail sales at Ameren Missouri, the latter driven primarily by favorable weather in 2025.",
+    "ref": 0,
+    "line": 4
+   }
+  ]
+ },
+ {
+  "issuer": "FRPT",
+  "cik": "0001611647",
+  "accession": "0001611647-26-000006",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "製造工程を含む複数部門でAIを使用。工数の削減幅は未開示。",
+  "other": "通期の販売数量は12%増。原料費や品質関連費用の低下が粗利率改善に寄与。",
+  "tags": [
+   "価格・数量",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-23",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/FRPT/10-k-freshpet-inc-files-annual-report-5b7690885140.html",
+    "sha256": "4effa65062fe3d8fdc6fbc56a85aea4d3290c1e285a2729d92b3a4ca199d1985"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We use and plan to increase our use of AI across multiple parts of the business, including in our manufacturing process.",
+    "ref": 0,
+    "line": 465
+   },
+   {
+    "topic": "他要因",
+    "text": "The net sales increase was primarily driven by volume gains of 12.0% and favorable price/mix of 1.0%.",
+    "ref": 0,
+    "line": 623
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase in gross profit as a percentage of net sales was primarily due to lower input costs and reduced quality costs, partially offset by reduced leverage on plant expenses.",
+    "ref": 0,
+    "line": 625
+   }
+  ]
+ },
+ {
+  "issuer": "PENG",
+  "cik": "0001616533",
+  "accession": "0001616533-26-000050",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "従業員がコード作成などに生成AIを使用。",
+  "other": "SMART Brazilの残余持分19%を売却。メモリ部門の増収にはAI需要に伴う単価・数量の上昇が寄与。",
+  "tags": [
+   "売却・分離",
+   "需要",
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-10-20",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PENG/10-k-penguin-solutions-inc-files-annual-report-5b23561c381f.html",
+    "sha256": "bfc0689827104f407f4b758466654a40c290a1402400bb1b6dd8580ed1753fbe"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We have incorporated, and continue to incorporate, generative AI technologies for use by our personnel for internal business purposes, such as software coding tools.",
+    "ref": 0,
+    "line": 415
+   },
+   {
+    "topic": "他要因",
+    "text": "During 2026, we sold our remaining 19% interest in SMART Brazil, subsequently renamed Zilia Technologies, completing our divestiture of the business.",
+    "ref": 0,
+    "line": 66
+   },
+   {
+    "topic": "他要因",
+    "text": "Integrated Memory net sales increased by $459.8 million, or 99.0%, compared to the same period in the prior year, primarily driven by strong momentum across DRAM and Flash, as accelerating AI-driven demand drove favorable pricing and…",
+    "ref": 0,
+    "line": 1162
+   }
+  ]
+ },
+ {
+  "issuer": "PRGS",
+  "cik": "0000876167",
+  "accession": "0000876167-26-000008",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "ShareFileでAIによる文書業務の自動化を提供。Nucliaを買収。",
+  "other": "ShareFile買収で人数・ホスティング費が増え、外部業者費の減少が一部相殺。全社の人数変動とは方向が異なる。",
+  "tags": [
+   "買収・統合",
+   "外注"
+  ],
+  "sources": [
+   {
+    "date": "2026-01-20",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PRGS/10-k-progress-software-corp-ma-files-annual-report-81a841848c10.html",
+    "sha256": "a8fe8f4dc88b465be3a183d7defb3076343b6408c83e34a75bd40b4fbc5c89ac"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Progress ShareFile: SaaS-native AI-powered document centric collaboration platform that includes workflow automation, client portals, file synchronization, and sharing and integrated eSignature.",
+    "ref": 0,
+    "line": 70
+   },
+   {
+    "topic": "AI",
+    "text": "…June 30, 2025, we completed the acquisition of Nuclia, an innovator in agentic Retrieval-Augmented Generation AI solutions, for a purchase price with an aggregate fair value of $21.4 million, which was primarily allocated to purchased…",
+    "ref": 0,
+    "line": 935
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase year-over-year was primarily due to increased headcount and hosting costs resulting from our acquisition of ShareFile, partially offset by decreased contractors and outside services costs.",
+    "ref": 0,
+    "line": 556
+   }
+  ]
+ },
+ {
+  "issuer": "ANAB",
+  "cik": "0001370053",
+  "accession": "0001193125-26-088290",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料から社内でのAI利用を確認できず。",
+  "other": "DBの営業利益は部門値。連結では営業赤字から黒字への転換。GSKのマイルストーン収入やロイヤルティ増加も大きい。",
+  "tags": [
+   "集計範囲",
+   "構成変化"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-03",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/ANAB/10-k-anaptysbio-inc-files-annual-report-dba66b38b61e.html",
+    "sha256": "fd9550f2052679b7f282e0e1b9094969bb86c9a6a6e9ca8b3dfc23cdf036afa9"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "…expenses 179,006 7,701 186,707 (Loss) income from operations (179,006 ) 226,902 47,896 Interest income 12,942 557 13,499 Non-cash interest expense — (79,893 ) (79,893 ) Other (expense) income, net (23 ) 5,453 5,430 Total other income…",
+    "ref": 0,
+    "line": 2223
+   },
+   {
+    "topic": "他要因",
+    "text": "…expenses 181,101 25,128 206,229 (Loss) income from operations (181,101 ) 66,152 (114,949 ) Interest income 17,382 2,412 19,794 Non-cash interest expense — (50,087 ) (50,087 ) Other income, net 14 — 14 Total other income (expense), net…",
+    "ref": 0,
+    "line": 2226
+   },
+   {
+    "topic": "他要因",
+    "text": "A comparison of collaboration revenue is as follows: Year Ended December 31, (in thousands) 2025 2024 Increase GSK Milestone Revenue $ 75,000 $ — $ 75,000 GSK Milestone Revenue (non-cash) 50,000 40,000 10,000 GSK Royalty Revenue - Jemperli…",
+    "ref": 0,
+    "line": 1727
+   }
+  ]
+ },
+ {
+  "issuer": "HROW",
+  "cik": "0001360214",
+  "accession": "0001493152-26-008562",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "自社や委託先がAIを利用する可能性に言及。実稼働の範囲は未確認。",
+  "other": "販促強化でIHEEZO・VEVYEの販売数量が増加。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-02",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/HROW/10-k-harrow-inc-files-annual-report-a4523f030255.html",
+    "sha256": "76c80bbfe0732a0e8692f6b06a483ff3740708ae5e37e66195ed20ce5d2d0170"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We and certain third parties that support our business may use artificial intelligence and machine learning technologies, including generative AI tools, to automate or enhance workflows, analyze data, and support decision-making across functions.",
+    "ref": 0,
+    "line": 546
+   },
+   {
+    "topic": "他要因",
+    "text": "…net $ 272,303,000 $ 199,614,000 $ 72,689,000 54 The increase in Branded revenues from product sales between the years ended December 31, 2025 and 2024 was primarily related to an increase in sales and units sold of IHEEZO and VEVYE resulting…",
+    "ref": 0,
+    "line": 1192
+   }
+  ]
+ },
+ {
+  "issuer": "PGY",
+  "cik": "0001883085",
+  "accession": "0001883085-26-000018",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "金融サービスに独自の機械学習モデルを使用。モデルは自律学習しないと説明。",
+  "other": "手数料収益が26%増。利息収入の増加と投資損の拡大も影響。",
+  "tags": [
+   "需要",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-02",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PGY/10-k-pagaya-technologies-ltd-files-annual-report-679853bb1006.html",
+    "sha256": "9d59506786151078929344b86ef5417bf49e2c581a3a25e0add394f3f94e5a10"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Our proprietary technology uses machine learning models as a subset of our AI, but those models are static and do not have the ability to self-correct, self-improve, and/or learn over time, and therefore any change to the models requires…",
+    "ref": 0,
+    "line": 404
+   },
+   {
+    "topic": "AI",
+    "text": "We are continuing to invest in developing AI technology to support the origination of new financial products by our Partners and service offerings, such as point-of-sale loans and the acquisition of such financial products by Financing Vehicles.",
+    "ref": 0,
+    "line": 502
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase was primarily driven by an increase in revenue from fees and interest income, partially offset by an increase in investment loss, net.",
+    "ref": 0,
+    "line": 1768
+   },
+   {
+    "topic": "他要因",
+    "text": "Revenue from fees increased by $256.8 million, or 26%, to $1,261.3 million for the year ended December 31, 2025 from $1,004.6 million for the year ended December 31, 2024.",
+    "ref": 0,
+    "line": 1769
+   }
+  ]
+ },
+ {
+  "issuer": "JCAP",
+  "cik": "0002046042",
+  "accession": "0001104659-26-027199",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "自社と一部の委託先でAI等の利用または検討に言及。運用主体と効果を特定できず。",
+  "other": "購入債権からの回収額は70.8%増。主因は当期の購入増と説明。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-13",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/JCAP/10-k-jefferson-capital-inc-de-files-annual-report-f94e551c55ea.html",
+    "sha256": "2782306806c3f40c4c6b412aa1954d3c2f5eb34e89acc41e59cfe85ca69c60f2"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We and some of our vendors use or are exploring use of machine learning, AI and automated decision-making technologies to improve operational efficiency and for other purposes in our business.",
+    "ref": 0,
+    "line": 612
+   },
+   {
+    "topic": "他要因",
+    "text": "…Collections $ 998.7 $ 584.6 $ 414.1 70.8 % Collections from purchased receivables increased by $414.1 million or 70.8% to $998.7 million during the year ended December 31, 2025, from $584.6 million during the year ended December 31, 2024.",
+    "ref": 0,
+    "line": 887
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase in collections from purchased receivables compared to the year ended December 31, 2024, was primarily a result of increased purchases during the year.",
+    "ref": 0,
+    "line": 888
+   }
+  ]
+ },
+ {
+  "issuer": "OPY",
+  "cik": "0000791963",
+  "accession": "0001628280-26-012313",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "業務へのエージェント型AIの組み込みを評価中。",
+  "other": "両部門で株式市場の上昇を含む良好なマクロ環境が追い風。",
+  "tags": [
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-26",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/OPY/10-k-oppenheimer-holdings-inc-files-annual-report-a2d780bb465a.html",
+    "sha256": "b130449218d75b07d35d0d1a97835e462a2607e14193c6555dcd38047ce04cd3"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We continue to evaluate emerging technologies like agentic artificial intelligence for incorporation into our business.",
+    "ref": 0,
+    "line": 542
+   },
+   {
+    "topic": "他要因",
+    "text": "We achieved record full year and quarterly earnings per share with increased revenues driven by broad-based strength across our core businesses.",
+    "ref": 0,
+    "line": 1004
+   },
+   {
+    "topic": "他要因",
+    "text": "Both of our operating segments benefited from a generally favorable macroeconomic environment, including a sustained rise in equity markets, which drove all major U.S. indices to a third straight year of double-digit gains.",
+    "ref": 0,
+    "line": 1005
+   }
+  ]
+ },
+ {
+  "issuer": "ATS",
+  "cik": "0001394832",
+  "accession": "0001394832-26-000015",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "40-F本体と通期決算の確認範囲では社内AI導入の根拠を特定できず。",
+  "other": "前期のEV顧客との一時的な和解費用1億7,110万カナダドルが前年比較に影響。再編費用も継続。",
+  "tags": [
+   "費用・税制",
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-05-28",
+    "title": "40-F 公開転載（本体・別紙除く）",
+    "url": "https://www.stocktitan.net/sec-filings/ATS/40-f-ats-corp-ats-annual-report-canadian-issuer-46741707ecba.html",
+    "sha256": "f0f9d7df9aa1d32b26ba0ae18a12d8cfcf80cd5362babd83d1740aa7b0397bd6"
+   },
+   {
+    "date": "2026-05-28",
+    "title": "ATS Reports Fourth Quarter Fiscal 2026 Results",
+    "url": "https://www.stocktitan.net/news/ATS/ats-reports-fourth-quarter-fiscal-2026-81jxzem3i54g.html",
+    "sha256": "0dd15bfaca357a1dc97f675752ed00b9011d0f667616a9ff690ee3c095c7ee34"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "…included $3.5 million of restructuring charges, $0.9 million of incremental costs related to acquisition activity, $0.6 million of acquisition-related fair value adjustments to acquired inventories, $171.1 million of impact from the one-time…",
+    "ref": 1,
+    "line": 39
+   },
+   {
+    "topic": "他要因",
+    "text": "…Restructuring charges 15.2 3.5 23.1 24.0 Cancelled contract costs — — — 8.7 EV customer settlement — 171.1 — 171.1 Stock-based compensation forfeiture 2 — — (7.3 ) — Transportation reorganization 3 28.3 — 28.3 — Services reorganization 4…",
+    "ref": 1,
+    "line": 131
+   }
+  ]
+ },
+ {
+  "issuer": "DAKT",
+  "cik": "0000915779",
+  "accession": "0001628280-26-045262",
+  "kind": "社内利用に言及",
+  "impact": "効果未確認",
+  "ai": "業務プロセス・意思決定でのAI利用に伴う情報漏洩リスクを説明。成果は未確認。",
+  "other": "前期52週に対し当期53週。管理費の減少と製品開発の増員を併記。",
+  "tags": [
+   "集計範囲",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-06-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/DAKT/10-k-daktronics-inc-sd-files-annual-report-f8b891ea599c.html",
+    "sha256": "c928c58dd62051325cab5499b9de1605e353b49df21bf7661fcd5862a48e18b7"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Our use of AI technologies in our business processes and decision-making may introduce additional risks.",
+    "ref": 0,
+    "line": 512
+   },
+   {
+    "topic": "AI",
+    "text": "These technologies may result in the unintended disclosure of confidential information if sensitive data is used as an input or otherwise exposed through their use.",
+    "ref": 0,
+    "line": 513
+   },
+   {
+    "topic": "他要因",
+    "text": "Sales, orders, gross profit, and operating expenses were impacted as a result of fiscal 2026 including 53 weeks compared to the 52 weeks in fiscal 2025.",
+    "ref": 0,
+    "line": 774
+   },
+   {
+    "topic": "他要因",
+    "text": "…and administrative expenses decreased primarily due to lower professional fees and other costs as fiscal 2025 included elevated expenses related to investor engagement, corporate governance activities, and transformation initiatives.",
+    "ref": 0,
+    "line": 795
+   },
+   {
+    "topic": "他要因",
+    "text": "…development: Product design and development expenses increased primarily due to higher personnel-related costs associated with increased staffing levels, as well as continued investments in advanced technologies and engineering services.",
+    "ref": 0,
+    "line": 797
+   },
+   {
+    "topic": "財務照合",
+    "text": "… April 26, 2025 April 27, 2024 Net sales $ 838,706 $ 756,477 $ 818,083 Cost of sales 609,700 560,990 595,6…",
+    "ref": 0,
+    "line": 986
+   },
+   {
+    "topic": "財務照合",
+    "text": "…2 168,158 162,369 135,328 Operating income 60,848 33,118 87,115 Nonoperating income (expense): Interest in…",
+    "ref": 0,
+    "line": 986
+   }
+  ],
+  "statement_usd": [
+   756477000,
+   838706000,
+   33118000,
+   60848000
+  ]
+ },
+ {
+  "issuer": "PSTL",
+  "cik": "0001759774",
+  "accession": "0001628280-26-011212",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "AI導入の課題や競争上のリスクに言及。導入済みの具体例は未確認。",
+  "other": "賃料収入の増加は物件の取得が主因。収益資産の拡大を切り分ける必要がある。",
+  "tags": [
+   "買収・統合"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/PSTL/10-k-postal-realty-trust-inc-files-annual-report-0881cd94e1ad.html",
+    "sha256": "2a5879c654e324485b102d2eefc667ac6b2af45e314f572ed00ad39ea26d0738"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We may have difficulty implementing changes to our information technology systems and incorporating AI into our business.",
+    "ref": 0,
+    "line": 516
+   },
+   {
+    "topic": "AI",
+    "text": "…capabilities and enhancements in line with strategic objectives, including artificial intelligence, may put us at a competitive disadvantage, including by failure to achieve efficiencies achieved by our competitors, or by misusing such…",
+    "ref": 0,
+    "line": 522
+   },
+   {
+    "topic": "他要因",
+    "text": "Rental income increased by $20.2 million to $93.3 million for the year ended December 31, 2025 from $73.1 million for the year ended December 31, 2024, primarily due to the volume of our acquisitions and the execution of new leases with…",
+    "ref": 0,
+    "line": 966
+   },
+   {
+    "topic": "他要因",
+    "text": "During the year ended December 31, 2025, we acquired from our chief executive officer, Andrew Spodek, and his affiliates a portfolio of 25 postal properties currently leased to the USPS for approximately $13.9 million in cash, excluding…",
+    "ref": 0,
+    "line": 65
+   }
+  ]
+ },
+ {
+  "issuer": "SIFY",
+  "cik": "0001094324",
+  "accession": "0001554855-26-001437",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "マネージドサービスのAI自動化や顧客の内製化に言及。自社の削減実績は未確認。",
+  "other": "データセンターは新規契約と既存顧客の利用率上昇で増収。",
+  "tags": [
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-06-26",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SIFY/20-f-sify-technologies-ltd-files-annual-report-foreign-issuer-fa5696670926.html",
+    "sha256": "08a1efeedb631947e9b8ee7a1fd0f536ec1c35129db2bc1454ceec1469e48d76"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Artificial intelligence with digital technologies such as robotic process automation create bots that have helped in achieving end-to-end automation in the field of managed services, enabling the transformation of the service operations…",
+    "ref": 0,
+    "line": 393
+   },
+   {
+    "topic": "AI",
+    "text": "This may lead to customers developing their own in-house tools to support such services or moving to our competitors with whom they may have an advantage with respect to cost and service.",
+    "ref": 0,
+    "line": 394
+   },
+   {
+    "topic": "他要因",
+    "text": "Revenue from Data Center Services increased by ₹ 3,323 million (US$ 35 million) on account of new contracts and higher capacity utilization by existing customers.",
+    "ref": 0,
+    "line": 1261
+   }
+  ]
+ },
+ {
+  "issuer": "EDN",
+  "cik": "0001395213",
+  "accession": "0001292814-26-002270",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "電力の不正使用を減らすため、メーター等とAI分析ツールを組み合わせて検査の効率向上を図る。",
+  "other": "料金改定や補助制度の変更が収益に影響。外注費を計上しているが当期の外注化は特定できず。",
+  "tags": [
+   "価格・数量",
+   "外注"
+  ],
+  "sources": [
+   {
+    "date": "2026-04-15",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/EDN/20-f-edenor-files-annual-report-foreign-issuer-622dfa44f284.html",
+    "sha256": "efb588016e106b3d060ddfea33960fdd3b28c3a8effc8a546b132f8eacc8d69c"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…of the new network type of MULCON, the invulnerability of MIDE meters, and further development of analytical and artificial intelligence tools, make it possible to improve effectiveness of inspections and thereby reduce energy theft.",
+    "ref": 0,
+    "line": 946
+   },
+   {
+    "topic": "他要因",
+    "text": "This increase was mainly due to tariff updates and the new structure of subsidies for residential users.",
+    "ref": 0,
+    "line": 1690
+   },
+   {
+    "topic": "他要因",
+    "text": "143,139 million for the year ended December 31, 2025, mainly due to the increase in revenue from tariff updates.",
+    "ref": 0,
+    "line": 1729
+   },
+   {
+    "topic": "他要因",
+    "text": "…significant operating expenses are transmission and distribution expenses, which include depreciation charges, salaries and social security taxes, outsourcing, fines and penalties, and purchases of materials and supplies, among others.",
+    "ref": 0,
+    "line": 1677
+   }
+  ]
+ },
+ {
+  "issuer": "SD",
+  "cik": "0001349436",
+  "accession": "0001628280-26-015318",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料から社内でのAI利用を確認できず。",
+  "other": "販売数量増の主因はCherokee地区の開発計画。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-05",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SD/10-k-sandridge-energy-inc-files-annual-report-9ed1041e1652.html",
+    "sha256": "1db09b7d8e45f75e165be5019b10644e12ecbdf5e4390059c568d297cb72a26b"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "The increase in sales volumes was primarily the result of our one rig development program in the Cherokee Play of the Mid-Con.",
+    "ref": 0,
+    "line": 942
+   }
+  ]
+ },
+ {
+  "issuer": "BZ",
+  "cik": "0001842827",
+  "accession": "0001104659-26-050959",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "自社開発モデルNanbeigeと、推薦精度向上やAI製品の事業化を説明。",
+  "other": "通期の月間平均利用者数は14.5%増。IT分野の採用需要も回復。人民元ベースで12.4%増収。",
+  "tags": [
+   "需要",
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-18",
+    "title": "KANZHUN LIMITED Announces Fourth Quarter and Full Year 2025 Financial Results",
+    "url": "https://www.stocktitan.net/news/BZ/kanzhun-limited-announces-fourth-quarter-and-full-year-2025-nkbh0xfq8nc3.html",
+    "sha256": "e019d18da5722e6743b8e923fc0501ba853f7335f45f4523183a7bd47988b61b"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "The Company achieved positive results in both exploring cutting-edge AI technologies and deploying AI products.",
+    "ref": 0,
+    "line": 16
+   },
+   {
+    "topic": "AI",
+    "text": "Its self-developed large language model Nanbeige ranked first among HuggingFace’s trending text models.",
+    "ref": 0,
+    "line": 17
+   },
+   {
+    "topic": "AI",
+    "text": "On the product front, the Company leveraged AI capabilities to enhance recommendation accuracy and user experience while accelerating the commercialization of AI products.",
+    "ref": 0,
+    "line": 18
+   },
+   {
+    "topic": "他要因",
+    "text": "Average MAU for the full year of 2025 were 60.7 million, an increase of 14.5% from 53.0 million for the full year of 2024.",
+    "ref": 0,
+    "line": 3
+   },
+   {
+    "topic": "他要因",
+    "text": "Revenues for the full year of 2025 were RMB8,267.5 million (US $1,182.2 million ), an increase of 12.4% from RMB7,355.7 million for the full year of 2024.",
+    "ref": 0,
+    "line": 5
+   },
+   {
+    "topic": "他要因",
+    "text": "The recruitment market showed signs of a structural recovery over the year; while further penetrating the blue-collar sector, the development of emerging technologies such as AI drove growth and recovery in recruitment demand within…",
+    "ref": 0,
+    "line": 15
+   }
+  ]
+ },
+ {
+  "issuer": "TREE",
+  "cik": "0001434621",
+  "accession": "0001628280-26-016084",
+  "kind": "具体的な業務",
+  "impact": "効果未確認",
+  "ai": "データ分析、マーケティング、見込み客のマッチング、社内業務にAIや機械学習を利用。",
+  "other": "会社は離職増と計画的な退職措置を人員減の理由として説明。残留社員の負荷も指摘。",
+  "tags": [
+   "人員再編"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-09",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/TREE/10-k-lending-tree-inc-files-annual-report-194d10f5c805.html",
+    "sha256": "9c3894f56306eeae475a762bc7983e0eebbce9c0c1611f2ae0c1dc126f23ed80"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We use, and will increasingly rely on, AI, machine learning, and automated decision-making technologies in aspects of our business, including data analytics, marketing, lead matching, and internal operations.",
+    "ref": 0,
+    "line": 287
+   },
+   {
+    "topic": "他要因",
+    "text": "We have experienced a reduction in our headcount as a result of both elevated turnover caused by the market as well as planned severances, which places substantial demand on remaining management and our operational infrastructure.",
+    "ref": 0,
+    "line": 389
+   }
+  ]
+ },
+ {
+  "issuer": "WDH",
+  "cik": "0001823986",
+  "accession": "0001104659-26-049772",
+  "kind": "具体的な業務",
+  "impact": "定量報告",
+  "ai": "LLMで反復業務を常時自動化。会社は1人当たり生産性45.4%向上、一次品質審査の1人当たり効率は導入後175%向上と報告。",
+  "other": "保険関連収入は51.3%増。リスク評価サービスが伸び、長期保険ではShenlanbao買収の相乗効果も説明。",
+  "tags": [
+   "買収・統合",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-04-28",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/WDH/20-f-waterdrop-inc-files-annual-report-foreign-issuer-5d88a01618bd.html",
+    "sha256": "75ec49088fa823916d611460b1ffefd69868272b4fc4204a5157f2df16445fd5"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "By leveraging our “Waterdrop Sea.AI” infrastructure and “Waterdrop Guardian” AI suite, we have integrated large language models with proprietary data to automate high-frequency workflows 24/7.",
+    "ref": 0,
+    "line": 2322
+   },
+   {
+    "topic": "AI",
+    "text": "This AI-driven framework has enabled us to successfully decouple business expansion from headcount growth, resulting in a 45.4% increase in per-capita productivity.",
+    "ref": 0,
+    "line": 2323
+   },
+   {
+    "topic": "AI",
+    "text": "To improve the efficiency and coverage of this process, we have deployed AI Service Quality Copilot to automate first-pass quality reviews.",
+    "ref": 0,
+    "line": 1618
+   },
+   {
+    "topic": "AI",
+    "text": "As of the fourth quarter of 2025, the system has improved per-capita quality review efficiency by 175% since deployment.",
+    "ref": 0,
+    "line": 1619
+   },
+   {
+    "topic": "他要因",
+    "text": "The net operating revenue from insurance-related businesses increased by 51.3% year-over-year, from RMB2,363.8 million in 2024 to RMB3,576.6 million (US$511.4 million) in 2025.",
+    "ref": 0,
+    "line": 2386
+   },
+   {
+    "topic": "他要因",
+    "text": "This growth was primarily driven by the increase in technical service income, attributable to the strengthened ability to provide risk assessment technical services to insurance companies.",
+    "ref": 0,
+    "line": 2387
+   },
+   {
+    "topic": "他要因",
+    "text": "The FYP of long-term health and life insurance products generated through us increased to RMB3,023 million in 2025 from RMB2,269 million in 2024.",
+    "ref": 0,
+    "line": 578
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase was primarily due to the synergy we have achieved following the acquisition of Shenlanbao.",
+    "ref": 0,
+    "line": 579
+   }
+  ]
+ },
+ {
+  "issuer": "BYRN",
+  "cik": "0001354866",
+  "accession": "0001437749-26-003206",
+  "kind": "具体的な業務",
+  "impact": "定性報告",
+  "ai": "広告の制作・配信対象の選定・入札を自動化するAIシステムを導入。会社は広告効率の改善と顧客獲得費の低下を報告。",
+  "other": "前期の2024年8月に南米合弁の持分51%を売却。比較期間の範囲に注意。",
+  "tags": [
+   "売却・分離"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-05",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/BYRN/10-k-byrna-technologies-inc-files-annual-report-1446d44a8a77.html",
+    "sha256": "b4d87d04acf8a843449e12127225dd4695f35dba39fac5d0daed0e269fb99dc9"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We also deployed a proprietary AI‑assisted advertising system designed to automate creative generation, audience targeting, content iteration, and bid optimization, resulting in improved marketing efficiency and reduced customer‑acquisition…",
+    "ref": 0,
+    "line": 135
+   },
+   {
+    "topic": "他要因",
+    "text": "(“Byrna LATAM”), a corporate joint venture formed to expand our operations and presence in South American markets.",
+    "ref": 0,
+    "line": 112
+   },
+   {
+    "topic": "他要因",
+    "text": "On August 19, 2024, we sold our 51% ownership interest to Fusady S.A., an affiliate of Bersa S.A.",
+    "ref": 0,
+    "line": 113
+   }
+  ]
+ },
+ {
+  "issuer": "ELA",
+  "cik": "0000701719",
+  "accession": "0000701719-26-000004",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "業務へのAI・機械学習の利用機会を評価中。データセンター需要にも言及。",
+  "other": "金銀価格の上昇を背景とした取引量の増加で、消費者部門の売上が47.7%増。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-18",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/ELA/10-k-envela-corp-files-annual-report-2f7b3cadc636.html",
+    "sha256": "48e87b62fe84fb250597557004955876c7c126247a0baae781506e77530f12cb"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "The Company continues to evaluate opportunities for AI and machine learning for practical applications that enhance processes and serve our business partners and customers.",
+    "ref": 0,
+    "line": 416
+   },
+   {
+    "topic": "AI",
+    "text": "Its demand in industrial applications is being driven by battery energy storage, AI-driven data centers, and electric vehicles.",
+    "ref": 0,
+    "line": 163
+   },
+   {
+    "topic": "他要因",
+    "text": "Consumer Segment Sales in the consumer segment increased by $62,248,071, or 47.7%, during the year ended December 31, 2025, to $192,717,539, as compared to $130,469,468 during the same period in Fiscal 2024.",
+    "ref": 0,
+    "line": 643
+   },
+   {
+    "topic": "他要因",
+    "text": "The change was primarily attributed to higher transaction volumes, which were supported by the upward movement in gold and silver prices throughout the year.",
+    "ref": 0,
+    "line": 644
+   }
+  ]
+ },
+ {
+  "issuer": "INTG",
+  "cik": "0000069422",
+  "accession": "0001493152-26-044490",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料から社内でのAI利用を確認できず。",
+  "other": "客室単価と稼働率の上昇、出張・会議需要の改善、客室14室の追加が寄与。",
+  "tags": [
+   "価格・数量",
+   "需要"
+  ],
+  "sources": [
+   {
+    "date": "2026-09-28",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/INTG/10-k-intergroup-corp-files-annual-report-e72f9e8942b3.html",
+    "sha256": "52a132af41e807c9a94b92176377926f83093fcebfb8076ed66d0cd03b5e22b9"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "The improvement primarily reflected higher room revenue resulting from increased average daily rate, higher occupancy, improved business travel and convention demand, and the addition of 14 guestrooms to available inventory effective…",
+    "ref": 0,
+    "line": 305
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase was partially offset by higher Hotel operating expenses and by the absence of the $1.030 million management incentive fee waiver recognized as a reduction of Hotel operating expenses in fiscal 2025.",
+    "ref": 0,
+    "line": 306
+   }
+  ]
+ },
+ {
+  "issuer": "YDDL",
+  "cik": "0002034723",
+  "accession": "0001213900-26-048051",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料から社内でのAI利用を確認できず。",
+  "other": "アジア太平洋地域の需要増で販売数量が増加。原材料の仕入価格低下で利幅も改善。",
+  "tags": [
+   "価格・数量",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-04-27",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/YDDL/20-f-one-one-green-technologies-inc-files-annual-report-foreign-issue-43b4c5d74fd8.html",
+    "sha256": "6522e22320c5ff62c4dceb4f972ee4e84168009124e1384d1bc32c4822376ce7"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "In 2025, the Company experienced a notable increase in sales volume for its copper-based and aluminum alloy ingots, primarily driven by stronger demand across key end markets in Asian-pacific region.",
+    "ref": 0,
+    "line": 1034
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase in margin for the fiscal year ended December 31, 2025 was mainly due to the lower purchase price of raw material.",
+    "ref": 0,
+    "line": 1040
+   }
+  ]
+ },
+ {
+  "issuer": "CECO",
+  "cik": "0000003197",
+  "accession": "0001193125-26-085815",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "生成AIを使った犯罪リスクや顧客要件の変化に言及。自社の実績は未確認。",
+  "other": "第1四半期に流体事業を売却。約1億2,940万ドルの売上は直近12カ月の買収によるもの。部門によっては増員にも言及。",
+  "tags": [
+   "売却・分離",
+   "買収・統合"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-02",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/CECO/10-k-ceco-environmental-corp-files-annual-report-069b203ed379.html",
+    "sha256": "46c720d3632c9536c57cd10e4827bbada271092cf5c094f96bf8e161751ad438"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…sophisticated and targeted computer crime, including utilization of generative artificial intelligence, pose a risk to the security of our systems and networks and the confidentiality, availability and integrity of our data and communicati…",
+    "ref": 0,
+    "line": 535
+   },
+   {
+    "topic": "AI",
+    "text": "We must also be responsive to any technological developments, including expanded use of data analytics, artificial intelligence, and machine learning, and related changing customer requirements.",
+    "ref": 0,
+    "line": 377
+   },
+   {
+    "topic": "他要因",
+    "text": "While we divested of the fluid handling business (also known as the Global Pump Solutions business) in the first quarter of 2025, we retained historical asbestos liabilities and the related legacy insurance policies.",
+    "ref": 0,
+    "line": 449
+   },
+   {
+    "topic": "他要因",
+    "text": "Approximately $129.4 million of net sales is attributable to acquisitions that occurred during the preceding twelve-month period.",
+    "ref": 0,
+    "line": 825
+   },
+   {
+    "topic": "他要因",
+    "text": "The increase is primarily attributed to higher headcount to support the Company’s growth and strategic initiatives.",
+    "ref": 0,
+    "line": 831
+   }
+  ]
+ },
+ {
+  "issuer": "ARIS",
+  "cik": "0001964504",
+  "accession": "0001964504-26-000012",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "40-F本体と通期発表では社内AI導入の根拠を確認できず。",
+  "other": "金の年間生産量が22%増加。第4四半期にSoto Norteの残り49%を取得。",
+  "tags": [
+   "価格・数量",
+   "買収・統合"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-11",
+    "title": "40-F 公開転載（本体・別紙除く）",
+    "url": "https://www.stocktitan.net/sec-filings/ARIS/40-f-aris-mining-corp-annual-report-canadian-issuer-b7dfd858475b.html",
+    "sha256": "b623e0ce91e98e9cd1988b346c5e0116e33c706ef828bf0d4b67cf9127384286"
+   },
+   {
+    "date": "2026-03-11",
+    "title": "Aris Mining Reports Q4 and Full Year 2025 Results",
+    "url": "https://www.stocktitan.net/news/ARIS/aris-mining-reports-q4-and-full-year-2025-m8gpt0hosk47.html",
+    "sha256": "fed3d2826463830c4f720d868c65d66962c78660e22fedc6d9d9efa96bb96b60"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "Figure 1: Strong AISC Margin Growth ($ million) – Segovia 2025 Financial Performance 2025 production of 256,503 ounces (oz) of gold, exceeding the guidance midpoint (230,000-275,000 oz), and a 22% increase from 210,955 oz in 2024.",
+    "ref": 1,
+    "line": 2
+   },
+   {
+    "topic": "他要因",
+    "text": "…the Juby Gold Project; partially offset by - $77 million of debt repayment and servicing; - $60 million cash used for the Q4 2025 acquisition of the remaining 49% interest in Soto Norte; and - $196 million invested in growth capital.",
+    "ref": 1,
+    "line": 7
+   }
+  ]
+ },
+ {
+  "issuer": "INVX",
+  "cik": "0001042893",
+  "accession": "0001193125-26-067228",
+  "kind": "計画・可能性",
+  "impact": "効果未確認",
+  "ai": "自社システムへのAI統合は初期段階。効果の実現には不確実性があると説明。",
+  "other": "北米のシェア拡大に加え、合併やDWS・SCF・Citadel買収が北米・海外の増収に寄与。",
+  "tags": [
+   "買収・統合"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/INVX/10-k-innovex-international-inc-files-annual-report-aba6cf47f2c3.html",
+    "sha256": "70cf6b5bd92e79fef2e9995a58a8e03438cc146f5de8523d44fe4e78adeb673c"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "We are in the early stages of integrating AI tools into our systems, and we expect our third-party service providers as well as our competitors will also develop or use such tools.",
+    "ref": 0,
+    "line": 973
+   },
+   {
+    "topic": "AI",
+    "text": "We cannot provide assurance that we will realize any desired or anticipated benefits from AI, and we may face challenges in properly implementing this technology.",
+    "ref": 0,
+    "line": 975
+   },
+   {
+    "topic": "他要因",
+    "text": "32 Year Ended December 31, 2025 Compared to Year Ended December 31, 2024 Revenues Our NAM market revenue for the year ended December 31, 2025 was $511.2 million, an increase of $150.1 million from the year ended December 31, 2024, primarily…",
+    "ref": 0,
+    "line": 1203
+   },
+   {
+    "topic": "他要因",
+    "text": "Our International and Offshore market revenue for the year ended December 31, 2025 was $467.1 million, an increase of $167.4 million from the year ended December 31, 2024, primarily driven by increased business operations due to the…",
+    "ref": 0,
+    "line": 1205
+   }
+  ]
+ },
+ {
+  "issuer": "KALU",
+  "cik": "0000811596",
+  "accession": "0001193125-26-059575",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "AI導入が雇用や競争力に及ぼし得る影響に言及。実績は未確認。",
+  "other": "再編費用は前期760万ドルから190万ドルに減少。費用反動による増益を考慮。",
+  "tags": [
+   "人員再編",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-19",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/KALU/10-k-kaiser-aluminum-corp-files-annual-report-75d53ee033b2.html",
+    "sha256": "d4227c89af3b5de2a66063aee58a709e2467b387eac6e055781b5d44d0f86520"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "introduction of artificial intelligence and the potential additional investment, potential impact on our competitive positioning, and potential impact on our workforce, among other factors;",
+    "ref": 0,
+    "line": 609
+   },
+   {
+    "topic": "AI",
+    "text": "…and other stakeholders continue to focus on sustainability considerations relating to businesses, including climate change and greenhouse gas emissions, data privacy, artificial intelligence, human capital and diversity and inclusion.",
+    "ref": 0,
+    "line": 557
+   },
+   {
+    "topic": "他要因",
+    "text": "Restructuring costs of $1.9 million and $7.6 million for the years ended December 31, 2025 and 2024, respectively, reflect the impacts of our restructuring plans.",
+    "ref": 0,
+    "line": 739
+   }
+  ]
+ },
+ {
+  "issuer": "GOGO",
+  "cik": "0001537054",
+  "accession": "0001193125-26-082487",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "AI活用の拡大に伴う研修の必要性や精度のリスクに言及。効果は未確認。",
+  "other": "前年のSatcom Direct買収費用の反動で一般管理費が6.7%減少。退職関連費用も開示。",
+  "tags": [
+   "買収・統合",
+   "費用・税制"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-27",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/GOGO/10-k-gogo-inc-files-annual-report-e1d4facfc477.html",
+    "sha256": "137eed1fc72dcf954cb7c6b8b3af4c44ef835934349b677e49291547e2f7c06c"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "As artificial intelligence (“AI”) evolves and to the extent that we use it more in our business, we may also need to train our employees to use AI effectively and/or realign certain employee roles.",
+    "ref": 0,
+    "line": 607
+   },
+   {
+    "topic": "AI",
+    "text": "This could reduce the effectiveness of AI tools and adversely impact us and our operations to the extent we rely on the work product of such technology in our operations.",
+    "ref": 0,
+    "line": 783
+   },
+   {
+    "topic": "他要因",
+    "text": "…Expenses General and administrative expenses decreased 6.7% to $116.7 million for the year ended December 31, 2025, as compared with $125.1 million for the prior year due to the acquisition costs for Satcom Direct in the prior year.",
+    "ref": 0,
+    "line": 1294
+   },
+   {
+    "topic": "他要因",
+    "text": "For the year ended December 31, 2024, consists of change-in-control bonuses of $29.7 million, severance and other compensation-related costs of $3.8 million, and due diligence and advisory fees of $20.0 million.",
+    "ref": 0,
+    "line": 1334
+   }
+  ]
+ },
+ {
+  "issuer": "SMTI",
+  "cik": "0000714256",
+  "accession": "0001493152-26-012352",
+  "kind": "導入未確認",
+  "impact": "効果未確認",
+  "ai": "対象資料から社内でのAI利用を確認できず。",
+  "other": "赤字継続のTHP事業を9月に停止し、非継続事業に区分。連結範囲の変化に注意。",
+  "tags": [
+   "売却・分離",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-03-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SMTI/10-k-sanara-med-tech-inc-files-annual-report-3fd6373e43da.html",
+    "sha256": "a37575d9485c0280c4f2b2d4acbc16a8f17cea2c53a78bdec5a459ea3930cfc8"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "他要因",
+    "text": "Persistent losses related to THP and a lack of any firm commitments from potential investors led management and our Board of Directors to decide to discontinue THP’s operations in mid-September 2025 and shift our focus exclusively on…",
+    "ref": 0,
+    "line": 85
+   },
+   {
+    "topic": "他要因",
+    "text": "As a result of this decision, THP met the accounting requirements to be classified under discontinued operations as of September 30, 2025.",
+    "ref": 0,
+    "line": 86
+   }
+  ]
+ },
+ {
+  "issuer": "HXHX",
+  "cik": "0001936817",
+  "accession": "0001213900-26-050203",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "中国の先端技術産業への支援策の中でAIに言及。自社活用は確認できず。",
+  "other": "2025年上期にLongandaとHaiyueを売却。会社は成長への影響を否定しているが人数の範囲に注意。",
+  "tags": [
+   "売却・分離",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-04-30",
+    "title": "20-F 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/HXHX/20-f-haoxin-holdings-ltd-files-annual-report-foreign-issuer-af1780ac99c5.html",
+    "sha256": "52efdaa1a95fbca16bd8f9a83ad28a18d7a61c8c2eb82a5858a72f3133827a0c"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "…the China/United States trade deficit and (ii) limiting the planned $300 billion Chinese government support for advanced technology industries, including artificial intelligence, semiconductors, electric cars, and commercial aircraft.",
+    "ref": 0,
+    "line": 675
+   },
+   {
+    "topic": "他要因",
+    "text": "…our operations through our subsidiaries, Ningbo Haoxin, Zhejiang Haoxin, Longanda and Haiyue, Longanda and Haiyue were divested in the first half of 2025, and such disposal has not impacted the steady growth of the Company’s business.",
+    "ref": 0,
+    "line": 79
+   }
+  ]
+ },
+ {
+  "issuer": "SWBI",
+  "cik": "0001092796",
+  "accession": "0001193125-26-274254",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "従業員のAI利用に伴う機密漏洩リスクに言及。具体的な導入効果は未確認。",
+  "other": "通期増収率は10.4%。会社は主力分野の出荷や新規分野での進展を説明。",
+  "tags": [
+   "価格・数量"
+  ],
+  "sources": [
+   {
+    "date": "2026-06-17",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/SWBI/10-k-smith-wesson-brands-inc-files-annual-report-94c8e2ef18f0.html",
+    "sha256": "6a3be588fc084bbeea6826fa36002a85eae6f9f62c0a84ce700d9d0c204b542e"
+   },
+   {
+    "date": "2026-06-17",
+    "title": "Smith & Wesson Brands, Inc. Reports Fourth Quarter and Full Fiscal 2026 Financial Results",
+    "url": "https://www.stocktitan.net/news/SWBI/smith-wesson-brands-inc-reports-fourth-quarter-and-full-fiscal-2026-ixp7fbke653o.html",
+    "sha256": "0e46fa59d60fce4ab0e8971752fa9a16bb0db37624e197235a9e94a5a3e155f6"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Our workforce may use AI technology, such as generative AI, which may result in the exposure of our confidential or proprietary information to unauthorized third parties, the misuse of our intellectual property, and claims against us…",
+    "ref": 0,
+    "line": 886
+   },
+   {
+    "topic": "他要因",
+    "text": "Full Year Fiscal 2026 Financial Highlights Net sales were $523.8 million , an increase of $49.2 million , or 10.4% , over the prior fiscal year.",
+    "ref": 1,
+    "line": 9
+   },
+   {
+    "topic": "他要因",
+    "text": "Gross profit increased $13.9 million, or 10.9%, over the prior fiscal year, primarily because of higher sales volume.",
+    "ref": 0,
+    "line": 948
+   },
+   {
+    "topic": "他要因",
+    "text": "We outperformed our competitors in our core categories and achieved meaningful progress in segments that we hadn't historically competed in.",
+    "ref": 1,
+    "line": 20
+   }
+  ]
+ },
+ {
+  "issuer": "BELFB",
+  "cik": "0000729580",
+  "accession": "0001437749-26-005354",
+  "kind": "リスク・制度",
+  "impact": "効果未確認",
+  "ai": "公開AI基盤に機密データを渡すリスクを説明。自社の削減実績は未確認。",
+  "other": "Enerconの売上が通期で寄与。航空宇宙などの需要回復もあり、通期の粗利率は37.8%から39.1%へ改善。",
+  "tags": [
+   "需要",
+   "買収・統合"
+  ],
+  "sources": [
+   {
+    "date": "2026-02-24",
+    "title": "10-K 公開転載",
+    "url": "https://www.stocktitan.net/sec-filings/BELFA/10-k-bel-fuse-inc-nj-files-annual-report-a46c58011cb1.html",
+    "sha256": "a21347e611ba38646ac30fc7e91312d863210098596e9297927b35e2586dc66d"
+   },
+   {
+    "date": "2026-02-17",
+    "title": "Bel Reports Fourth Quarter and Full Year 2025 Results",
+    "url": "https://www.stocktitan.net/news/BELFA/bel-reports-fourth-quarter-and-full-year-2025-7pxglqso268x.html",
+    "sha256": "38b1db4075e88b6164c4ed12ce775b26af47bc2fed24a590f0ee04573ea9bd92"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "Artificial intelligence (\"AI\") increases cybersecurity risks due to attacks crafted using AI including more effective phishing, false voice or image attacks.",
+    "ref": 0,
+    "line": 595
+   },
+   {
+    "topic": "AI",
+    "text": "…associated with utilization of technologies or applications the functionality of which relies upon externalizing data into public AI platforms, including the potential for unauthorized access or manipulation of sensitive information.",
+    "ref": 0,
+    "line": 596
+   },
+   {
+    "topic": "他要因",
+    "text": "Up 26.3% from 2024 Gross profit margin of 39.1% , up from 37.8% in 2024 GAAP net earnings attributable to Bel shareholders of $61.5 million in 2025, compared to net earnings of $41.0 million in 2024.",
+    "ref": 1,
+    "line": 8
+   },
+   {
+    "topic": "他要因",
+    "text": "\"This achievement reflects strong demand across commercial aerospace and defense, and a continued recovery in our networking and distribution channels.",
+    "ref": 1,
+    "line": 10
+   },
+   {
+    "topic": "他要因",
+    "text": "As a result, we benefited from a full year of Enercon's sales in 2025 within our Power Solutions and Protection segment.",
+    "ref": 0,
+    "line": 684
+   }
+  ]
+ },
+ {
+  "issuer": "CYAB",
+  "cik": "0002032341",
+  "accession": "0001213900-26-034218",
+  "kind": "製品・顧客",
+  "impact": "効果未確認",
+  "ai": "翌期の2026年1〜3月決算で、情報操作の検知を支援するAI製品を説明。対象期の社内利用は未確認。",
+  "other": "企業結合は2026年3月末。元の利益と結合前の10-Kを同一範囲で照合できず。翌期発表の一時費用は当期には含めない。",
+  "tags": [
+   "買収・統合",
+   "集計範囲"
+  ],
+  "sources": [
+   {
+    "date": "2026-05-15",
+    "title": "Cyabra Reports First Quarter 2026 Results and Highlights Commercial Progress Following Nasdaq Listing",
+    "url": "https://www.stocktitan.net/news/CYAB/cyabra-reports-first-quarter-2026-results-and-highlights-commercial-ffxnh5tnw04y.html",
+    "sha256": "b5d16454756c9305076810a29f9be9404464e4ddeb885a6eab5d3b9a0f0aec8d"
+   }
+  ],
+  "quotes": [
+   {
+    "topic": "AI",
+    "text": "(Nasdaq: CYAB ) (\"Cyabra\" or the \"Company\"), an AI-powered digital trust platform that helps governments and enterprises detect coordinated manipulation and protect digital trust and authenticity, today announced financial results for…",
+    "ref": 0,
+    "line": 1
+   },
+   {
+    "topic": "AI",
+    "text": "About Cyabra Cyabra is an AI-powered digital trust platform that helps governments, enterprises and public figures detect coordinated manipulation, understand online narratives and protect trust and authenticity in digital environments.",
+    "ref": 0,
+    "line": 44
+   },
+   {
+    "topic": "他要因",
+    "text": "In late March 2026, we completed our business combination and began trading on Nasdaq.",
+    "ref": 0,
+    "line": 9
+   },
+   {
+    "topic": "他要因",
+    "text": "Our Q1 results reflect revenue and margin growth while also including certain non-cash and one-time transaction-related costs associated with that milestone, principally $5.2 million of share-based compensation expense and $3.4 million…",
+    "ref": 0,
+    "line": 10
+   }
+  ]
+ }
+]

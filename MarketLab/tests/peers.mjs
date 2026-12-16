@@ -1,0 +1,125 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import {pathToFileURL} from 'node:url'
+
+const url=process.argv[2]||pathToFileURL(path.resolve(import.meta.dirname,'../../MarketAtlas.html')).href
+const executablePath=process.env.CHROME_BIN||['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe'].find(fs.existsSync)
+const browser=await chromium.launch({executablePath,headless:true})
+try{
+  const p=await browser.newPage({viewport:{width:1920,height:1160}})
+  p.setDefaultTimeout(22000)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  const el=s=>p.locator(s).first()
+  const btn=name=>p.getByRole('button',{name,exact:true}).first().click()
+  const choose=(name,value)=>p.getByLabel(name,{exact:true}).selectOption(value)
+  const search=async ticker=>{
+    await el('.find input').fill(ticker)
+    await el('.find .drop button').waitFor()
+    await p.keyboard.press('Enter')
+    await p.waitForFunction(t=>document.querySelector('.mx-head strong')?.textContent===t,ticker)
+  }
+  const tickers=()=>p.locator('.mx-table tbody button').allTextContents()
+  const snap=async name=>{
+    if(process.env.ATLAS_SCREENSHOTS)await p.screenshot({path:path.join(process.env.ATLAS_SCREENSHOTS,name+'.png')})
+  }
+  const fit=async(width,height)=>{
+    await p.setViewportSize({width,height})
+    await p.waitForTimeout(200)
+    const overflow=await p.evaluate(()=>['html','.mx','.mx-settings','.mx-groups','.mx-profile','.mx-history','.mx-table'].flatMap(s=>{
+      const e=document.querySelector(s)
+      if(e.scrollWidth>e.clientWidth+1||s!=='.mx-table'&&innerWidth>=1500&&e.scrollHeight>e.clientHeight+1){
+        return [[s,e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight]]
+      }
+      return []
+    }))
+    assert.deepEqual(overflow,[],width+' × '+height+' overflow '+JSON.stringify(overflow))
+  }
+  await p.goto(url,{timeout:55000})
+  await btn('多軸比較')
+  await el('.mx-table tbody').waitFor()
+  assert.equal((await tickers()).length,10)
+  assert.equal(await el('.mx-head strong').innerText(),'AAPL')
+  assert.equal(await p.locator('.mx-graph i').count(),16)
+  await search('GOOG')
+  assert(!(await tickers()).includes('GOOGL'))
+  const values=await p.locator('button.mx-group-row').allInnerTexts()
+  assert.match(values[0],/7.83倍\s*\+4.6%/)
+  assert.match(values[1],/9.08倍\s*-9.8%/)
+  assert.match(await el('.mx-groups [role=status]').innerText(),/逆転/)
+  for(const [w,h] of [[3840,2560],[2560,1580],[1920,1160],[1536,900],[1366,780]]){
+    await fit(w,h)
+    if(w===1920||w===1536)await snap('peers-'+w)
+  }
+  await fit(1920,1160)
+  const first=await tickers()
+  await choose('評価指標','pe_trailing')
+  assert.deepEqual(await tickers(),first)
+  await choose('評価指標','price_change_60d_pct')
+  assert.match(await el('button.mx-group-row').innerText(),/pt/)
+  await btn('同セクター')
+  await btn('市場・需給')
+  await p.locator('.mx-sensitivity button').filter({hasText:'30社'}).click()
+  assert.equal((await tickers()).length,30)
+  const second=(await tickers())[1]
+  await btn(second)
+  assert.equal(await el('.mx-party+.mx-party strong').innerText(),second)
+  await btn('FCF率')
+  await p.locator('.mx-graph button').first().hover()
+  assert.match(await el('.mx-party').innerText(),/2022-12/)
+  await btn(second+' を基準に')
+  assert.equal(await el('.mx-head strong').innerText(),second)
+  await btn('GOOG に戻る')
+  await choose('比較社数','10')
+  await btn('業種横断')
+  await btn('比較軸')
+  await btn('軸を追加')
+  assert.equal(await p.locator('.mx-weight').count(),7)
+  await choose('比較軸 7','sales_floor_3y')
+  await p.getByLabel('3年の最低増収率の重み').fill('0')
+  assert.deepEqual(await tickers(),first)
+  await p.getByLabel('通期売上高の重み').fill('0')
+  assert.notDeepEqual(await tickers(),first)
+  await btn('初期の6軸に戻す')
+  await search('TSM')
+  await el('.mx-check .warn').waitFor()
+  await btn('欠損軸の重みを0にする')
+  assert.equal((await tickers()).length,10)
+  await choose('比較軸のセット','3年の持続性')
+  await btn('3年の変化')
+  assert.match(await el('.mx-profile').innerText(),/18.94%/)
+  assert.match(await el('.mx-party').innerText(),/TWD/)
+  await search('ASML')
+  assert.match(await el('.mx-profile').innerText(),/15.55%/)
+  await btn('計算方法')
+  await el('dialog[open]').waitFor()
+  await p.keyboard.press('Escape')
+  await btn('比較を閉じる')
+  await btn('多軸比較')
+  assert.equal(await p.getByLabel('比較軸のセット').inputValue(),'3年の持続性')
+  await search('MSFT')
+  await btn('同業種')
+  await btn('人材・技術')
+  await fit(1536,900)
+  const fetchCSV=p.waitForEvent('download')
+  await btn('比較CSV')
+  const csv=fs.readFileSync(await (await fetchCSV).path(),'utf8').trim().split(/\r?\n/)
+  assert.equal(csv.length,12)
+  assert(csv[0].includes('weights')&&csv[0].includes('ct_dream')&&csv[1].includes('MSFT'))
+  await btn('この組で絞り込む')
+  assert.equal(await el('.summary-counter strong').innerText(),'11')
+  await btn('多軸比較の絞り込みを解除')
+  assert.equal(await el('.summary-counter strong').innerText(),'5,571')
+  await el('.finance-tab').click()
+  await choose('指標セット','3年の持続性')
+  assert.match(await p.getByLabel('X軸',{exact:true}).innerText(),/3年売上成長率/)
+  await btn('多軸比較')
+  await fit(1536,900)
+  await search('AAPL')
+  await btn('AAPL の決算')
+  await el('.cp.panel').waitFor()
+  assert.deepEqual(errors,[])
+  console.log('Peer analysis, live weights, groups, history, missing data, CSV, filter transfer and Windows layout OK')
+}finally{await browser.close()}

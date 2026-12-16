@@ -1,0 +1,653 @@
+[
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part01.parquet",
+  "bytes": 89751562,
+  "sha256": "9b6e0943d3c819e272b41acba3ed2bf2bfe4eba57509122ed73a7eef5d20714a"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part02.parquet",
+  "bytes": 104847844,
+  "sha256": "3f05326369c1abea98f13d7cb771dc739cd6eabbea16209d05d1a7ee2dcf8d38"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part03.parquet",
+  "bytes": 117851653,
+  "sha256": "5b180630ce83a4231f7519025a2172a82aa8f41a17258f826af2621cc9d7d5e0"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part04.parquet",
+  "bytes": 93460599,
+  "sha256": "e863a12c229200e325d15c92015b7920ef0f11c4de503a729a8904f77225d066"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part05.parquet",
+  "bytes": 116805211,
+  "sha256": "0eadddcfcf43b81717eedde3aca325508e82f8984e43ad6a013cc0505a6bfbf4"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part06.parquet",
+  "bytes": 135401004,
+  "sha256": "318ff45ca1264756f0bd5dfa0d6d72c6d940935458114e2acd54209ce945259b"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part07.parquet",
+  "bytes": 125884814,
+  "sha256": "f8a1fee07e1326904e7d47b874a09d5f083487fe6773a3854134999aa56642ba"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-01-part08.parquet",
+  "bytes": 32924924,
+  "sha256": "48661c8e0e7abb0ac58bd19dc17bb0cd1f288298a238eebe1cafdb05239eec5b"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part01.parquet",
+  "bytes": 118834452,
+  "sha256": "293ad55aff7fb641f7f31ad0bbde06296e680934c2a54e5e0830532c73c7b68a"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part02.parquet",
+  "bytes": 120105101,
+  "sha256": "7f5f3a9b4dbeafe0754fe51dcf19712e42c5b9831f1f7ec31963a406555a679e"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part03.parquet",
+  "bytes": 126594452,
+  "sha256": "d9e1ab6fc4258398719e9cfffda9be92146f71e6398005dd3f7a74786bdc2636"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part04.parquet",
+  "bytes": 127959111,
+  "sha256": "3ba96113f8932880daea8016337e8607491428a6a7bf8067eb870af2f612c323"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part05.parquet",
+  "bytes": 123107883,
+  "sha256": "477a6672a24d0eddbd85ef78d42947e3b019bcd4ed6c966323ce5e362e3b0ed6"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part06.parquet",
+  "bytes": 123032342,
+  "sha256": "f7a89d5a1308c61433de68208fa202eb74b19febdbb64d740772e57499cac60f"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part07.parquet",
+  "bytes": 156518819,
+  "sha256": "3cb873e3f3431ad002237d31794fec56828b85f4cd8132d865c4fd715bf5d50f"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part08.parquet",
+  "bytes": 149795627,
+  "sha256": "32c742144ee353e9d88bb49399383886868116ef35cd916c3fcd0e09358e46fb"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-02-part09.parquet",
+  "bytes": 135555509,
+  "sha256": "e49b39f9907218d558a56c2c45aff02e62482eeab48c3e38d3afcea994fcc419"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part01.parquet",
+  "bytes": 100901358,
+  "sha256": "8e132b4c3139b26ca9aa4e0c3b3f049c6f149fc5ea342b91740986788a735fca"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part02.parquet",
+  "bytes": 109225593,
+  "sha256": "c529d5a555b02e9de3225242ec03362f68de602796c04dfe1378b653895424df"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part03.parquet",
+  "bytes": 100259091,
+  "sha256": "63b22e92ef55f3c46eebefabfae4f9d1ddcdec047420c05004c17f724ec647b3"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part04.parquet",
+  "bytes": 123462502,
+  "sha256": "87bed6c1898a49b845de4583df9a4ece28131c72b120846fde7e89739262a46a"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part05.parquet",
+  "bytes": 127003549,
+  "sha256": "dce55a204696a917b37b0c55ab72bce9109e5d16f1aca2b82f996ca802c3a229"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part06.parquet",
+  "bytes": 132398894,
+  "sha256": "b2a4b2d06e96dba6039465d7885da38747ed09b1428ed2db4b18c97438acbf76"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part07.parquet",
+  "bytes": 110134962,
+  "sha256": "4fea1a39a88ff931da0edb6f0a11c27274bef8433bd58193affe0c63b5c178bf"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part08.parquet",
+  "bytes": 151756056,
+  "sha256": "c3a9803522c46979c091284d541a79a15492155c90558b88b92356540e2b5a2a"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part09.parquet",
+  "bytes": 144711955,
+  "sha256": "115c46d714fd8e8b1f329ed5fd45940b4bc2a43cee057133faf50aac6d231a45"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part10.parquet",
+  "bytes": 143152772,
+  "sha256": "3e5e0733f10c4f503a299e895747f40894a27ad8e59821973defbc976c43176b"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-03-part11.parquet",
+  "bytes": 72177264,
+  "sha256": "e357d40d004ec54d76ca2ddc634aff94a201785112cbceba9a6b6d26bf77b39a"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part01.parquet",
+  "bytes": 95055971,
+  "sha256": "55c173af2f97767327aa0e8fe69f0582193b19afe6beed7604f784da69871498"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part02.parquet",
+  "bytes": 105066887,
+  "sha256": "585ab7f0e01d8b588e98057700a8b1dc04f31e8b3529072a8e5c29e51836a786"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part03.parquet",
+  "bytes": 102060247,
+  "sha256": "70302487741d1f0cead7b41bd15148a6d87c5d8253f754bf2d1ada161a588553"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part04.parquet",
+  "bytes": 128334763,
+  "sha256": "c3688d42e4336b3acd6472fecdd8da8a5b0237d340afac8dbd48015f03734b54"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part05.parquet",
+  "bytes": 121622310,
+  "sha256": "353102f5678965a9e1caed39b0516034f7617b57c9e62b32c3ddfdc8d3d8d4af"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part06.parquet",
+  "bytes": 125307956,
+  "sha256": "10dc25da27e33fe0e60a2e796168456967d3f612644f4399bd29d188d54ddfba"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part07.parquet",
+  "bytes": 155256669,
+  "sha256": "868eb7fba432deac98569fc0fe381f78453a5fd6d6d7ab03ca281ee90c0ba41e"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part08.parquet",
+  "bytes": 143458382,
+  "sha256": "f908ae089f56491ee58e45523577c8807e3b9ae409ad6997b0d697e61243ee10"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part09.parquet",
+  "bytes": 134194502,
+  "sha256": "5c6988dc1552417c59c1a80c25bac2251146279fb075b4321d81421a6fa790ef"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-04-part10.parquet",
+  "bytes": 47282358,
+  "sha256": "1c7e33bb743ae1e9c7bb8fbf8305c24a24c9787eb504b49b862520dda1a84254"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part01.parquet",
+  "bytes": 87565398,
+  "sha256": "a0e8e4676c94cf74214fb92bd7d3d21dc4e863f03fdb0cbda5f392d5900a79a6"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part02.parquet",
+  "bytes": 96056612,
+  "sha256": "4b071d620211107360b6e98dd2295556e02865ba2d9ba11d51e43dee83fa69f8"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part03.parquet",
+  "bytes": 101258750,
+  "sha256": "f905e0846590ded3d01fa38b6e42b9bc59ff95be5d3c2086946a48ba6eac9e93"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part04.parquet",
+  "bytes": 135062770,
+  "sha256": "0d7e08497e01ebc83f4e2b5b7fff4bb91645d9e2cdc91bf371dc890fb13d2597"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part05.parquet",
+  "bytes": 102982747,
+  "sha256": "5579729201a712c999b90a44bc528c541881c8ac2055f3c69df62a28754bea19"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part06.parquet",
+  "bytes": 125441505,
+  "sha256": "5cee8c0bda4c433b817bb4d1d9b35192aa192bf47a1028434a0c53d7ce8704bd"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part07.parquet",
+  "bytes": 128506909,
+  "sha256": "e0c659bd523b304d08a33b6dd421abd3d39b3370a72fbec514ae033adcbde263"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part08.parquet",
+  "bytes": 155685351,
+  "sha256": "1a69ad10d04ace84b2e729a48ec4fa6c4d57ae64d84d2037e9b418fd043fa69e"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part09.parquet",
+  "bytes": 143996810,
+  "sha256": "1f9b00cac099eec4360230834191d942ab350823f017788df877216e5f8d4203"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part10.parquet",
+  "bytes": 140841662,
+  "sha256": "918a00c96d087e825b132b2f5279fa384f160806f822e6388d027a3d651bd475"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-05-part11.parquet",
+  "bytes": 23192825,
+  "sha256": "e7343572b8f538c0c228d9489f95ad74359123aa9a82cd7bf9158c3e912a463d"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part01.parquet",
+  "bytes": 88345031,
+  "sha256": "638429226f92360087f0ad49f18c077e9fb90664a3718280ef69107c3121540c"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part02.parquet",
+  "bytes": 97583552,
+  "sha256": "be1b008f5ed4ce39cb4bc9d4add3940c5f1b744df734c640986d9d535993f2b3"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part03.parquet",
+  "bytes": 116447466,
+  "sha256": "5d00f201ff6c617b48755962ab488ad50bfdbabcac0b5524f082b39ff455aff4"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part04.parquet",
+  "bytes": 106015640,
+  "sha256": "8e15ae2d2539bd3b2b1e9c6e653af35d6de40e38afe7e0beac324aad6d4c0f19"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part05.parquet",
+  "bytes": 134890901,
+  "sha256": "ac0d733b3cbc6fe8001cc9e9699bfe996b74b2538f315eb2b80cf2c0456b8703"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part06.parquet",
+  "bytes": 139563334,
+  "sha256": "1617579c235d0200b539172bd0f2152575b7f0c40800ed62f6e9fb34c7794e64"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part07.parquet",
+  "bytes": 124113617,
+  "sha256": "6a7072b75430a7e13786ddde7a3cef08b85b7f099e2f937df1afc188b5d2871e"
+ },
+ {
+  "repo": "anonymous-md/EDGAR_FILINGS_DATASET_2022_2026H1",
+  "revision": "8c8d34e538536d4c38cdd911e5300a53ceecb37e",
+  "path": "data/parsed/sfd-v1-2026-06-part08.parquet",
+  "bytes": 4585073,
+  "sha256": "1772f19b47516c13baf27c7183ce652e37803547df43dcedf43e55268c9f1788"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260706.parquet",
+  "bytes": 68869409,
+  "sha256": "1578a815e71efd378378c589820851982354f09e181c73b9ba464edc9b09cc1a"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260710.parquet",
+  "bytes": 63509252,
+  "sha256": "63e69c4f968c309eea942c694f8c8e61ec32366737b1ff155219e86fa19e18eb"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260714.parquet",
+  "bytes": 73731321,
+  "sha256": "013200fd5ddc35369192f7e8d95a8b71a03d29a062198765dd01c8ee92352098"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260717.parquet",
+  "bytes": 84058111,
+  "sha256": "22a4505a17d85689ca4978ee29c6651b79ffe0942342901b9ba59003c2328d06"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260720.parquet",
+  "bytes": 104825523,
+  "sha256": "1186e6a9cb2a28679aed129f51e1e64cdc1b2915318f84edea386b906114ca8e"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260723.parquet",
+  "bytes": 175591233,
+  "sha256": "2a24a8856cb60d2df117870d9b4c7583d7b9e8d1b1893622528b8a0af118d5fc"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260724.parquet",
+  "bytes": 222955823,
+  "sha256": "fc9543b0b804fb053ecea1ef0ae9c4c14e856fbeac29d5d1db44fd1565ac9db3"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260730.parquet",
+  "bytes": 403240490,
+  "sha256": "21883095e366522f2b3ce2ad79c6e3e71ee7cd172935fcee6482faf2a0cd1992"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260731.parquet",
+  "bytes": 253439130,
+  "sha256": "de978089cc2042ef10250bf8fd044614a30a9ebc547b14a160b1570772865978"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260812.parquet",
+  "bytes": 278177741,
+  "sha256": "dfe99e3236c07af03e0a2e70c0c5b294c54e1bbefafd2a2cb24be328fd1df51e"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260818.parquet",
+  "bytes": 174912200,
+  "sha256": "e4e1b4424bdc0d3a3cba9c206fd77fb361290576fd11d143f58a929732de3efe"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260819.parquet",
+  "bytes": 206635954,
+  "sha256": "33cc6a98d8cb2573981c59f1bd86d02d31139ca6821dc4f7de7b817096326676"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260825.parquet",
+  "bytes": 140595242,
+  "sha256": "930ed33ab5bd7606708cc7116a0af559469468dbc17b916ef3875a236f9c650b"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260826.parquet",
+  "bytes": 202263633,
+  "sha256": "4c85041f771f3b3d21e681df7a33dbfe2d81f1a3be52f163aaf290524bc2b127"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260903.parquet",
+  "bytes": 177487839,
+  "sha256": "09ea1ea0b57cffb8988e4633a9303653fb7296b72834b88b91fa32ad1ada2436"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260909.parquet",
+  "bytes": 84338739,
+  "sha256": "7dcce4d98ca688557d98aeb7876de51dd329239636bba697ce523b09945f4fe3"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260910.parquet",
+  "bytes": 68060820,
+  "sha256": "561195a6ae817daaa86a1d7486172a97cd72c7f41a0f97baddb9b5208a6aa852"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260911.parquet",
+  "bytes": 87812030,
+  "sha256": "2053679f90414eee8374c4dc3299e4cb89351e1c08b18e6d2abc17e2a059095b"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260914.parquet",
+  "bytes": 80645936,
+  "sha256": "7c19742c5577ec2d9bbd7755c4faada4cb60bf664dd292210f191670022dadae"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260916.parquet",
+  "bytes": 125080951,
+  "sha256": "ba48e458704dc0ecc7934f917557e1e755c75fd9fb4d393452b56e46f76879d1"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260917.parquet",
+  "bytes": 67478034,
+  "sha256": "f98637b3a9ae3915514a4cd4590306bcb1a0024a283bd486552112b5108f4c9c"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260922.parquet",
+  "bytes": 79194427,
+  "sha256": "18a25ecad691502e9162cdcc066c5966ce07b49026923d7106edd506a563829e"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260928.parquet",
+  "bytes": 382358109,
+  "sha256": "7fec275af305c3fbf442d822463b7309c56ecb8ea30653174edd18190a652425"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=3/20260930.parquet",
+  "bytes": 113891200,
+  "sha256": "7f16b9c88687bd45046d623c400e8a263a596acb14277ef8365d6d8339c34de8"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261008.parquet",
+  "bytes": 75675859,
+  "sha256": "c805c9fb7f8cbaf7c54e9d71765f807a678561fe77070675167e7aab5134d760"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261013.parquet",
+  "bytes": 85545791,
+  "sha256": "e016c3e44ebfb316f1cdf50f4649ed6d70c62f313aa4172e1bb66e89e51ffd52"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261016.parquet",
+  "bytes": 72144480,
+  "sha256": "179d9f20b518a0ba24454957313ae63c4f0b8dfaf9864ba1d5ece0dfd74fa1f1"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261026.parquet",
+  "bytes": 124311119,
+  "sha256": "b9f2e8b78a275ac4cbb25c569b86d8df9455d8104930d42110a06e2c3db165ef"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261110.parquet",
+  "bytes": 267407994,
+  "sha256": "c338720b975066313d8a22ceb77205546299443077ea10509ee61e7a95c48480"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261117.parquet",
+  "bytes": 297939579,
+  "sha256": "64611b6f42fb311814bd203b034d5952057153d2b734af67dbf9b0939570ca27"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261118.parquet",
+  "bytes": 125333055,
+  "sha256": "7348e77fd3ad38976e922d9c54c5755618e2cca7ea4f15ed005170f3f767cba5"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261119.parquet",
+  "bytes": 165373462,
+  "sha256": "e477c5050b807c24593262ae1ab1a88185a5789596ba7cbc8270a1132ade24b0"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261120.parquet",
+  "bytes": 185217602,
+  "sha256": "e492ba61df4420ff881911b6eb6e8c9bb4799ed7e2167751231f8e2a9ed92bc3"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261123.parquet",
+  "bytes": 201320177,
+  "sha256": "87f48a74d4e9f4beae3740f3f4b704bbf591809e6b93ca184b73b547b2776dd3"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261202.parquet",
+  "bytes": 117181388,
+  "sha256": "f2bbdc87901584b381bf1465dafe8fce9993fb3428b7bc5abdfae8ee87018bb4"
+ },
+ {
+  "repo": "lfqian/sec-edgar-feed",
+  "revision": "dd2800af16681ab34cc5c49b0ac0e754a57bcb15",
+  "path": "data/year=2026/quarter=4/20261204.parquet",
+  "bytes": 122704191,
+  "sha256": "c59b103527e98ac2f73bd76b789522a68fd1f73f629d448db08009c83f6ed6ce"
+ }
+]

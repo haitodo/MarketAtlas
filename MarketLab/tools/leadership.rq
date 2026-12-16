@@ -1,0 +1,46 @@
+# Run these three SELECT queries separately (XML format).
+# marketatlas-officers-20261215.csv
+SELECT DISTINCT ?org ?cik ?ticker ?company ?role ?person ?name ?ja ?gender ?dob ?precision ?died ?school WHERE {
+ hint:Query hint:optimizer "None".
+ VALUES ?market {wd:Q13677 wd:Q82059 wd:Q69336177}
+ ?listing ps:P414 ?market; pq:P249 ?ticker.
+ ?org p:P414 ?listing.
+ FILTER NOT EXISTS {?listing pq:P582 ?stop}
+ VALUES ?role {wdt:P169 wdt:P112}
+ ?org ?role ?person.
+ ?person wdt:P31 wd:Q5.
+ ?org rdfs:label ?company. FILTER(LANG(?company) IN ("en","mul"))
+ ?person rdfs:label ?name. FILTER(LANG(?name) IN ("en","mul"))
+ OPTIONAL { ?org wdt:P5531 ?cik. }
+ OPTIONAL { ?person rdfs:label ?ja. FILTER(LANG(?ja)="ja") }
+ OPTIONAL { ?person wdt:P21 ?gender. }
+ OPTIONAL { ?person p:P569 ?born. ?born a wikibase:BestRank; psv:P569 ?b. ?b wikibase:timeValue ?dob; wikibase:timePrecision ?precision. }
+ OPTIONAL { ?person wdt:P570 ?died. }
+ OPTIONAL { ?person wdt:P69 ?education. ?education rdfs:label ?school. FILTER(LANG(?school)="ja") }
+}
+
+# marketatlas-positions-20261215.csv
+SELECT DISTINCT ?person ?org ?employer ?start ?precision WHERE {
+ hint:Query hint:optimizer "None".
+ VALUES ?market {wd:Q13677 wd:Q82059 wd:Q69336177}
+ ?listing ps:P414 ?market; pq:P249 ?ticker.
+ ?org p:P414 ?listing.
+ FILTER NOT EXISTS {?listing pq:P582 ?stop}
+ VALUES ?role {wdt:P169 wdt:P112}
+ ?org ?role ?person.
+ ?person wdt:P31 wd:Q5.
+ OPTIONAL { ?person wdt:P108 ?job. ?job rdfs:label ?employer. FILTER(LANG(?employer)="ja") }
+ OPTIONAL { ?org p:P169 ?chief. ?chief ps:P169 ?person; pqv:P580 ?b. FILTER NOT EXISTS { ?chief pq:P582 ?end } ?b wikibase:timeValue ?start; wikibase:timePrecision ?precision. }
+}
+
+# marketatlas-other-20261215.csv
+SELECT DISTINCT ?person ?name ?ja ?gender ?dob ?precision ?died ?school WHERE {
+ VALUES ?article { <https://en.wikipedia.org/wiki/John_Ternus> <https://en.wikipedia.org/wiki/Ronald_Wayne> <https://en.wikipedia.org/wiki/Tim_Cook> <https://en.wikipedia.org/wiki/Dario_Amodei> <https://en.wikipedia.org/wiki/Daniela_Amodei> <https://en.wikipedia.org/wiki/Mike_Sicilia> <https://en.wikipedia.org/wiki/J._B._Straubel> <https://en.wikipedia.org/wiki/Ian_Wright_(engineer)> <https://en.wikipedia.org/wiki/Greg_Abel> <https://en.wikipedia.org/wiki/Warren_Buffett> }
+ ?article schema:about ?person.
+ ?person wdt:P31 wd:Q5; rdfs:label ?name. FILTER(LANG(?name)="en")
+ OPTIONAL { ?person rdfs:label ?ja. FILTER(LANG(?ja)="ja") }
+ OPTIONAL { ?person wdt:P21 ?gender. }
+ OPTIONAL { ?person p:P569 ?born. ?born a wikibase:BestRank; psv:P569 ?b. ?b wikibase:timeValue ?dob; wikibase:timePrecision ?precision. }
+ OPTIONAL { ?person wdt:P570 ?died. }
+ OPTIONAL { ?person wdt:P69 ?education. ?education rdfs:label ?school. FILTER(LANG(?school)="ja") }
+}

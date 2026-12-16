@@ -1,0 +1,48 @@
+ticker,cik,employer,motivated_pct,invested_pct,stay_pct,checked,url
+AAL,0000006201,American Airlines,33,60,7,2026-12-16,https://www.comparably.com/companies/american-airlines/mission
+AAPL,0000320193,Apple,60,66,16,2026-12-16,https://www.comparably.com/companies/apple/mission
+ABNB,0001559720,Airbnb,71,71,22,2026-12-16,https://www.comparably.com/companies/airbnb/mission
+ACN,0001467373,Accenture,74,59,6,2026-12-16,https://www.comparably.com/companies/accenture/mission
+ADBE,0000796343,Adobe,93,92,10,2026-12-16,https://www.comparably.com/companies/adobe/mission
+AMD,0000002488,AMD,33,70,0,2026-12-16,https://www.comparably.com/companies/amd/mission
+AMZN,0001018724,Amazon,70,75,14,2026-12-16,https://www.comparably.com/companies/amazon/mission
+BA,0000012927,Boeing,45,52,13,2026-12-16,https://www.comparably.com/companies/boeing/mission
+CMCSA,0001166691,Comcast,59,70,6,2026-12-16,https://www.comparably.com/companies/comcast/mission
+CRM,0001108524,Salesforce,64,92,16,2026-12-16,https://www.comparably.com/companies/salesforce/mission
+CSCO,0000858877,Cisco,67,74,10,2026-12-16,https://www.comparably.com/companies/cisco/mission
+CVS,0000064803,CVS Health,49,78,3,2026-12-16,https://www.comparably.com/companies/cvs-health/mission
+DELL,0001571996,Dell Technologies,61,68,2,2026-12-16,https://www.comparably.com/companies/dell-technologies/mission
+DIS,0001744489,The Walt Disney Company,68,62,17,2026-12-16,https://www.comparably.com/companies/the-walt-disney-company/mission
+F,0000037996,Ford Motor Company,63,91,9,2026-12-16,https://www.comparably.com/companies/ford-motor-company/mission
+FDX,0001048911,FedEx,60,70,4,2026-12-16,https://www.comparably.com/companies/fedex/mission
+GM,0001467858,General Motors,57,63,8,2026-12-16,https://www.comparably.com/companies/general-motors/mission
+GOOGL,0001652044,Google,72,76,19,2026-12-16,https://www.comparably.com/companies/google/mission
+GS,0000886982,Goldman Sachs,33,60,7,2026-12-16,https://www.comparably.com/companies/goldman-sachs/mission
+GTLB,0001653482,GitLab,100,75,75,2026-12-16,https://www.comparably.com/companies/gitlab/mission
+HD,0000354950,The Home Depot,69,78,8,2026-12-16,https://www.comparably.com/companies/the-home-depot/mission
+IBM,0000051143,IBM,69,89,7,2026-12-16,https://www.comparably.com/companies/ibm/mission
+JNJ,0000200406,Johnson & Johnson,75,84,0,2026-12-16,https://www.comparably.com/companies/johnson-johnson/mission
+LMT,0000936468,Lockheed Martin,53,61,14,2026-12-16,https://www.comparably.com/companies/lockheed-martin/mission
+LUV,0000092380,Southwest Airlines,75,72,20,2026-12-16,https://www.comparably.com/companies/southwest-airlines/mission
+LYFT,0001759509,Lyft,82,84,23,2026-12-16,https://www.comparably.com/companies/lyft/mission
+MAR,0001048286,Marriott,56,56,9,2026-12-16,https://www.comparably.com/companies/marriott/mission
+META,0001326801,Meta,66,76,17,2026-12-16,https://www.comparably.com/companies/meta/mission
+MSFT,0000789019,Microsoft,65,70,10,2026-12-16,https://www.comparably.com/companies/microsoft/mission
+NET,0001477333,Cloudflare,100,80,50,2026-12-16,https://www.comparably.com/companies/cloudflare/mission
+NFLX,0001065280,Netflix,89,92,7,2026-12-16,https://www.comparably.com/companies/netflix/mission
+NKE,0000320187,Nike,74,63,10,2026-12-16,https://www.comparably.com/companies/nike/mission
+NVDA,0001045810,NVIDIA,89,84,8,2026-12-16,https://www.comparably.com/companies/nvidia/mission
+ORCL,0001341439,Oracle,49,56,4,2026-12-16,https://www.comparably.com/companies/oracle/mission
+PFE,0000078003,Pfizer,71,80,7,2026-12-16,https://www.comparably.com/companies/pfizer/mission
+PLTR,0001321655,Palantir Technologies,100,57,37,2026-12-16,https://www.comparably.com/companies/palantir-technologies/mission
+SPCX,0001181412,SpaceX,75,76,46,2026-12-16,https://www.comparably.com/companies/spacex/mission
+SPOT,0001639920,Spotify,80,53,0,2026-12-16,https://www.comparably.com/companies/spotify/mission
+T,0000732717,AT&T,100,92,,2026-12-16,https://www.comparably.com/companies/att/mission
+TMUS,0001283699,T-Mobile,73,73,13,2026-12-16,https://www.comparably.com/companies/t-mobile/mission
+TSLA,0001318605,Tesla,88,85,46,2026-12-16,https://www.comparably.com/companies/tesla-motors/mission
+UAL,0000100517,United Airlines,33,52,7,2026-12-16,https://www.comparably.com/companies/united-airlines/mission
+UBER,0001543151,Uber,63,92,24,2026-12-16,https://www.comparably.com/companies/uber/mission
+UNH,0000731766,UnitedHealth Group,52,61,10,2026-12-16,https://www.comparably.com/companies/unitedhealth-group/mission
+VZ,0000732712,Verizon,62,62,5,2026-12-16,https://www.comparably.com/companies/verizon/mission
+WFC,0000072971,Wells Fargo,58,64,4,2026-12-16,https://www.comparably.com/companies/wells-fargo/mission
+WMT,0000104169,Walmart,49,58,8,2026-12-16,https://www.comparably.com/companies/walmart/mission

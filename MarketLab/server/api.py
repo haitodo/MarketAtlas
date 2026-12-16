@@ -1,0 +1,79 @@
+"""ローカルの固定スナップショットとビルド済み UI の配信。"""
+
+from pathlib import Path
+
+from fastapi import FastAPI, Response, HTTPException
+from urllib.error import HTTPError
+from .quotes import fetch_quotes, BATCH, RANGES
+from . import estimates
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .dataset import ROOT, build_dataset, encode
+
+
+def create_app(dist: Path | None = None) -> FastAPI:
+    data = build_dataset()
+    body = encode(data)
+    counts = {
+        "seed": len(data["seed"]),
+        "sbi": len(data["sbi"]),
+        "metrics": len(data["metrics"]),
+        "market": len(data["market"]["rows"]),
+        "finance": len(data.get("finance",{}).get("rows",[])),
+        "axes": len(data.get("finance",{}).get("axes",[])),
+    }
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=3)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+
+    @app.get("/api/health")
+    async def health():
+        return {"status": "ok", **counts}
+
+    allowed = {r["ticker"] for r in data["market"]["rows"]}
+
+    @app.get("/api/estimates")
+    def sales_estimates(symbols: str, response: Response):
+        tickers = list(dict.fromkeys(symbols.split(",")))
+        if len(tickers)>estimates.LIMIT or not allowed.issuperset(tickers):
+            raise HTTPException(400)
+        response.headers["Cache-Control"] = "no-store"
+        try:
+            return estimates.fetch(tickers)
+        except HTTPError as e:
+            if e.code == 429:
+                raise HTTPException(429, headers={'Retry-After': e.headers.get('Retry-After','90')})
+            raise HTTPException(502)
+        except (OSError, ValueError, KeyError, TypeError, OverflowError):
+            raise HTTPException(502)
+
+    @app.get("/api/quotes")
+    def quotes(symbols: str, period: str, response: Response):
+        tickers = symbols.split(",")
+        if period not in RANGES or len(tickers) > BATCH or not allowed.issuperset(tickers):
+            raise HTTPException(400)
+        response.headers["Cache-Control"] = "no-store"
+        try:
+            return fetch_quotes(tickers, period)
+        except HTTPError as e:
+            raise HTTPException(429 if e.code == 429 else 502) from e
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
+            raise HTTPException(502) from e
+
+    @app.get("/api/dataset")
+    async def dataset():
+        return Response(
+            content=body, media_type="application/json",
+            headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
+        )
+
+    public = dist if dist is not None else ROOT / "dist"
+    if (public / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=public, html=True), name="frontend")
+    else:
+        @app.get("/")
+        async def not_built():
+            return Response("UIのビルドが必要です。", status_code=503, media_type="text/plain")
+    return app

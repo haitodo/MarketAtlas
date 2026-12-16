@@ -1,0 +1,86 @@
+[
+  {
+    "tickers":["AAPL"], "cik":"0000320193", "end":"2026-09-26",
+    "url":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "cash":36305, "debt":80111, "securities":100630, "shares":14532.259,
+    "note":"CP 1,997 と社債等 78,114 を合算。有価証券は流動 20,417 と固定 80,213。"
+  },
+  {
+    "tickers":["GOOG","GOOGL"], "cik":"0001652044", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+    "cash":56334, "debt":126118, "securities":208764, "shares":12294,
+    "note":"長期債務 125,102 と流動分 1,016。A・B・C株の合計を使用し、選んだクラスの株価で全株を換算。"
+  },
+  {
+    "tickers":["MSFT"], "cik":"0000789019", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+    "cash":20281, "debt":35481, "securities":44228, "shares":7427,
+    "note":"債務は流動 4,391 と固定 31,090。短期投資を加算。"
+  },
+  {
+    "tickers":["NVDA"], "cik":"0001045810", "end":"2026-10-25",
+    "url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "cash":29089, "debt":32371, "securities":68642, "shares":24063,
+    "note":"流動資産の市場性債券 24,423 と市場性株式 44,219 を加算。株数は資本変動計算書の期末値。"
+  },
+  {
+    "tickers":["META"], "cik":"0001326801", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+    "cash":11222, "debt":83669, "securities":71227, "shares":2556,
+    "note":"長期債務 80,922 と流動分 2,747。A・B株合計。制限付き現金を除外。"
+  },
+  {
+    "tickers":["AMZN"], "cik":"0001018724", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+    "cash":55783, "debt":180332, "securities":58443, "shares":10811,
+    "note":"長期債務 173,125、流動分 6,827、短期借入 380 の合計。別掲のリース債務は含まず。"
+  },
+  {
+    "tickers":["TSLA"], "cik":"0001318605", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "cash":17853, "debt":9523, "securities":27594, "otherClaims":600, "shares":3953,
+    "note":"債務にファイナンスリースを含む。短期投資を加算し、非支配持分 546 と償還可能分 54 を控除。"
+  },
+  {
+    "tickers":["AMD"], "cik":"0000002488", "end":"2026-09-26",
+    "url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+    "cash":7404, "debt":7079, "securities":8372, "shares":1640,
+    "note":"長期債務の流動分はゼロ。短期投資を加算。"
+  },
+  {
+    "tickers":["PLTR"], "cik":"0001321655", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+    "cash":3619.414, "debt":0, "securities":6942.117, "otherClaims":117.119, "shares":2409.153,
+    "note":"貸借対照表に借入計上なし。信用枠の借入残高ゼロ。非支配持分を控除。A・B・F株合計。"
+  },
+  {
+    "tickers":["ADBE"], "cik":"0000796343", "end":"2026-08-28",
+    "url":"https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+    "cash":4359, "debt":6363, "securities":1280, "shares":391,
+    "note":"10-Qの流動債務 1,597 と固定債務 4,766。短期投資を加算。12月9日公表の速報は未反映。"
+  },
+  {
+    "tickers":["CRM"], "cik":"0001108524", "end":"2026-10-31",
+    "url":"https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+    "cash":6624, "debt":39295, "securities":702, "shares":796,
+    "note":"発行 1,084 から自己株 288 を控除。流動債務ゼロ。市場性有価証券を加算。戦略投資は含まず。"
+  },
+  {
+    "tickers":["SBUX"], "cik":"0000829224", "end":"2026-09-27",
+    "url":"https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+    "cash":3679.9, "debt":13276.9, "securities":493.8, "otherClaims":7.3, "shares":1140.1,
+    "note":"社債等の流動分と固定分を合算。短期・長期投資を加算し、非支配持分を控除。"
+  },
+  {
+    "tickers":["RIVN"], "cik":"0001874178", "end":"2026-09-30",
+    "url":"https://www.sec.gov/Archives/edgar/data/1874178/000187417826000066/rivn-20260930.htm",
+    "cash":3509, "debt":4446, "securities":1993, "otherClaims":27, "shares":1460,
+    "note":"長期債務を使用。短期投資を加算し、非支配持分を控除。将来の株式転換や資金調達は未反映。"
+  },
+  {
+    "tickers":["ORCL"], "cik":"0001341439", "end":"2026-08-31",
+    "url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+    "cash":36369, "debt":125337, "securities":708, "otherClaims":5378, "shares":3024,
+    "note":"流動・固定の社債等を合算し、転換優先株 4,954 と非支配持分 424 を控除。転換後の希薄化は未反映。"
+  }
+]

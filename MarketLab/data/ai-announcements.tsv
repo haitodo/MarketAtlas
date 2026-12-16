@@ -1,0 +1,48 @@
+date	payer	provider	kind	amount_usd	note	url
+2025-01-21	OpenAI	MSFT	use		Azureの消費拡大を表明。Stargateの事業総額は含めない。	https://openai.com/index/announcing-the-stargate-project/
+2025-10-06	OpenAI	AMD	plan		複数年でAMD製GPUを6GW展開する合意。初期1GWは2026年下期開始予定。	https://openai.com/index/openai-amd-strategic-partnership/
+2025-10-13	OpenAI	AVGO	plan		独自設計アクセラレータとネットワークの共同開発・展開計画。目標10GW。	https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/
+2025-11-03	OpenAI	AMZN	contract	38000000000	AWS計算資源の利用契約。発表時の7年にわたるコミット額。	https://openai.com/index/aws-and-openai-partnership/
+2025-11-03	AMZN	NVDA	use		OpenAI向けAWSのEC2でGB200とGB300を使用。直接の販売先や調達額は不明。	https://openai.com/index/aws-and-openai-partnership/
+2025-09-23	OpenAI	ORCL	contract	300000000000	5年で3,000億ドル超と公表した提携規模の下限。追加最大4.5GW。7月合意、9月発表。	https://openai.com/index/five-new-stargate-sites/
+2025-09-23	OpenAI	CRWV	use		Stargateで進行中のCoreWeaveとのプロジェクトに言及。	https://openai.com/index/five-new-stargate-sites/
+2025-09-23	ORCL	NVDA	use		AbileneでOracleがNVIDIA GB200ラックの提供を開始。直接の仕入額は不明。	https://openai.com/index/five-new-stargate-sites/
+2023-09-25	AMZN	ANT	capital	4000000000	当初の出資予定上限。後続発表と重複し得る。	https://www.anthropic.com/news/anthropic-amazon
+2023-09-25	ANT	AMZN	use		AWSを主要クラウドとし、TrainiumとInferentiaを利用する提携。	https://www.anthropic.com/news/anthropic-amazon
+2026-04-20	ANT	AMZN	contract	100000000000	今後10年で1,000億ドル超のAWS利用を約束。表示は下限、最大5GW。	https://www.anthropic.com/news/anthropic-amazon-compute
+2026-04-20	AMZN	ANT	capital	5000000000	発表時点の追加出資。将来の最大200億ドルの追加分は除外。	https://www.anthropic.com/news/anthropic-amazon-compute
+2024-11-22	AMZN	ANT	capital	4000000000	追加の少数持分出資。既存分を含む累計額は80億ドル。	https://www.anthropic.com/news/anthropic-amazon-trainium
+2024-11-22	ANT	AMZN	use		AWSを主要な学習パートナーに選定。Trainium向け最適化。	https://www.anthropic.com/news/anthropic-amazon-trainium
+2023-02-03	ANT	GOOGL	use		Google Cloudを選定。Alphabetに集約。	https://www.anthropic.com/news/anthropic-partners-with-google-cloud
+2025-10-23	ANT	GOOGL	plan		Google CloudのTPU利用拡大計画。	https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
+2026-04-06	ANT	GOOGL	plan		GoogleとBroadcomとの次世代TPU容量の合意。2027年以降の予定。一つの共同案件。	https://www.anthropic.com/news/google-broadcom-partnership-compute
+2026-04-06	ANT	AVGO	plan		Googleを含む次世代TPUの共同案件。個別の支払先・配分は不明。	https://www.anthropic.com/news/google-broadcom-partnership-compute
+2026-04-06	ANT	NVDA	use		Claudeの学習・実行にNVIDIA GPUを使用。調達経路は未特定。	https://www.anthropic.com/news/google-broadcom-partnership-compute
+2026-05-06	ANT	SPCX	contract		SpaceXのColossus 1の全計算容量を利用する合意。300MW超。	https://www.anthropic.com/news/higher-limits-spacex
+2026-05-06	SPCX	NVDA	use		Colossus 1で22万基超のNVIDIA GPUを使用。直接購入かは不明。	https://www.anthropic.com/news/higher-limits-spacex
+2025-11-18	ANT	MSFT	contract	30000000000	Azureの計算資源の購入コミット額。追加容量分は除外。	https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships
+2025-11-18	MSFT	NVDA	use		Claude向けAzureにNVIDIAの計算基盤を採用。	https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships
+2025-11-18	NVDA	ANT	capital	10000000000	最大100億ドルの出資コミット。実行額は未確認。	https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships
+2025-11-18	MSFT	ANT	capital	5000000000	最大50億ドルの出資コミット。実行額は未確認。	https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships
+2026-10-27	ORCL	NVDA	plan		OCIでVera Rubinシステムを複数GW規模に拡張する計画。	https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure
+2026-05-31	TSM	NVDA	use		TSMCの製造工程でNVIDIAの検査・制御技術を活用。半導体製造委託とは逆方向。	https://nvidianews.nvidia.com/news/nvidia-and-tsmc-bring-ai-into-fabs-to-advance-semiconductor-design-and-manufacturing
+2026-05-06	NVDA	GLW	plan		光接続部品の米国生産能力を拡大する複数年の商業・技術提携。	https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure
+2026-03-02	NVDA	LITE	contract		光技術の複数年購入コミットと将来の生産能力利用権。出資額は別計上。	https://nvidianews.nvidia.com/news/nvidia-announces-strategic-partnership-with-lumentum-to-develop-state-of-the-art-optics-technology
+2026-03-02	NVDA	LITE	capital	2000000000	研究開発・生産能力拡大に向けた出資発表。	https://nvidianews.nvidia.com/news/nvidia-announces-strategic-partnership-with-lumentum-to-develop-state-of-the-art-optics-technology
+2026-03-02	NVDA	COHR	contract		光部品の複数年購入コミットと将来の生産能力利用権。正確な購入額は非開示。	https://nvidianews.nvidia.com/news/nvidia-and-coherent-announce-strategic-partnership-to-develop-optics-technology-to-scale-next-generation-data-center-architecture
+2026-03-02	NVDA	COHR	capital	2000000000	研究開発・製造能力拡大に向けた出資発表。	https://nvidianews.nvidia.com/news/nvidia-and-coherent-announce-strategic-partnership-to-develop-optics-technology-to-scale-next-generation-data-center-architecture
+2026-02-17	META	NVDA	use		データセンターでNVIDIA CPUとSpectrum-X等の導入を拡大。	https://nvidianews.nvidia.com/news/meta-builds-ai-infrastructure-with-nvidia
+2026-01-26	CRWV	NVDA	plan		NVIDIA基盤でAI工場の拡大を計画。2030年までに5GW超が目標。	https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories
+2026-01-26	NVDA	CRWV	capital	2000000000	CoreWeaveクラスA普通株への出資を公表。	https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories
+2025-10-13	META	NVDA	plan		Spectrum Ethernetスイッチ導入計画。	https://nvidianews.nvidia.com/news/nvidia-spectrum-x-ethernet-switches-speed-up-networks-for-meta-and-oracle
+2025-10-13	ORCL	NVDA	plan		Spectrum-XによるAI計算基盤の構築計画。	https://nvidianews.nvidia.com/news/nvidia-spectrum-x-ethernet-switches-speed-up-networks-for-meta-and-oracle
+2025-09-18	NVDA	INTC	plan		IntelがNVIDIA向けの専用x86 CPUを開発・製造する計画。	https://nvidianews.nvidia.com/news/nvidia-and-intel-to-develop-ai-infrastructure-and-personal-computing-products
+2025-09-18	NVDA	INTC	capital	5000000000	Intel普通株への出資予定額。発表時点で条件付き。	https://nvidianews.nvidia.com/news/nvidia-and-intel-to-develop-ai-infrastructure-and-personal-computing-products
+2024-03-18	TSM	NVDA	use		計算リソグラフィにNVIDIAの基盤を導入。	https://nvidianews.nvidia.com/news/tsmc-synopsys-nvidia-culitho
+2024-03-18	SNPS	NVDA	use		計算リソグラフィにNVIDIAの基盤を導入。	https://nvidianews.nvidia.com/news/tsmc-synopsys-nvidia-culitho
+2026-12-01	NVDA	TSM	partner		米国内の供給網パートナーとして発表（半導体製造）。個社への直接発注や受注額は未確認。	https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers
+2026-12-01	NVDA	AMKR	partner		米国内の供給網パートナーとして発表（先端パッケージ）。個社への直接発注や受注額は未確認。	https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers
+2026-12-01	NVDA	TXN	partner		米国内の供給網パートナーとして発表（基盤半導体）。個社への直接発注や受注額は未確認。	https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers
+2026-12-01	NVDA	MU	partner		米国内の供給網パートナーとして発表（メモリー）。個社への直接発注や受注額は未確認。	https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers
+2026-12-01	NVDA	GLW	partner		米国内の供給網パートナーとして発表（光接続）。個社への直接発注や受注額は未確認。	https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers
+2026-12-01	NVDA	LITE	partner		米国内の供給網パートナーとして発表（光部品）。個社への直接発注や受注額は未確認。	https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers

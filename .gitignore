@@ -1,0 +1,42 @@
+# Local settings and credentials
+.codex/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.log
+Thumbs.db
+Desktop.ini
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+/MarketLab/runtime/
+
+# Frontend dependencies, builds and test output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+/MarketAtlas.html
+/MarketLab/MarketAtlas.html
+
+# Local databases and DuckDB working files
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# Local diagnostics and dated exports
+/cpu_benchmark.py
+/sbi_listing_check_*.json

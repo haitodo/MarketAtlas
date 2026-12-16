@@ -1,0 +1,56 @@
+{
+  "0000320193": {
+    "note": {
+      "day": "2026-09-26",
+      "text": "フルタイム換算で約16.7万人。多様な背景や視点を持つ人が協力して革新を生み出せる職場を目指すと説明。",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+    }
+  },
+  "0000789019": {
+    "note": {
+      "day": "2026-06-30",
+      "text": "常勤約22.3万人のうち製品の研究開発に7.7万人、運用などに8.9万人、営業・マーケティングに4.3万人、一般管理に1.4万人。",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    "research": {"count": 77000, "total": 223000}
+  },
+  "0001181412": {
+    "experiment": "目論見書では、要求を問い直し、不要な工程を省いてから最適化する手順と、失敗を学習に生かす方針を紹介。",
+    "vision": "人類が複数の惑星で暮らすという目標が、技術人材の採用と定着につながると会社が説明。",
+    "external": {
+      "day": "2020-11-10",
+      "org": "NASA",
+      "text": "国際宇宙ステーションに人を運ぶ同社の宇宙輸送システムを認証。NASAは協業先でもある。",
+      "url": "https://www.nasa.gov/humans-in-space/nasa-and-spacex-complete-certification-of-first-human-rated-commercial-space-system/"
+    },
+    "caution": {
+      "day": "2023-11-10",
+      "org": "Reuters",
+      "text": "2014年以降に従業員の負傷を少なくとも600件確認したと報道。当時の累計であり、現在の労働時間あたりの発生率は不明。",
+      "url": "https://www.reuters.com/investigates/special-report/spacex-musk-safety/"
+    }
+  },
+  "0001477333": {
+    "experiment": "技術ブログでラバランプの映像を実運用の乱数生成に活用した事例を公開。",
+    "external": {
+      "day": "2022-06",
+      "org": "IETF / RFC 9218",
+      "text": "当時のCloudflare所属者とFastly所属者がHTTPの優先度に関する標準化文書を共同執筆。",
+      "url": "https://www.rfc-editor.org/rfc/rfc9218.html"
+    }
+  },
+  "0000883241": {
+    "experiment": "社員向けの年次技術会議と、新しいアイデアを提案するPitch Festを実施。",
+    "visionLink": "会社によると、2025年10月の調査で社員は経営陣への信頼や、使命への個人的な関わりを報告。設問ごとの割合は不明。"
+  },
+  "0001653482": {
+    "experiment": "取り消せる判断は迅速に実験し、失敗から学ぶという行動原則を公開。実施頻度は不明。"
+  },
+  "0001045810": {
+    "teamDetail": "大学院レベルの学位保有者は半数超。",
+    "research": {"count": 31000, "total": 42000}
+  },
+  "0001596532": {
+    "teamDetail": "技術者とサポート部門が連携して、顧客の問題解決を改善につなげると説明。"
+  }
+}

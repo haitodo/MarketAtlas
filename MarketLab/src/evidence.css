@@ -1,0 +1,62 @@
+.summary .ev-open{background:#14312e;color:#86e8d3;border-color:#266258}
+.summary .ev-open.active{background:#1d473e;border-color:#66dbc2;color:#b7fff0}
+.ev{margin-bottom:14px;overflow:hidden;background:#101a26;--line:#29394a;--quiet:#a1b5c9}
+.ev header,.ev-actions,.ev-filters,.ev-title,.ev-links,.ev-read,.ev-count{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.ev header{padding:11px 16px;background:linear-gradient(110deg,#15332f,#142336 64%);color:var(--teal);border-bottom:1px solid var(--line)}
+.ev h2{color:#effaf9}.ev header>span,.ev-period,.ev small,.ev-guide{font-size:12px;color:var(--quiet)}
+.ev-actions{margin-left:auto;gap:6px}
+.ev button,.ev select{background:#152537;border:1px solid #344a5e;border-radius:6px;padding:6px 9px;display:inline-flex;justify-content:center;align-items:center;gap:6px;color:#dfeaf6;min-height:29px;font-size:12px;line-height:1.3}
+.ev button:hover,.ev select:hover{background:#213c4c;border-color:#4e708b}
+.ev-actions button:first-child,.ev-title button{color:#98e6d6;background:#13312f;border-color:#27564e}
+.ev-actions button:first-child:hover,.ev-title button:hover{background:#1e4844}
+.ev-filters{padding:12px 16px;align-items:end;background:#0f1925;gap:10px;border-bottom:1px solid var(--line)}
+.ev-filters label{flex:1 1 auto;display:grid;gap:4px;color:#9fb5c9;font-size:11.5px}
+.ev select{display:block;width:100%;padding:5px 8px}
+.ev-body{display:grid;grid-template-columns:clamp(365px,31%,460px) minmax(0,1fr)}
+.ev-left{border-right:1px solid var(--line);background:#0d1621;min-width:0}
+.ev-count{padding:12px 14px;color:#93a9be;font-size:12px;gap:5px}
+.ev-count b,.ev-read b{color:var(--teal)}.ev-count span{margin-left:auto}
+.ev-list{overflow:auto;max-height:389px;position:relative;scrollbar-gutter:stable;overscroll-behavior:contain}
+.ev .ev-grid{display:grid;grid-template-columns:1fr .74fr 1.25fr 1.08fr .86fr;text-align:right;gap:3px;align-items:center}
+.ev .ev-grid>:first-child{text-align:left;justify-content:start}
+.ev .ev-cols{padding:0 20px 0 13px;background:#142130}
+.ev-cols button{justify-content:end;border:0;background:transparent;color:#a4bdd5;padding:6px 0;font-size:11.5px}
+.ev .ev-list .ev-grid{width:100%;padding:9px 13px 9px 10px;border:none;border-radius:0;border-bottom:1px solid #1c2a39;border-left:3px solid transparent;background:transparent;font-size:12px}
+.ev .ev-list .ev-grid:hover{background:#1b2b3b}
+.ev .ev-list .ev-grid[aria-pressed=true]{background:#163437;border-left-color:var(--teal)}
+.ev-list i{color:#ffca80}.ev-grid>span:nth-child(2){color:#8198ae;font-size:11px}
+.ev-grid>.ev-yes:nth-child(2){color:#88e3d1}
+.ev-left small{display:block;padding:9px 13px;font-size:11px;border-top:1px solid var(--line)}
+.ev-detail{min-width:0;padding:13px 18px;overflow-wrap:anywhere}
+.ev-title{gap:8px}
+.ev-title strong{color:#eff6ff;font-size:21px;letter-spacing:.03em}
+.ev-title span{min-width:90px;flex:1;font-size:13px;color:#b4c7d8}
+.ev-period{margin:2px 0 10px}
+.ev-figs{display:grid;grid-template-columns:1fr 1.35fr 1fr 1.25fr;background:#0b1520;border:1px solid #243548;border-radius:8px;padding:10px 0;row-gap:10px}
+.ev-figs>div{padding:0 12px;display:grid;gap:3px;align-content:start;border-left:1px solid #223244}
+.ev-figs>div:first-child{border:none}.ev-figs small{font-size:11px}
+.ev-figs b{font-size:clamp(13px,1.05vw,17px);color:#eaf4fc}
+.ev-audit{padding:7px 0 11px;color:#a2bacd;font-size:12px;border-bottom:1px solid var(--line)}
+.ev-research{display:grid;grid-template-columns:1fr 1.07fr;gap:19px;margin:13px 0}
+.ev-research h3{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-weight:650;font-size:13px;white-space:normal;color:#77e0c8;margin-bottom:6px}
+.ev-research h3 span{color:#b4cddd;font-size:11px;background:#1c3040;border-radius:5px;padding:2px 7px}
+.ev-research p{line-height:1.68;font-size:13px;color:#dae6ee}
+.ev-research p+h3{margin-top:14px;color:#edbe80}
+.ev-research small,.ev-read{font-size:11.5px;line-height:1.5}
+.ev-read{color:#abc3fd;gap:2px 9px}
+.ev-read strong,.ev-read span:nth-child(2){color:#abcdde}
+.ev-chart svg{width:100%;display:block;overflow:visible;cursor:crosshair;margin:5px 0;touch-action:pan-y}
+.ev-chart text{font-size:11px;fill:#96afc5}
+.ev-missing{color:#a4b6c9;display:grid;place-items:center;min-height:160px;padding:18px}
+.ev-links,.ev-excerpts{font-size:12px}
+.ev-research .ev-hurdle{margin-top:6px;color:#aec4d9;font-size:11.5px}.ev-hurdle b{color:#d9eafa;white-space:nowrap}
+@media(max-width:660px){.ev-actions{flex-wrap:wrap}.ev-actions button{font-size:11px}}
+.ev-links{border-top:1px solid var(--line);padding:10px 0 7px}
+.ev summary{cursor:pointer;color:#adc5db;line-height:1.65}.ev summary:hover{color:white}
+.ev-excerpts>div{margin:8px 0;background:#0c1620;border-left:2px solid #355269;padding:9px 12px}
+.ev-excerpts p{margin-top:4px;font:13px/1.55 "Segoe UI",sans-serif;color:#d1deeb}
+.ev-guide{border-top:1px solid var(--line);padding:9px 16px;background:#111d2a}
+.ev-guide p{margin:7px 0}
+@media(max-width:1250px){.ev-figs{grid-template-columns:1fr 1.4fr}.ev-figs>div:nth-child(3){border:none}.ev-research{grid-template-columns:1fr}.ev-chart{max-width:510px}.ev-list{max-height:560px}}
+@media(max-width:950px){.ev-body{grid-template-columns:1fr}.ev-left{border-right:none;border-bottom:1px solid var(--line)}.ev-list{max-height:180px}.ev .ev-grid{grid-template-columns:1fr 1fr repeat(3,1.2fr)}.ev-actions{margin-left:0}.ev-detail{padding:13px}.ev-filters{padding:12px;display:grid;grid-template-columns:repeat(3,1fr)}.ev-research{grid-template-columns:1fr 1fr}}
+@media(max-width:660px){.ev-filters,.ev-research{grid-template-columns:repeat(2,minmax(0,1fr))}.ev-research{display:block}.ev-research>div+div{margin-top:16px}.ev select{min-width:0;max-width:100%}.ev .ev-grid{grid-template-columns:1fr .75fr 1.2fr 1fr .9fr}.ev .ev-list .ev-grid{font-size:11px;padding:8px 4px}.ev .ev-cols{padding:0 9px 0 7px}.ev-cols button{font-size:10.5px}.ev-figs>div{padding:0 7px}.ev-figs{grid-template-columns:1fr 1.3fr}.ev-title span{min-width:65%}.ev-left small{padding:7px}.ev-count{padding:10px 7px}.ev button{min-width:0}.ev-actions button{padding:5px 6px}}

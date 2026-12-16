@@ -1,0 +1,143 @@
+﻿指標ID,軸名,分類,単位,有効銘柄数,調査辞書との対応,方法,出典
+customer_hhi,顧客集中度（欠測は部分識別）,企業間ネットワーク,index,1277,290項目,2025年6月以降に期末がある収録範囲の直近の年次報告書。合算を除き匿名を含む。Ryufinによる機械抽出を含む。開示された各顧客が互いに別と仮定した売上シェア二乗和の下限。重複名・合計100%超の組は除外。,https://github.com/GerritPro/edgar-supply-chain
+employees,従業員数,保有・人材,persons,4946,290項目,日付付きのStock Analysisの各社公開表で照合できた場合はその直近値を使用。ほかはCompaniesMarketCapの測定日不明の収録値。公表範囲、雇用形態は会社により異なる。,https://companiesmarketcap.com/largest-companies-by-number-of-employees/?download=csv / Stock Analysis（各社の公開従業員数表）
+insider_plan_10b5_1,10b5-1 計画フラグ,保有・人材,boolean,3458,290項目,2026-01-01〜2026-11-30 の取引、2026-12-11までに提出されたForm 4・5。記号とCIKが一致する普通株等のP（取得）・S（処分）を対象に、訂正がある発行体・日、単価の市況比が0.1〜10倍を外れる行、1件で時価総額の30%を超える行等を除外。日付・方向・数量・単価が同一の報告は1件扱い。私的な相対取引を含み得ます。原本の注記・通貨は未検証。対象のP・S報告のうち1件でも計画フラグがあれば1、確認したフラグに真がなければ0。報告なしは欠損。,https://huggingface.co/datasets/FinzData/sec-insider-transactions
+new_manager_positions,13F 新規保有者,保有・人材,count,3119,290項目,2026-09-30 期末。FinzDataの一意な記号、発行体名、CUSIPを照合。現在の市況との単価比が0.25〜4倍を外れる場合、13F集計株数が概算発行株数の125%を超える場合等は除外。FinzDataのnew_positions。XOOMARの前期（2026-06-30）にも同じCUSIPがあり、集計株数の前期比が0.1〜10倍の証券に限定。新規報告者数は提出遅延や組織再編の影響を受けます。,https://huggingface.co/datasets/FinzData/sec-13f-institutional-ownership
+insider_open_market_sale,内部者売付額,保有・人材,USD,2743,290項目,2026-01-01〜2026-11-30 の取引、2026-12-11までに提出されたForm 4・5。記号とCIKが一致する普通株等のP（取得）・S（処分）を対象に、訂正がある発行体・日、単価の市況比が0.1〜10倍を外れる行、1件で時価総額の30%を超える行等を除外。日付・方向・数量・単価が同一の報告は1件扱い。私的な相対取引を含み得ます。原本の注記・通貨は未検証。Sの株数×単価を合計。総額が時価総額を超える場合や該当報告がない場合は欠損。,https://huggingface.co/datasets/FinzData/sec-insider-transactions
+manager_concentration,保有集中度（標本）,保有・人材,index,2688,290項目,2026-09-30 期末。FinzDataの一意な記号、発行体名、CUSIPを照合。現在の市況との単価比が0.25〜4倍を外れる場合、13F集計株数が概算発行株数の125%を超える場合等は除外。XOOMAR収録の運用者29者に限定。オプションを除き、同じCUSIPの重複、単価の大幅な乖離、集計株数を超える標本は除外。全運用者の保有ではありません。保有者が3者以上の銘柄で、標本内の各運用者の保有株数シェアの二乗和（HHI、0〜1）。,https://huggingface.co/datasets/XOOMAR/sec-13f-holdings
+insider_open_market_purchase,内部者買付額,保有・人材,USD,1830,290項目,2026-01-01〜2026-11-30 の取引、2026-12-11までに提出されたForm 4・5。記号とCIKが一致する普通株等のP（取得）・S（処分）を対象に、訂正がある発行体・日、単価の市況比が0.1〜10倍を外れる行、1件で時価総額の30%を超える行等を除外。日付・方向・数量・単価が同一の報告は1件扱い。私的な相対取引を含み得ます。原本の注記・通貨は未検証。Pの株数×単価を合計。総額が時価総額を超える場合や該当報告がない場合は欠損。,https://huggingface.co/datasets/FinzData/sec-insider-transactions
+peer_baseline,同業モデル PSR,取引・利益と織り込み,multiple,3050,補足,自社を除く同業の対数PSRを売上規模・成長・採算・営業CF率で調整した相対比較用の倍率。適正価格の推定ではない。,https://www.nasdaq.com/market-activity/stocks/screener
+peer_gap,同業モデル比 PSR 乖離,取引・利益と織り込み,percent,3050,補足,実際のPSR ÷ 同業の推定PSR − 1。自社を除外。売上規模・増収率・営業利益率・営業CF率から対数PSRをリッジ回帰。業種25社以上、代替はセクター40社以上。,https://www.nasdaq.com/market-activity/stocks/screener
+increment_margin,増収分の営業利益率,取引・利益と織り込み,percent,1900,補足,SEC通期の営業増益額 ÷ 増収額。直近通期末と同月、前年同期と同じ売上タグで1%超の増収のみ。全社値、AI帰属は未識別。,https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+customer_hhi_high,顧客集中度の上限,取引・利益と織り込み,index,1277,補足,2025年6月以降に期末がある収録範囲の直近の年次報告書。合算を除き匿名を含む。Ryufinによる機械抽出を含む。顧客シェア二乗和に未判明残余の二乗を加えた上限。,https://github.com/GerritPro/edgar-supply-chain
+largest_customer,開示最大顧客シェア,取引・利益と織り込み,fraction,1277,補足,2025年6月以降に期末がある収録範囲の直近の年次報告書。合算を除き匿名を含む。Ryufinによる機械抽出を含む。単独顧客のうち最大の売上比率。,https://github.com/GerritPro/edgar-supply-chain
+relation_count,開示・発表の相手数,取引・利益と織り込み,count,443,補足,2024年以降の顧客・仕入の開示抽出および企業の公式発表（出資と記事候補は除外）。相手別に集約。未観測は欠損。,https://github.com/GerritPro/edgar-supply-chain
+q_sales,四半期売上,四半期比較,USD,3610,補足,収録した10-Qの単独四半期売上高 同じ決算期の米ドル開示で補足。 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+q_yoy,四半期増収率,四半期比較,percent,3471,補足,前年同四半期比。同じ売上タグで比較 同じ決算期の米ドル開示で補足。 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+q_op_margin,四半期営業利益率,四半期比較,percent,2861,補足,四半期営業利益 ÷ 四半期売上高 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+q_margin_delta,利益率変化,四半期比較,percentage points,2762,補足,四半期営業利益率の前年同四半期差 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+staff_growth_1y,従業員増減率・1年,従業員と業績,percent,4326,補足,直近通期（2025-06-14以降）と1年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+staff_growth_3y,従業員増減率・3年,従業員と業績,percent,3623,補足,直近通期（2025-06-14以降）と3年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+matched_sales_1y,同日・増収率・1年,従業員と業績,percent,3401,補足,直近通期（2025-06-14以降）と1年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。 米国会計基準の売上タグが両期で異なる場合は除外。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+sales_per_head_1y,1人当たり増収率・1年,従業員と業績,percent,3401,補足,直近通期（2025-06-14以降）と1年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。 米国会計基準の売上タグが両期で異なる場合は除外。各期の通期金額を同日付の期末従業員数で割ってから比較。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+matched_sales_3y,同日・増収率・3年,従業員と業績,percent,2700,補足,直近通期（2025-06-14以降）と3年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。 米国会計基準の売上タグが両期で異なる場合は除外。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+sales_per_head_3y,1人当たり増収率・3年,従業員と業績,percent,2700,補足,直近通期（2025-06-14以降）と3年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。 米国会計基準の売上タグが両期で異なる場合は除外。各期の通期金額を同日付の期末従業員数で割ってから比較。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+matched_op_1y,同日・営業増益率・1年,従業員と業績,percent,1811,補足,直近通期（2025-06-14以降）と1年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+op_per_head_1y,1人当たり営業増益率・1年,従業員と業績,percent,1811,補足,直近通期（2025-06-14以降）と1年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。各期の通期金額を同日付の期末従業員数で割ってから比較。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+matched_op_3y,同日・営業増益率・3年,従業員と業績,percent,1587,補足,直近通期（2025-06-14以降）と3年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+op_per_head_3y,1人当たり営業増益率・3年,従業員と業績,percent,1587,補足,直近通期（2025-06-14以降）と3年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。各期の通期金額を同日付の期末従業員数で割ってから比較。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+staff_growth_5y,従業員増減率・5年,従業員と業績,percent,832,補足,直近通期（2025-06-14以降）と5年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+matched_sales_5y,同日・増収率・5年,従業員と業績,percent,700,補足,直近通期（2025-06-14以降）と5年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。 米国会計基準の売上タグが両期で異なる場合は除外。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+sales_per_head_5y,1人当たり増収率・5年,従業員と業績,percent,700,補足,直近通期（2025-06-14以降）と5年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。 米国会計基準の売上タグが両期で異なる場合は除外。各期の通期金額を同日付の期末従業員数で割ってから比較。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+matched_op_5y,同日・営業増益率・5年,従業員と業績,percent,501,補足,直近通期（2025-06-14以降）と5年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+op_per_head_5y,1人当たり営業増益率・5年,従業員と業績,percent,501,補足,直近通期（2025-06-14以降）と5年前の両期末に従業員数を確認。同一通貨・同種の開示系列、期間差は±20日以内。期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。各期の通期金額を同日付の期末従業員数で割ってから比較。,Stock Analysis / SEC EDGAR・Figurewell SEC XBRL
+net_income_ttm_usd_m,純利益,損益とCF,USD million,4636,290項目,通期。通期末の12カ月分を百万米ドルで表示。 XBRL NetIncomeLoss / ProfitLossAttributableToOwnersOfParent / ProfitLoss 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+cash_from_operations,営業CF,損益とCF,USD,4538,290項目,通期。 XBRL NetCashProvidedByUsedInOperatingActivities / CashFlowsFromUsedInOperatingActivities,SEC EDGAR Company Facts / Figurewell SEC XBRL
+eps_ttm_usd,希薄化後EPS,損益とCF,USD/share,4165,290項目,通期。 XBRL EarningsPerShareDiluted / DilutedEarningsLossPerShare,SEC EDGAR Company Facts / Figurewell SEC XBRL
+one_point_margin_gain_usd_m_derived,利益率1ptの増益,損益とCF,USD million,4134,290項目,通期売上高 × 1%。売上一定の感応度、百万米ドル。 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+revenue,売上高,損益とCF,USD,4134,290項目,通期。 XBRL Revenues / Revenue / SalesRevenueNet / RevenueFromContractWithCustomerExcludingAssessedTax / RevenueFromContractWithCustomerIncludingAssessedTax / RevenueFromContractsWithCustomers 同じ決算期の米ドル開示で補足。 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+revenue_ttm_usd_m,通期売上高,損益とCF,USD million,4134,290項目,通期。通期末の12カ月分を百万米ドルで表示。 XBRL Revenues / Revenue / SalesRevenueNet / RevenueFromContractWithCustomerExcludingAssessedTax / RevenueFromContractWithCustomerIncludingAssessedTax / RevenueFromContractsWithCustomers 同じ決算期の米ドル開示で補足。 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+tax_expense_ttm_usd_m,税金費用,損益とCF,USD million,3797,290項目,通期。通期末の12カ月分を百万米ドルで表示。 XBRL IncomeTaxExpenseBenefit / IncomeTaxExpenseContinuingOperations,SEC EDGAR Company Facts / Figurewell SEC XBRL
+operating_income,営業利益,損益とCF,USD,3778,290項目,通期。 XBRL OperatingIncomeLoss / ProfitLossFromOperatingActivities 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+revenue_per_employee_usd_derived,1人当たり売上,損益とCF,USD/person,4041,290項目,通期売上高 ÷ 従業員数。従業員の計測日と決算期のずれあり。 分母はStock Analysisの直近収録値を優先し、ほかはCompaniesMarketCap。企業詳細の推移は期末日一致分のみ。 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / CompaniesMarketCap / Stock Analysis（各社の公開従業員数表） / SEC XBRL Frames・提出書類の補足
+diluted_weighted_shares,希薄化後平均株数,損益とCF,shares,3595,290項目,通期。 XBRL WeightedAverageNumberOfDilutedSharesOutstanding / DilutedWeightedAverageShares,SEC EDGAR Company Facts / Figurewell SEC XBRL
+stock_based_compensation,株式報酬,損益とCF,USD,3592,290項目,通期。 XBRL ShareBasedCompensation / SharebasedPaymentExpense,SEC EDGAR Company Facts / Figurewell SEC XBRL
+capital_expenditure,設備投資,損益とCF,USD,3555,290項目,通期。有形固定資産を優先し、なければ生産用資産の取得支出を採用。正額に統一。 XBRL PaymentsToAcquirePropertyPlantAndEquipment / PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities / PaymentsToAcquireProductiveAssets,SEC EDGAR Company Facts / Figurewell SEC XBRL
+operating_income_per_employee_usd_derived,1人当たり利益,損益とCF,USD/person,3583,290項目,通期営業利益 ÷ 従業員数。従業員の計測日と決算期のずれあり。 分母はStock Analysisの直近収録値を優先し、ほかはCompaniesMarketCap。企業詳細の推移は期末日一致分のみ。 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / CompaniesMarketCap / Stock Analysis（各社の公開従業員数表） / SEC XBRL Frames・提出書類の補足
+fcf_cfo_capex,FCF,損益とCF,USD,3488,290項目,営業CF − 設備投資（生産用資産取得を含む）,SEC EDGAR Company Facts / Figurewell SEC XBRL
+fcf_ttm_usd_m,通期FCF,損益とCF,USD million,3488,290項目,通期の営業CF − 設備投資、百万米ドル。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+operating_income_usd_m_derived,営業利益換算,損益とCF,USD million,3256,290項目,売上高 × 営業利益率 ÷ 100、百万米ドル。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+depreciation_amortization,減価償却等,損益とCF,USD,2866,290項目,通期。 XBRL DepreciationDepletionAndAmortization / DepreciationAndAmortization / DepreciationAndAmortisationExpense,SEC EDGAR Company Facts / Figurewell SEC XBRL
+sga,販管費,損益とCF,USD,2561,290項目,開示額。なければ一般管理費と販売・マーケティング費がともにある場合の合計。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+cogs,売上原価,損益とCF,USD,2460,290項目,通期。 XBRL CostOfRevenue / CostOfSales / CostOfGoodsAndServicesSold / CostOfGoodsSold,SEC EDGAR Company Facts / Figurewell SEC XBRL
+cash_taxes,現金支払税,損益とCF,USD,2441,290項目,通期。 XBRL IncomeTaxesPaidNet / IncomeTaxesPaid / IncomeTaxesPaidRefundClassifiedAsOperatingActivities,SEC EDGAR Company Facts / Figurewell SEC XBRL
+repurchase_amount,自社株買い,損益とCF,USD,2096,290項目,通期。 XBRL PaymentsForRepurchaseOfCommonStock / PaymentsForRepurchaseOfEquity / PaymentsToAcquireOrRedeemEntitysShares,SEC EDGAR Company Facts / Figurewell SEC XBRL
+interest_expense,支払利息,損益とCF,USD,2013,290項目,通期。非営業利息を優先。金融業を除外。 XBRL InterestExpenseNonoperating / InterestExpense / InterestExpenseDebt / InterestExpenseOnBorrowings,SEC EDGAR Company Facts / Figurewell SEC XBRL
+gross_profit,売上総利益,損益とCF,USD,1953,290項目,通期。 XBRL GrossProfit,SEC EDGAR Company Facts / Figurewell SEC XBRL
+rd_expense,研究開発費,損益とCF,USD,1867,290項目,通期。 XBRL ResearchAndDevelopmentExpense / ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost,SEC EDGAR Company Facts / Figurewell SEC XBRL
+dividends_paid,配当支出,損益とCF,USD,1643,290項目,配当支出。総額優先、なければ普通株配当。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+stock_issuance_amount,株式発行収入,損益とCF,USD,1403,290項目,通期。 XBRL ProceedsFromIssuanceOfCommonStock / ProceedsFromIssuingShares,SEC EDGAR Company Facts / Figurewell SEC XBRL
+ebitda,EBITDA,損益とCF,USD,1258,290項目,税引前利益＋支払利息＋減価償却費等。3項目がそろう非金融業。調整前。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+sales_marketing_cost,販売・広告費,損益とCF,USD,1184,290項目,販売・マーケティング費を優先し、単独の広告宣伝費のみの開示を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+net_income_common,普通株主純利益,損益とCF,USD,788,290項目,通期。 XBRL NetIncomeLossAvailableToCommonStockholdersBasic,SEC EDGAR Company Facts / Figurewell SEC XBRL
+labor_cost,人件費,損益とCF,USD,553,290項目,通期。独立開示分。範囲は企業ごとに異なる。 XBRL LaborAndRelatedExpense / EmployeeBenefitsExpense,SEC EDGAR Company Facts / Figurewell SEC XBRL
+software_cloud_cost,IT費用,損益とCF,USD,191,290項目,通期。 XBRL InformationTechnologyAndDataProcessing / InformationTechnologyExpense,SEC EDGAR Company Facts / Figurewell SEC XBRL
+energy_cost,燃料・エネルギー費,損益とCF,USD,26,290項目,通期。 XBRL FuelCosts / PurchasedPowerAndFuelCost / EnergyCosts,SEC EDGAR Company Facts / Figurewell SEC XBRL
+materials_cost,原材料費,損益とCF,USD,5,290項目,通期。 XBRL RawMaterialsAndConsumablesUsed / CostOfMaterials,SEC EDGAR Company Facts / Figurewell SEC XBRL
+logistics_cost,輸送費,損益とCF,USD,3,290項目,通期。 XBRL ShippingAndHandlingExpense / TransportationExpense,SEC EDGAR Company Facts / Figurewell SEC XBRL
+close_usd,日足終値,日足・リスク,USD/share,5428,290項目,2026-12-11 米国日足。終値（USD）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+daily_range_pct,日中値幅率,日足・リスク,percent,5428,補足,2026-12-11 米国日足。（高値−安値）÷始値×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+day_high_usd,日足高値,日足・リスク,USD/share,5428,補足,2026-12-11 米国日足。高値（USD）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+day_low_usd,日足安値,日足・リスク,USD/share,5428,補足,2026-12-11 米国日足。安値（USD）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+day_open_usd,日足始値,日足・リスク,USD/share,5428,補足,2026-12-11 米国日足。始値（USD）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+intraday_return_pct,日中騰落率,日足・リスク,percent,5428,補足,2026-12-11 米国日足。（終値÷始値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+volume_shares,日足出来高,日足・リスク,shares,5428,290項目,2026-12-11 米国日足。当日の出来高（株）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+price_change_1d_pct,1日株価騰落率,日足・リスク,percent,5344,補足,2026-12-11 米国日足。（終値÷1営業日前の終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+price_change_5d_pct,5日株価騰落率,日足・リスク,percent,5197,補足,2026-12-11 米国日足。（終値÷5営業日前の終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+price_change_20d_pct,20日株価騰落率,日足・リスク,percent,5035,補足,2026-12-11 米国日足。（終値÷20営業日前の終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+volume_avg20_shares,20日平均出来高,日足・リスク,shares,5035,補足,2026-12-11 米国日足。当日を除く直前20営業日の平均出来高（株）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+volume_ratio20,出来高倍率,日足・リスク,multiple,5035,補足,2026-12-11 米国日足。当日出来高÷当日を除く直前20営業日の平均出来高。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+drawdown_60d_pct,60日終値高値比,日足・リスク,percent,4830,補足,2026-12-11 米国日足。（終値÷当日を含む60営業日の最高終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+price_change_60d_pct,60日株価騰落率,日足・リスク,percent,4827,補足,2026-12-11 米国日足。（終値÷60営業日前の終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+volatility_60d,60日年率ボラ,日足・リスク,percent,4827,290項目,2026-12-11 米国日足。直近60営業日の日次対数騰落率の標本標準偏差×√252×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+price_change_120d_pct,120日株価騰落率,日足・リスク,percent,4626,補足,2026-12-11 米国日足。（終値÷120営業日前の終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+high_gap_252d_pct,252日高値比,日足・リスク,percent,4268,補足,2026-12-11 米国日足。（終値÷当日を含む252営業日の最高値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+market_beta,対S&P 500 β,日足・リスク,coefficient,4264,290項目,2026-12-11 米国日足。直近252営業日の単純日次騰落率をS&P 500価格指数の同日騰落率に回帰した傾き（切片あり）。指数はS&P Dow Jones Indices LLC、FRED経由 https://fred.stlouisfed.org/series/SP500。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+momentum_12_1,12−1月モメンタム,日足・リスク,fraction,4264,290項目,2026-12-11 米国日足。21営業日前の終値÷252営業日前の終値−1（直近1か月を除外、比率）。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+price_change_252d_pct,252日株価騰落率,日足・リスク,percent,4264,補足,2026-12-11 米国日足。（終値÷252営業日前の終値−1）×100。Ayush Khaire 配信値。分割・配当の調整仕様は不明。期間中の欠測、取引高ゼロ、終値が前日の2倍以上または半分以下の区間を除外。配当込み収益率ではない。,https://www.kaggle.com/datasets/ayushkhaire/all-stock-market-data-daily-updates/versions/219
+market_cap_usd_m,時価総額,株価評価,USD million,5224,290項目,2026-12-11取得の市況を百万米ドルに換算。価格の基準時刻不明。,Nasdaq Screener / zyhe16
+pb_ratio,PBR,株価評価,multiple,4015,290項目,時価総額 ÷ 正の株主資本。市況と決算には時点差あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener
+one_point_gain_market_cap_pct_derived,増益額 / 時価総額,株価評価,percent,4103,290項目,通期売上高 × 1% ÷ 時価総額。株価上昇率とは異なる。。市況と決算には時点差あり。 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener / SEC XBRL Frames・提出書類の補足
+psr_derived,PSR,株価評価,multiple,4044,290項目,時価総額 ÷ 通期売上高（正）。市況と決算には時点差あり。 同じ決算期の米ドル開示で補足。 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener / SEC XBRL Frames・提出書類の補足
+psr_percentile_peer,同業PSR順位,株価評価,percentile,3969,290項目,Nasdaqの同じ業種内でPSRの低い方から平均順位を0〜100で表示。重複発行体を除き5社以上の業種。市況と決算には時点差あり。 売上補足後のPSRで再集計。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener / SEC XBRL Frames・提出書類の補足
+fcf_yield_pct,FCF利回り,株価評価,percent,3461,290項目,通期FCF ÷ 時価総額。市況と決算には時点差あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener
+pe_trailing,実績PER,株価評価,multiple,2455,290項目,時価総額 ÷ 通期純利益（正）。市況と決算には時点差あり。 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener / SEC XBRL Frames・提出書類の補足
+enterprise_value,簡易EV,株価評価,USD,1153,290項目,時価総額＋開示有利子負債−現金・同等物。優先株・非支配持分の加算を含まない簡易定義。市況と決算には時点差あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener
+net_debt_market_cap_pct_derived,純負債 / 時価総額,株価評価,percent,1153,290項目,開示純有利子負債 ÷ 時価総額。市況と決算には時点差あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL / Nasdaq Screener
+short_interest_shares,空売り残高,空売り,shares,5528,290項目,FINRA 2026-11-30決済、2026-12-09公表。ティッカー（ピリオド除去）・市場・正規化社名先頭5文字の暫定照合。報告済み空売り残高（株）。日々の空売り出来高とは異なります。,https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest
+days_to_cover,買い戻し日数,空売り,days,5519,290項目,FINRA 2026-11-30決済、2026-12-09公表。ティッカー（ピリオド除去）・市場・正規化社名先頭5文字の暫定照合。空売り残高÷同資料平均日次出来高（日）。分母0は未収録。FINRA表示用の日数下限や丸めは未適用。,https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest
+equity_ratio,自己資本比率,補足財務,percent,5142,補足,株主資本 ÷ 総資産,SEC EDGAR Company Facts / Figurewell SEC XBRL
+annual_assets,総資産,補足財務,USD,4971,補足,決算期末の総資産,SEC EDGAR Company Facts / Figurewell SEC XBRL
+annual_equity,株主資本,補足財務,USD,4724,補足,決算期末の株主資本,SEC EDGAR Company Facts / Figurewell SEC XBRL
+current_ratio,流動比率,補足財務,percent,4539,補足,流動資産 ÷ 流動負債,SEC EDGAR Company Facts / Figurewell SEC XBRL
+annual_liab,負債合計,補足財務,USD,4384,補足,決算期末の負債合計,SEC EDGAR Company Facts / Figurewell SEC XBRL
+cfo_margin,営業CF率,補足財務,percent,4050,補足,営業CF ÷ 売上高,SEC EDGAR Company Facts / Figurewell SEC XBRL
+op_delta,営業利益率差,補足財務,percentage points,3461,補足,通期営業利益率の前年差 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+capex_sales,投資負担率,補足財務,percent,3358,補足,設備投資 ÷ 売上高,SEC EDGAR Company Facts / Figurewell SEC XBRL
+gross_margin,粗利率,補足財務,percent,2164,補足,売上総利益 ÷ 売上高,SEC EDGAR Company Facts / Figurewell SEC XBRL
+buyback_yield,買戻額 / 時価総額,補足財務,percent,2074,補足,自社株買い支出 ÷ 時価総額,SEC EDGAR Company Facts / Figurewell SEC XBRL
+labor_sales,人件費率,補足財務,percent,326,補足,独立開示した人件費 ÷ 売上高,SEC EDGAR Company Facts / Figurewell SEC XBRL
+lease_liabilities,開示リース負債,負債と返済力,USD,2635,290項目,認識済みリース負債。区分別に総額か流動・非流動両方の合計がある分のみ。 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+short_term_debt,短期有利子負債,負債と返済力,USD,1566,290項目,流動有利子負債総額、または短期借入（なければCP）と長期借入流動分のうち明示された合計。 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+gross_interest_bearing_debt,開示有利子負債,負債と返済力,USD,1308,290項目,直接開示総額、または長期部分と開示短期分の合計。長期負債総額と短期借入の組み合わせも使用。金融を除外。 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+net_cash_usd_m,ネット現金,負債と返済力,USD million,1167,290項目,現金・同等物 − 開示有利子負債、百万米ドル。 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+net_debt_usd_m_derived,純負債,負債と返済力,USD million,1167,290項目,開示有利子負債 − 現金・同等物、百万米ドル。 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+net_interest_bearing_debt,純有利子負債,負債と返済力,USD,1167,290項目,開示有利子負債 − 現金・同等物 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+debt_equity_ratio,負債資本倍率,負債と返済力,multiple,1148,290項目,開示有利子負債 ÷ 正の株主資本 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+fcf_debt_ratio,FCF / 有利子負債,負債と返済力,percent,1124,290項目,FCF ÷ 開示有利子負債（正） 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+debt_ebitda_ratio,負債 / EBITDA,負債と返済力,multiple,508,290項目,開示有利子負債 ÷ EBITDA（正） 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+net_debt_ebitda,純負債 / EBITDA,負債と返済力,multiple,454,290項目,純有利子負債 ÷ EBITDA（正） 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+pension_deficit,年金積立不足,負債と返済力,USD,14,290項目,給付債務の積立状況の負の部分を正額に変換。 開示範囲により一部の債務が含まれない場合あり。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+asset_turnover,資産回転率,財務比率,multiple,4148,290項目,売上高 ÷ 期首期末の平均総資産,SEC EDGAR Company Facts / Figurewell SEC XBRL
+net_margin_pct_derived,純利益率,財務比率,percent,4436,290項目,純利益 ÷ 売上高 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+roe_pct,ROE,財務比率,percent,4118,290項目,純利益 ÷ 期首期末の平均株主資本。いずれも正の資本に限定。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+revenue_yoy_pct,増収率,財務比率,percent,4290,290項目,売上高の前年比。前年が正、同じ売上タグを使う。 同じ決算期の米ドル開示で補足。 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+operating_margin_pct,営業利益率,財務比率,percent,3591,290項目,営業利益 ÷ 売上高 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+fcf_margin_pct_derived,FCF率,財務比率,percent,3536,290項目,（営業CF − 設備投資）÷ 売上高 同じ決算期の米ドル開示で補足。,SEC EDGAR Company Facts / Figurewell SEC XBRL / SEC XBRL Frames・提出書類の補足
+shares_yoy_pct,株数前年比,財務比率,percent,3133,290項目,同一開示内の期末普通株数の変化率。分割影響が含まれ得る。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+sbc_revenue_pct,株式報酬比率,財務比率,percent,3109,290項目,株式報酬 ÷ 売上高,SEC EDGAR Company Facts / Figurewell SEC XBRL
+eps_yoy_pct,EPS前年比,財務比率,percent,2477,290項目,同一開示内の希薄化後EPS前年比。前年が正の企業。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+interest_coverage,利息カバー,財務比率,multiple,1810,290項目,（税引前利益＋支払利息）÷ 正の支払利息。非金融業。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+rd_intensity,研究開発費率,財務比率,percent,1709,290項目,研究開発費 ÷ 売上高,SEC EDGAR Company Facts / Figurewell SEC XBRL
+rd_revenue_pct,R&D売上比,財務比率,percent,1709,290項目,研究開発費 ÷ 売上高。rd_intensity と同値。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+nwc_change,運転資本増減,財務比率,USD,1213,290項目,非現金営業運転資本（売上債権＋棚卸資産−仕入債務）の前年差。3項目両期必須。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+working_capital_days,運転資本日数,財務比率,days,1016,290項目,売上債権回収日数＋棚卸日数−買入債務支払日数。365日、期首期末の平均残高。売上と原価は正。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+roic_pct,ROIC,財務比率,percent,529,290項目,営業利益 × (1−実効税率) ÷ 期首期末平均の（株主資本＋開示有利子負債−現金）。非金融、税率0〜100%、投下資本正。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+roic_incremental,追加ROIC,財務比率,percent,327,290項目,税引後営業利益の前年差 ÷ 投下資本の前年差。非金融、投下資本増加時、前年と当年の負債区分を揃える。,SEC EDGAR Company Facts / Figurewell SEC XBRL
+unrestricted_cash,現金・同等物,貸借対照表,USD,4050,290項目,決算期末。制限現金込みの項目を除外。 XBRL CashAndCashEquivalentsAtCarryingValue / CashAndCashEquivalents,SEC EDGAR Company Facts / Figurewell SEC XBRL
+shares_outstanding,期末普通株数,貸借対照表,shares,3302,290項目,決算期末。普通株数。複数記号の発行体を除外。 XBRL CommonStockSharesOutstanding / NumberOfSharesOutstanding,SEC EDGAR Company Facts / Figurewell SEC XBRL
+long_term_debt,長期有利子負債,貸借対照表,USD,1659,290項目,決算期末。非流動分。開示によりファイナンスリース込み。 XBRL LongTermDebtNoncurrent / LongTermDebtAndFinanceLeaseObligationsNoncurrent / LongTermDebtAndCapitalLeaseObligations / NoncurrentBorrowings,SEC EDGAR Company Facts / Figurewell SEC XBRL
+debt_maturity_12m,12カ月内元本,貸借対照表,USD,141,290項目,決算期末。 XBRL LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths,SEC EDGAR Company Facts / Figurewell SEC XBRL
+ceo_tenure,CEO在任年数,創業者・CEO,years,1031,290項目,就任月から役職確認月までの月数を12で割る。再任は収録した各在任期間の合計。就任年しか分からない場合は除外。 人物データは2026-12-15版。共同CEOは個人別に表示し、企業の単一値からは除外。機械照合分は提出時点の役職。,企業発表・SEC開示・Wikidata・Chief Index（https://chiefindex.com、CC BY 4.0、抽出・加工）
+founder_ceo,創業者CEOか,創業者・CEO,boolean,67,290項目,共同創業者を含む。創業者とCEOの一致または個別調査を根拠とし、資料に記載がない場合は欠損。 人物データは2026-12-15版。共同CEOは個人別に表示し、企業の単一値からは除外。機械照合分は提出時点の役職。,企業発表・SEC開示・Wikidata・Chief Index（https://chiefindex.com、CC BY 4.0、抽出・加工）
+ceo_age,CEO年齢,創業者・CEO,age,76,補足,人物資料の生年月日から人物データ基準日の満年齢を計算。生年だけの場合や資料記載時の年齢は含まない。 人物データは2026-12-15版。共同CEOは個人別に表示し、企業の単一値からは除外。機械照合分は提出時点の役職。,企業発表・SEC開示・Wikidata・Chief Index（https://chiefindex.com、CC BY 4.0、抽出・加工）

@@ -1,0 +1,1058 @@
+{
+ "0001647639": {
+  "primary": {
+   "a": "0001647639-26-000027",
+   "d": "2026-02-10",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm",
+   "text": "…the loan offers provided are firm. In the year ended December 31, 2025, 91% of Upstart-powered loans were fully automated, compared to approximately 70% at the time of our initial public offering in December 2020. Automation improvements were due in large part to product, engineering and machine learning enhancements to eliminate previously manual processes. This includes increasing the accuracy of our verifi…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "2025年の融資件数の91%を完全自動化。2020年12月の上場時は約70%。手作業の削減に機械学習、製品、エンジニアリングの改善が寄与したと説明。",
+  "other": "自動化率の比較は上場時が基準。単年の人件費削減率やAI単独の寄与率は不明。延滞債権の回収は通常外注しており、新たな外注化とは断定できない。",
+  "flag": "外注",
+  "secondary": {
+   "a": "0001647639-26-000027",
+   "d": "2026-02-10",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm",
+   "text": "…ally all outstanding loans facilitated through the Upstart marketplace. Borrower payment collections for loans that are more than 30 days past due or charged off are generally outsourced to third-party collection agencies. Upstart charges lending partners and institutional investors for collection agency fees related to their outstanding loan portfolio. Upstart also receives certain ancillary fees on a per tr…",
+   "tag": "外注",
+   "via": "SFD"
+  }
+ },
+ "0001404655": {
+  "primary": {
+   "a": "0001193125-26-046646",
+   "d": "2026-02-11",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/0001193125-26-046646-index.htm",
+   "text": "… technology associated with our acquisitions in 2025 and later in 2024. Employee-related costs decreased as a result of improved resource alignment and operational efficiencies by leveraging AI to resolve customer inquiries. Allocated overhead expenses decreased primarily due to the decreased proportional allocation of shared company expenses associated with headcount in subscription cost of revenue. --- :---…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "定性報告",
+  "note": "顧客の問い合わせ解決にAIを使い、人員配置の見直しと合わせて人件費の減少に寄与したと説明。",
+  "other": "別の専門サービス部門では導入支援をパートナーに任せ、外部費用が増え人件費が減った。AI寄与分は未分離。",
+  "flag": "外注",
+  "secondary": {
+   "a": "0001193125-26-046646",
+   "d": "2026-02-11",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/0001193125-26-046646-index.htm",
+   "text": "…sed and employee-related costs decreased as we continue to leverage our Solutions Partners to deliver on-boarding and other professional services. Allocated overhead expenses decreased primarily due to the decreased proportional allocation of shared company expenses associated with headcount in subscription cost of revenue. *Research and Development* --- :--- :--- :--- :--- :--- Year Ended December 31, Year E…",
+   "tag": "外注",
+   "via": "SFD"
+  }
+ },
+ "0001846832": {
+  "primary": {
+   "a": "0002070979-26-000110",
+   "d": "2026-03-18",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1846832/000207097926000110/0002070979-26-000110-index.htm",
+   "text": "…our scale FY2025 Operating Profit + D&A1 / Gross Profit % Our AI e orts AI-driven automation delivered productivity gains equivalent to 93 FTEs (~7% of internal headcount), enabling Merchant Support to handle 54% more tickets with 25% fewer FTEs while cutting response times by ~66%. Peers' avg: 36% Source: Companies' investor relations. 1 Operating Profit + D&A is calculated as operating income plus depreciat…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "AI自動化の効果を常勤換算93人相当と報告。加盟店サポートは25%少ない人員で54%多い件数を処理し、応答時間は約66%短縮。",
+  "other": "常勤換算は効果の換算値。実際の解雇数を意味しない。別資料で委託先の活用も説明。",
+  "flag": "外注",
+  "secondary": null
+ },
+ "0002035304": {
+  "primary": {
+   "a": "0002035304-26-000047",
+   "d": "2026-03-24",
+   "f": "20-F",
+   "u": "https://www.sec.gov/Archives/edgar/data/2035304/000203530426000047/0002035304-26-000047-index.htm",
+   "text": "…igital Transformation* We are also committed to digital transformation. We have adopted AI/ML technologies to increase plant reliability and capacity utilization, improve product quality, proactively manage operating and maintenance costs and improve energy efficiency. ------ __________________________________________________________________________________________________________ These initiatives place our …",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "工場稼働、製品品質、保守費やエネルギー効率の改善を目的にAI・機械学習を導入。",
+  "other": "削減工数や営業利益への寄与額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001866757": {
+  "primary": {
+   "a": "0001628280-26-018794",
+   "d": "2026-03-17",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1866757/000162828026018794/0001628280-26-018794-index.htm",
+   "text": "…introduction and completion, sufficient demand, and cost effectiveness. We are building and improving machine learning models and other technological capabilities to drive improved customer experience, as well as efficiencies in our operations, such as virtual try-ons, virtual appointments with jewelry consultants, optimized payment processing and customer service, and automated key support workflows. The con…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "計画・検討",
+  "note": "仮想試着などで使う機械学習モデルを開発・改良中。",
+  "other": "運営効率の向上は目標として記載。利益への貢献は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000885639": {
+  "primary": {
+   "a": "0001193125-26-115982",
+   "d": "2026-03-19",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/0001193125-26-115982-index.htm",
+   "text": "…ld adversely affect our operations, liquidity, and financial condition. We continue to incorporate artificial intelligence, including generative AI and machine learning technology, into our business operations and customer experiences. Challenges with properly managing the use of AI and machine learning technology could result in reputational harm, competitive disadvantage, and legal liability. The legal, reg…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "生成AIや機械学習を自社の業務と顧客体験に組み込んでいると説明。",
+  "other": "AIによる費用減や売上の押し上げ額を特定できず。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000866374": {
+  "primary": {
+   "a": "0000866374-26-000012",
+   "d": "2026-05-20",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000012/0000866374-26-000012-index.htm",
+   "text": "…ss, damage our reputation, or give rise to legal or regulatory action.* We are incorporating AI solutions into aspects of our business, including our manufacturing operations, design and engineering services, and internal processes, and we also rely on AI tools used by our employees, vendors, or other third parties. AI technologies are complex and rapidly evolving, and our business may be adversely affected i…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "製造、設計・エンジニアリング、社内プロセスにAIを組み込み。",
+  "other": "人員再編や買収も要確認。導入効果の金額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000026780": {
+  "primary": {
+   "a": "0001437749-26-006076",
+   "d": "2026-02-27",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/26780/000143774926006076/0001437749-26-006076-index.htm",
+   "text": "…ely affect our business, financial condition and results of operations. We currently incorporate AI-powered tools, in certain instances, into certain internal business operations, including elements of production processes and certain administrative functions. AI algorithms may be flawed or perform unpredictably, and datasets may be insufficient, inaccurate, biased or otherwise problematic, which could lead t…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "生産工程や一部管理業務でAIツールを利用。",
+  "other": "売却や人員再編との切り分けが必要。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001897762": {
+  "primary": {
+   "a": "0001628280-26-013588",
+   "d": "2026-03-03",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1897762/000162828026013588/0001628280-26-013588-index.htm",
+   "text": "…ions, namely desktops and notebooks in the United States. Additionally, net sales of advanced solutions offerings increased by 10%, driven by growth in server and storage net sales in the United States, which includes strong growth in lower margin, lower cost-to-serve AI-enablement product sets. These results were partially offset by a decrease of 29% in net sales of our Other services, driven by declines in …",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "サーバー・ストレージが伸び、先進ソリューションの売上は10%増加。AI向け製品の成長に言及。",
+  "other": "AI向け製品は低採算と説明。CloudBlueの売却もあり、増収と利益率を別々に見る。",
+  "flag": "売却・分離",
+  "secondary": {
+   "a": "0001628280-26-013588",
+   "d": "2026-03-03",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1897762/000162828026013588/0001628280-26-013588-index.htm",
+   "text": "…ferings increased by 4%, and cloud-based solutions increased by 3%. The divestiture of CloudBlue in the third quarter of 2025 had a negative 5% impact on the year-over-year comparison of net sales of cloud-based solutions. This growth was partially offset by a 7% decline in Other services. The translation impact of foreign currencies relative to the U.S. dollar positively impacted the comparison of our global…",
+   "tag": "売却・分離",
+   "via": "SFD"
+  }
+ },
+ "0001829864": {
+  "primary": {
+   "a": "0001829864-26-000012",
+   "d": "2026-03-05",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1829864/000182986426000012/0001829864-26-000012-index.htm",
+   "text": "…livery across many of their core business and administrative processes. In combination with well-trained human talent, we use data science, process automation and transformation, and generative AI to achieve technology-driven efficiency gains and improved business outcomes. We believe our distinctive culture, which prioritizes investments in our frontline employees' training, well-being, and financial success…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "従業員のスキル、業務自動化、データ分析、生成AIを組み合わせて効率化に活用。",
+  "other": "生成AI単独の利益寄与額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001640428": {
+  "primary": {
+   "a": "0001193125-26-063953",
+   "d": "2026-02-23",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1640428/000119312526063953/0001193125-26-063953-index.htm",
+   "text": "…gh continued strong execution,\" said Joseph Sanborn, CFO of EverQuote. \"Our team has been effectively managing costs and driving increasing efficiencies through automation in our core operations, while also further investing in strategic areas to drive growth such as AI capabilities, new products and data science. We believe EverQuote continues to be well positioned to benefit as insurance carriers focus on p…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "計画・検討",
+  "note": "コア業務を自動化し、AI機能等への投資を継続。",
+  "other": "コスト管理への貢献は自動化全体についての説明で、AI単独の実績は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001662991": {
+  "primary": {
+   "a": "0001662991-26-000132",
+   "d": "2026-08-12",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000132/0001662991-26-000132-index.htm",
+   "text": "…layer Developer Productivity 20% More changes deployed by engineers QoQ Support AutoQA 98% Of tickets are auto -graded Complaint Response 50% Faster response times with AI Driving Efficiency Across Sezzle Teams AI Coding Assistants 88% Of new code AI developed Enhancing the Consumer Experience Engineering Team Compliance & Support Style Guide Font: Satoshi Title/Header Font Size: 30 Subtitle/ Subheader FS: 15…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "数値報告",
+  "note": "8月の決算資料では苦情への応答がAIにより50%速くなり、サポート案件の98%を自動採点したと説明。",
+  "other": "従業員数は地域や雇用形態で範囲が異なる。自動採点率は自動解決率とは異なる。",
+  "flag": "集計範囲",
+  "secondary": null
+ },
+ "0000844150": {
+  "primary": {
+   "a": "0001104659-26-016245",
+   "d": "2026-02-17",
+   "f": "20-F",
+   "u": "https://www.sec.gov/Archives/edgar/data/844150/000110465926016245/0001104659-26-016245-index.htm",
+   "text": "…nt, are improving timeliness and quality of responses to customers, and AI has reduced complaints handling time by c.19 minutes per case, saving the equivalent of over 22,000 hours in 2025. • We use AI to aid in the detection and prevention of fraud and financial crime, with innovations like Tunic Pay enhancing risk assessment and customer protection. • We've set ourselves standards for responsible AI with ou…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "苦情処理を1件あたり約19分短縮し、2025年に22,000時間超相当の削減と報告。",
+  "other": "個別工程での効果。全社利益への転換額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001295401": {
+  "primary": {
+   "a": "0001628280-26-051050",
+   "d": "2026-07-30",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1295401/000162828026051050/0001628280-26-051050-index.htm",
+   "text": "…reconciliation to the most directly comparable GAAP financial measures. Project Beacon AI-enabled automation initiative within our financial crimes function, has 2x investigator productivity and achieved announced run rate cost savings FTS Operating Leverage and Expense per $ thousand of GDV1 Operating Leverage Expense /GDV 5.09% 6.30% 7.59% 11.60% 10.59% $0.61 $0.57 $0.55 $0.51 $0.45 $0.0 $0.3 $0.6 $0.9 0% 5…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "数値報告",
+  "note": "金融犯罪対策のAI自動化で調査担当者の生産性が2倍になり、計画した費用削減のペースに達したと報告。",
+  "other": "対象部門の生産性。金融業の営業利益や売上倍率は比較できない場合がある。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001043277": {
+  "primary": {
+   "a": "0001043277-26-000005",
+   "d": "2026-01-28",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000005/0001043277-26-000005-index.htm",
+   "text": "…ned revenue management, a cost of hire advantage versus the market, and evergreen productivity improvements fueled by its Lean AI strategy • North American Surface Transportation (\"NAST\") total volume increased approximately 1% and NAST truckload volume increased approximately 3%, compared to a 7.6% decline in the Cass Freight Shipment Index • NAST adjusted gross profit margin (1) increased 20 basis points to…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "定性報告",
+  "note": "Lean AI戦略による継続的な生産性の改善を報告。",
+  "other": "市場シェア、売上管理、調達コストの優位性も同時に挙げている。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001694028": {
+  "primary": {
+   "a": "0001694028-26-000003",
+   "d": "2026-01-29",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1694028/000169402826000003/0001694028-26-000003-index.htm",
+   "text": "… strategic, dedicated customers and delivering meaningful efficiencies. Leveraging Liberty developed AI-driven asset optimization software and our digiTechnologies SM transition, we reduced total maintenance costs per unit of work by approximately 14%. We built the Liberty Power Innovations (\"LPI\") execution platform for earnings growth with strategic partnerships and targeted investments. We have gained stro…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "自社のAI資産最適化ソフトと技術移行の組み合わせで、作業量当たりの保守費を約14%削減。",
+  "other": "技術移行も同時に実施しており、AI単独の削減額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000929008": {
+  "primary": {
+   "a": "0000929008-26-000004",
+   "d": "2026-02-10",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/929008/000092900826000004/0000929008-26-000004-index.htm",
+   "text": "…echnology stack in pilot locations in each of our three business units. The centerpiece of our new tech stack is a world-class data lake where we're working to apply AI to improve the efficiency and effectiveness of our business. We were pleased to be recognized by Fortune in their inaugural AI ranking of Fortune 500 companies with a number 10 ranking. Once our digital transformation is completed, we will acc…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "計画・検討",
+  "note": "社内データ基盤を使ってAIによる業務改善に取り組む。",
+  "other": "目的の記載。改善の実績値を確認できず。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001003935": {
+  "primary": {
+   "a": "0001178913-26-000567",
+   "d": "2026-02-19",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1003935/000117891326000567/0001178913-26-000567-index.htm",
+   "text": "… and cloud revenue growth of 13%, both at the high end of our guidance. Our strong cloud revenue growth was driven by continued momentum in our AI offerings, growing traction in the large enterprise segment, and robust performance across international markets. In the fourth quarter 2025, AI ARR increased 66% year over year to $328 million, and AI was included in 100% of our new seven-figure CXone deals for th…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "クラウド増収へのAI商材の寄与に言及。",
+  "other": "大企業向け販売や海外市場の貢献と買収も含めて確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001720420": {
+  "primary": {
+   "a": "0001720420-26-000025",
+   "d": "2026-09-10",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1720420/000172042026000025/0001720420-26-000025-index.htm",
+   "text": "…continues to keep ibex at the forefront of this digital transformation. Our proprietary internal solutions are focused on increasing agent productivity and the quality of our services by leveraging AI across the agent lifecycle to improve recruiting, hiring, training, and coaching. We are leveraging AI to better understand and improve customer journeys at every step, providing deeper customer insights to tail…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "社内導入",
+  "note": "従業員の生産性とサービス品質の向上を目的に独自の社内AIを活用。",
+  "other": "生産性向上は目的の記載で、削減額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001023731": {
+  "primary": {
+   "a": "0001023731-26-000041",
+   "d": "2026-05-22",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000041/0001023731-26-000041-index.htm",
+   "text": "…ications APIs, digital and voice AI interactions and telephony minutes. Usage revenue increased by 56% in fiscal 2026 as customers increased inbound and outbound engagement strategies using our communication APIs and AI-based interactions. We generate Other Revenue from professional services and the sale of office phones and other hardware equipment. We define a \"customer\" as one or more legal entities to whi…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "2026年度の従量課金収入は56%増。通信APIとAIによる対話の活用拡大が背景と説明。",
+  "other": "APIとAIの効果は分離できず。社内のAI活用も進めている。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001062579": {
+  "primary": {
+   "a": "0001193125-26-036120",
+   "d": "2026-02-04",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1062579/000119312526036120/0001193125-26-036120-index.htm",
+   "text": "…ident and chief executive officer of Amdocs Management Limited. ------ \"Our first quarter profitability improved significantly from a year ago and was unchanged sequentially as we balanced internal efficiency gains with accelerated generative AI investments. Earnings-to-cash conversion was strong, reflecting consistent execution under the many milestone and outcome-based projects and managed services engageme…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "言及のみ",
+  "note": "社内効率の改善と生成AI投資の拡大に言及。",
+  "other": "効率改善の原因が生成AIであるとは判断できない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001280058": {
+  "primary": {
+   "a": "0001280058-26-000016",
+   "d": "2026-04-29",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000016/0001280058-26-000016-index.htm",
+   "text": "…ons and our ability to support them and their missions into the future. We also continued to apply AI internally to improve efficiency across engineering, marketing, customer success and the back office. During the quarter, our engineering teams increased their use of approved generative AI development tools to accelerate software development and issue remediation, contributing to productivity improvements an…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "開発、マーケティング、顧客支援、間接部門の効率化にAIを使い続けていると説明。",
+  "other": "効率化の金額や工数は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001286139": {
+  "primary": {
+   "a": "0001286139-26-000012",
+   "d": "2026-02-23",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000012/0001286139-26-000012-index.htm",
+   "text": "…eraging Artificial Intelligence to Deliver Expertise to Our Customers*. We are investing in and integrating AI tools across our platform, including AI-enabled workflow, decisioning and content solutions that help our customers more easily navigate complex legal and compliance workflows, surface relevant educational content and recommended next steps, and improve the speed, accuracy and consistency of the serv…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "製品・顧客",
+  "note": "顧客向けの業務フロー、意思決定、コンテンツの各機能にAIを導入。",
+  "other": "顧客が得る便益と提供企業の利益を区別する必要がある。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001177394": {
+  "primary": {
+   "a": "0001628280-26-003598",
+   "d": "2026-01-27",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026003598/0001628280-26-003598-index.htm",
+   "text": "…ction, damage our reputation or otherwise materially harm our business. We currently incorporate AI technology in certain offerings and in our business operations. AI systems are complex, rapidly changing, and may not operate as intended. Use of AI could lead to unintended consequences, including exposing us to additional risks related to cybersecurity, privacy and data security, such as the risk of increased…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "一部の製品と自社業務にAIを導入。",
+  "other": "活用の範囲と削減効果の金額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001385157": {
+  "primary": {
+   "a": "0001104659-26-086509",
+   "d": "2026-07-24",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1385157/000110465926086509/0001104659-26-086509-index.htm",
+   "text": "…t sales by industry end market were as follows: ● Digital data networks—Our organic net sales increased 34.0% in the third quarter of fiscal 2026 due primarily to growth in artificial intelligence applications. ● Automation and connected living—Our organic net sales increased 14.3% in the third quarter of fiscal 2026 due primarily to growth in factory automation applications. ● Aerospace, defense, and marine—…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "AI関連売上",
+  "note": "2026年度第3四半期にデジタルデータネットワークの既存事業売上が34%増。会社はAI用途の伸びを主因として説明。",
+  "other": "特定部門の売上の説明。全社の利益寄与率は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000007536": {
+  "primary": {
+   "a": "0001104659-26-056650",
+   "d": "2026-05-07",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/7536/000110465926056650/0001104659-26-056650-index.htm",
+   "text": "…solidated sales may not agree to totals, as presented, due to rounding. The increase in Global Components sales compared to the year-earlier period, was primarily due to increased demand related to sustained market strength and AI related growth, most notably in the following verticals: ● aerospace and defense, industrial, and transportation in the Americas region; ● industrial, transportation, and aerospace …",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "部品事業の増収要因として、市況の強さとAI関連需要の拡大を挙げている。",
+  "other": "流通業は利益率が低く、売上倍率だけでは割安と判断しにくい。市場全体の回復も寄与。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000029002": {
+  "primary": {
+   "a": "0001193125-26-212380",
+   "d": "2026-05-07",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/29002/000119312526212380/0001193125-26-212380-index.htm",
+   "text": "…capital expenditures, and acquisitions for at least the next 12 months. For the three months ended March 31, 2026, net sales grew 22.1% year-over-year and an above-seasonal 3.5% sequentially, highlighting the solid demand recovery and momentum the Company is seeing across our key focus area of automotive, industrial and AI-server related applications. The first quarter of 2026 is the fifth consecutive quarter…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "2026年第1四半期の売上は前年比22.1%増。AIサーバー向け用途などで需要の回復に言及。",
+  "other": "自動車・産業用途を含む複数分野の効果。AI向け単独の金額は未確認。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001862044": {
+  "primary": {
+   "a": "0001104659-26-031639",
+   "d": "2026-03-19",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1862044/000110465926031639/0001104659-26-031639-index.htm",
+   "text": "…of business processes from a high-touch to a low-touch operating model. In 2025, the AI Smart Workbench autonomously executed more than 520,000 system operations and improved productivity in process-intensive roles, with customer service and procurement productivity up approximately 45% and 50%, respectively, year over year. --- · International Expansion. Capitalizing on the overseas expansion of Chinese manu…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "AI業務システムが2025年に52万件超の操作を自動実行。顧客対応と調達の生産性は前年比で約45%と約50%改善したと発表。",
+  "other": "部門単位の生産性であり、全社の利益率や人員の増減とは分けて確認する。",
+  "flag": "",
+  "secondary": null
+ },
+ "0002003292": {
+  "primary": {
+   "a": "0002003292-26-000007",
+   "d": "2026-02-26",
+   "f": "20-F",
+   "u": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/0002003292-26-000007-index.htm",
+   "text": "…5, according to our service chat log data, doing the work equivalent of over 850 full-time agents (estimated based on the average monthly reduction in chat and telephone conversations handled by full-time agents in 2025 following the launch of our AI assistant), and in 2025 delivered approximately $59 million in cost savings. Based on our service chat log data and consumer satisfaction surveys, AI-handled con…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "AIアシスタントはフルタイム担当者850人超に相当する業務を担い、2025年の費用削減額は会社推計で約5,900万ドル。",
+  "other": "人員換算の基準はチャット・電話件数の変化。雇用の実減人数や純利益への影響とは異なる。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001422930": {
+  "primary": {
+   "a": "0001422930-26-000008",
+   "d": "2026-02-26",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1422930/000142293026000008/0001422930-26-000008-index.htm",
+   "text": "…nerative AI across business functions. In the second half of 2025, over 40% of new code from engineering was written by AI, boosting productivity and accelerating time to market. • Embedded AI automation across the organization to support increased productivity and operating efficiencies, which fueled investment in key growth areas. Total global headcount in 2025 was slightly down versus 2024. Financial Outlo…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "定性報告",
+  "note": "2025年下期は新規コードの40%超をAIが作成し、生産性と市場投入までのスピードが改善したと説明。",
+  "other": "40%は生成コードの構成比。生産性の改善幅を表していない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001384905": {
+  "primary": {
+   "a": "0001384905-26-000021",
+   "d": "2026-02-27",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1384905/000138490526000021/0001384905-26-000021-index.htm",
+   "text": "…ile optimizing our working capital requirements. These measures include disciplined headcount management, expanded use of offshore and outsourced service providers, vendor consolidation, optimization of our go-to-market motions, and increased internal deployment of our AI tools to drive productivity. A key component of our margin expansion strategy is the reduction of stock-based compensation (SBC) as a perce…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "人員管理や経営効率向上の施策の一つとして、社内AI利用の拡大を挙げている。",
+  "other": "海外委託と外注の拡大、取引業者の集約も同時進行。",
+  "flag": "外注",
+  "secondary": {
+   "a": "0001384905-26-000021",
+   "d": "2026-02-27",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1384905/000138490526000021/0001384905-26-000021-index.htm",
+   "text": "… requirements. These measures include disciplined headcount management, expanded use of offshore and outsourced service providers, vendor consolidation, optimization of our go-to-market motions, and increased internal deployment of our AI tools to drive productivity. A key component of our margin expansion strategy is the reduction of stock-based compensation (SBC) as a percentage of revenue. SBC decreased fr…",
+   "tag": "外注",
+   "via": "SFD"
+  }
+ },
+ "0001512673": {
+  "primary": {
+   "a": "0001193125-26-076557",
+   "d": "2026-02-26",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/0001193125-26-076557-index.htm",
+   "text": "… significant change to our organizational structure today, reducing our workforce by over 40%. We are choosing to shift how we operate at a time when our business is accelerating and we see an opportunity to move faster with smaller, highly talented teams using AI to automate more work. These decisions are always difficult and we don't take them lightly, but rather than acting tentatively over the coming mont…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "計画・検討",
+  "note": "組織規模を縮小しAI自動化で速度を高める方針を表明。",
+  "other": "人員を40%超削減するとの発表。削減自体からAIの実現効果は算出できない。",
+  "flag": "人員再編",
+  "secondary": {
+   "a": "0001193125-26-076557",
+   "d": "2026-02-26",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/0001193125-26-076557-index.htm",
+   "text": "… significant change to our organizational structure today, reducing our workforce by over 40%. We are choosing to shift how we operate at a time when our business is accelerating and we see an opportunity to move faster with smaller, highly talented teams using AI to automate more work. These decisions are always difficult and we don't take them lightly, but rather than acting tentatively over the coming mont…",
+   "tag": "人員再編",
+   "via": "SFD"
+  }
+ },
+ "0001486159": {
+  "primary": {
+   "a": "0001486159-26-000004",
+   "d": "2026-02-25",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1486159/000148615926000004/0001486159-26-000004-index.htm",
+   "text": "…es and a >25% improvement in failure rates since the beginning of 2025. In 2025, Chord scaled AI-driven machine learning to approximately 99% of wells on rod lift to optimize pumping operations, with early performance delivering a ~25% improvement in rod pump run times. Optimization improvements have reduced failures, resulting in approximately 1,200 fewer workover rig days in 2025 and improved safety perform…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "ロッドリフト採用井の約99%に機械学習を展開。",
+  "other": "99%は適用範囲。他の設備の交換期間や故障率の改善とは区別。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001099590": {
+  "primary": {
+   "a": "0001099590-26-000014",
+   "d": "2026-05-07",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000014/0001099590-26-000014-index.htm",
+   "text": "…eadcount grew 8% YoY in Q1'26 – a carryover effect of 2025 hiring – but productivity KPIs are growing 7-10x faster. Many of our most senior engineers that were previously spending most of their time reviewing code are now also building code because of the productivity gains enabled by AI tools. Rollbacks – code that is returned to its developer due to errors – are materially lower YoY. More broadly, we have r…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "AI投資の成果として、テクノロジー部門で生産性指標の伸びが人員増加率の7〜10倍と説明。2026年1〜3月の人数は前年同期比8%増。",
+  "other": "採用の時期も影響。会社独自の生産性指標で、売上や営業利益の増加率ではない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001974044": {
+  "primary": {
+   "a": "0001213900-26-049716",
+   "d": "2026-04-30",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1974044/000121390026049716/0001213900-26-049716-index.htm",
+   "text": "…gence across the organization through our AI transformation initiative. Our AI automation now touches up to 70% of customer service queries. Crucially, in December 2025, AI successfully resolved 47% of customer service queries without any human intervention, demonstrating how we are scaling operations and product support without proportionally adding headcount. This operating leverage is clearly visible in th…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "2025年12月に顧客照会の47%を人手を介さずAIで解決したと発表。",
+  "other": "AIが処理に関与した割合と完全に解決した割合を区別。会社全体が黒字とは限らない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001687542": {
+  "primary": {
+   "a": "0001493152-26-023206",
+   "d": "2026-05-14",
+   "f": "20-F",
+   "u": "https://www.sec.gov/Archives/edgar/data/1687542/000149315226023206/0001493152-26-023206-index.htm",
+   "text": "…most effective way to deploy AI at scale in a capital-efficient manner. During 2025, automation enabled by these AI capabilities allowed the Company to reduce total headcount by approximately 34% while sustaining customer service levels. Beyond internal margin expansion, we are also monetizing these capabilities externally through Fleet Rocket TMS (commercially launched February 2025) and Zayren (commercially…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "数値報告",
+  "note": "AI自動化によって顧客サービス水準を維持しながら人員を約34%減らせたと説明。",
+  "other": "人員削減効果があっても全社の営業損益を確認する必要がある。",
+  "flag": "人員再編",
+  "secondary": {
+   "a": "0001493152-26-023206",
+   "d": "2026-05-14",
+   "f": "20-F",
+   "u": "https://www.sec.gov/Archives/edgar/data/1687542/000149315226023206/0001493152-26-023206-index.htm",
+   "text": "…ift toward software and higher-margin customers, enabled the Company to reduce total headcount by approximately 34% versus the prior year, with compensation and employee benefits expense decreasing by approximately $0.8 million or 16% year-over-year. The Company expects compensation expense to be lower in 2026 than in 2025 as the full-year benefit of the headcount reduction takes effect. ● Zayren: In November…",
+   "tag": "人員再編",
+   "via": "SFD"
+  }
+ },
+ "0000096021": {
+  "primary": {
+   "a": "0000950142-26-002526",
+   "d": "2026-09-09",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/96021/000095014226002526/0000950142-26-002526-index.htm",
+   "text": "… included within fiscal 2027 guidance. 9 Better, Faster, More Efficient Introducing $500 Million Annualized Efficiency Program Powered by AI Technology 2 Supply Chain Productivity Indirect Spend Management Customer Experience & Back Office Simplification Merchandising & Procurement Automation Four Project Focus Areas Sales Growth 4% – 7% Adj. EPS Growth 2 9% – 11% 1 Algorithm for fiscal years 2028 and 2029. 2…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "計画・検討",
+  "note": "AIを使う年換算5億ドル規模の効率化プログラムを発表。",
+  "other": "複数年に及ぶ目標。既に実現した費用削減額とは区別。",
+  "flag": "",
+  "secondary": null
+ },
+ "0002055592": {
+  "primary": {
+   "a": "0002055592-26-000023",
+   "d": "2026-03-19",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/2055592/000205559226000023/0002055592-26-000023-index.htm",
+   "text": "…angeset management, AI is now too powerful not to use at Gemini. Today, AI is used in more than 40% of our production code changes and we expect that number to climb to close to 100% in the not too distant future. Not using AI at Gemini will soon be the equivalent of showing up to work with a typewriter instead of a laptop. As a result, we have reduced the size of our workforce by roughly 30% since the start …",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "本番コード変更の40%超でAIを利用していると説明。",
+  "other": "利用率の実績で、工数や費用の削減幅は不明。将来の目標は含めない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0000092380": {
+  "primary": {
+   "a": "0000092380-26-000004",
+   "d": "2026-02-05",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/92380/000009238026000004/0000092380-26-000004-index.htm",
+   "text": "…landing pages, and destination, origination, and market specific pages. Generative AI copy testing has been introduced to refine marketing messages and optimize conversion rates, contributing to increased sales per marketing effort. Digital Hospitality The Company remains committed to strengthening its Customer Service by enhancing digital Hospitality capabilities. The Company continues to execute a multi-yea…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "定性報告",
+  "note": "生成AIで広告文をテストし、マーケティング施策当たりの売上増加に寄与したと説明。",
+  "other": "広告効率に関する記述。全社利益は運賃、輸送量や人員施策などの影響も受ける。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001097864": {
+  "primary": {
+   "a": "0001140361-26-018868",
+   "d": "2026-05-04",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1097864/000114036126018868/0001140361-26-018868-index.htm",
+   "text": "…long-term value creation for shareholders.\" #### Business Highlights: • AI data center revenue more than doubled year-over-year due to broader adoption across the power tree with multiple chip vendors and leading hyperscalers. • Leading in the transition to 900V EV architectures with onsemi EliteSiC , enabling extended range and flash charging, including expanded collaborations with Geely and NIO . • Increasi…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "複数の半導体企業と大規模クラウド事業者で採用が広がり、AIデータセンター向け収益が前年の2倍を超えたと発表。",
+  "other": "AI関連は事業の一部。製造拠点の再編も比較に影響し得る。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001375365": {
+  "primary": {
+   "a": "0001375365-26-000014",
+   "d": "2026-05-11",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000014/0001375365-26-000014-index.htm",
+   "text": "…5 also contributed modestly by product mix. This was most pronounced in increased sales for AI GPU related products of $5,158.6 million or 150.5% year-over-year, including liquid-cooled and air-cooled servers that are generally more complex and of higher average selling price. * Comparison of the Nine Months Ended March 31, 2026 and 2025 * The $11,728.2 million or 72.3% increase in net sales was primarily due…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "AI向けGPU関連製品の売上高が前年同期比で約51.6億ドル、150.5%増えたと説明。",
+  "other": "単価の高いサーバーの構成比上昇にも言及。売上の伸びと粗利・キャッシュの獲得を区別する。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001117297": {
+  "primary": {
+   "a": "0001193125-26-211965",
+   "d": "2026-05-07",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1117297/000119312526211965/0001193125-26-211965-index.htm",
+   "text": "…o drive improvements in performance and productivity. And we are seeing strong growth in revenue from AI media, including with Google and as an early participant with OpenAI's advertising platform. We have been, and expect to continue to be, an AI winner.\" \"Turning to our outlook, we expect revenue in fiscal Q4, to be between $350 and $370 million, up sequentially to yet another new quarterly record, and impl…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "GoogleやOpenAIの広告基盤など、AI関連メディアからの収益の強い伸びを報告。",
+  "other": "該当チャネルの売上構成比と利益寄与額は不明。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001320760": {
+  "primary": {
+   "a": "0001654954-26-004536",
+   "d": "2026-05-07",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1320760/000165495426004536/0001654954-26-004536-index.htm",
+   "text": "…, today reported results for its first quarter ended March 31, 2026*.* \"We delivered strong growth in our higher margin Systems Integration business in the first quarter, with revenue increasing 88% year over year, driven by strong customer demand and solid operational execution with growth particularly high in our AI activities,\" said Darryll Dewan, CEO of TSS, Inc. \"Total revenue comparisons were affected b…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "システム統合事業の第1四半期売上が前年同期比88%増。特にAI関連の伸びが大きいと説明。",
+  "other": "88%は当該事業全体の伸びで、AIだけの増加率ではない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001341439": {
+  "primary": {
+   "a": "0001193125-26-265848",
+   "d": "2026-06-10",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/0001193125-26-265848-index.htm",
+   "text": "…Energy warrants in fiscal year 2026. AI Market and Technology Evolution The large increases in Oracle's RPO and revenue are driven by the growing demand for cloud infrastructure for AI training and inferencing. Oracle is building datacenters that are intended to use clean energy from natural gas fuel cells to generate electricity with minimal emissions. Other innovations in the areas of high-performance netwo…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "AIの学習・推論向けクラウドの需要が売上と残存履行義務の増加を牽引したと説明。",
+  "other": "残存履行義務は将来の収入を含む。設備投資負担と再編費用も確認する。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001571996": {
+  "primary": {
+   "a": "0001571996-26-000030",
+   "d": "2026-06-09",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000030/0001571996-26-000030-index.htm",
+   "text": "… was partially offset by a decrease in Corporate and other net revenue. The increase in ISG net revenue was primarily driven by growth in our AI-optimized servers offerings and, to a lesser extent, our traditional servers and networking offerings and our storage offerings. The increase in CSG net revenue was primarily attributable to an increase in sales of our commercial offerings. Corporate and other net re…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "インフラ部門の増収を主にAI向けサーバーが牽引したと説明。",
+  "other": "従来型サーバー、ネットワークやストレージも寄与。製品構成による採算の差に注意。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001645590": {
+  "primary": {
+   "a": "0001645590-26-000080",
+   "d": "2026-09-03",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/0001645590-26-000080-index.htm",
+   "text": "…nths ended July 31, 2026 compared with three months ended July 31, 2025 Net revenue of $12.2 billion represented an increase of 33.7%, primarily due to an increase in the average selling price in the Cloud & AI segment, and higher revenue in the Networking segment from the Merger. The gross profit margin of 40.1% (or $4.9 billion) represents an increase of 10.9 percentage points from the prior-year period, pr…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "製品・顧客",
+  "note": "クラウド・AI部門の平均単価上昇と、合併によるネットワーク部門の増収を説明。",
+  "other": "AI需要だけの売上効果は分離困難。",
+  "flag": "買収・統合",
+  "secondary": {
+   "a": "0001645590-26-000080",
+   "d": "2026-09-03",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/0001645590-26-000080-index.htm",
+   "text": "…an increase in the average selling price in the Cloud & AI segment, and higher revenue in the Networking segment from the Merger. The gross profit margin of 40.1% (or $4.9 billion) represents an increase of 10.9 percentage points from the prior-year period, primarily due to higher revenue in the Cloud & AI and Networking segments. The operating profit margin of 11.4% represents an increase of 8.7 percentage p…",
+   "tag": "買収・統合",
+   "via": "FEED"
+  }
+ },
+ "0000897723": {
+  "primary": {
+   "a": "0000897723-26-000048",
+   "d": "2026-11-17",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/0000897723-26-000048-index.htm",
+   "text": "… 2026 from $6.5 billion in 2025. This was primarily attributable to the acquisition of ZT Systems that contributed $5 billion in net sales in 2026, substantially expanding our high-level system assembly, rack-scale integration, and NPI manufacturing footprint for cloud and AI infrastructure customers. Excluding the acquisition effect, organic IMS revenue grew due to strong demand and program volume ramps with…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "製品・顧客",
+  "note": "AI向けの製造体制を拡大。ZT Systems買収に伴う売上の伸びを報告。",
+  "other": "買収が約50億ドルの売上に寄与。既存事業の自然成長として扱わない。",
+  "flag": "買収・統合",
+  "secondary": {
+   "a": "0000897723-26-000048",
+   "d": "2026-11-17",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/0000897723-26-000048-index.htm",
+   "text": "… 2026 from $6.5 billion in 2025. This was primarily attributable to the acquisition of ZT Systems that contributed $5 billion in net sales in 2026, substantially expanding our high-level system assembly, rack-scale integration, and NPI manufacturing footprint for cloud and AI infrastructure customers. Excluding the acquisition effect, organic IMS revenue grew due to strong demand and program volume ramps with…",
+   "tag": "買収・統合",
+   "via": "FEED"
+  }
+ },
+ "0001769628": {
+  "primary": {
+   "a": "0001769628-26-000429",
+   "d": "2026-09-17",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000429/0001769628-26-000429-index.htm",
+   "text": "…cklog as of June 30, 2026. Revenue Backlog 1 10% 50% 40% 21% 39% 40% 28 Revenue Backlog: $104.2 billion, up 246% YoY, driven by continued diversification from enterprise and AI - native customers Does not include more than $25 billion of net new customer commitments added in early Q3 Confidential Information – Do Not Distribute Illustrative Impact from Ramping Multiple New Deployments Across Periods Note: 1. …",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "AI需要",
+  "note": "企業とAI関連顧客への分散で受注残が前年同期比246%伸びたと説明。",
+  "other": "受注残は未実現売上を含む。利益や入金を確定できない。",
+  "flag": "",
+  "secondary": null
+ },
+ "0001734722": {
+  "primary": {
+   "a": "0001734722-26-000037",
+   "d": "2026-05-28",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1734722/000173472226000037/0001734722-26-000037-index.htm",
+   "text": "…inventory management, financial crime compliance, and loan origination, embedding AI agents and end-to-end orchestration above existing systems of record to improve operational efficiency, reduce processing costs, and deliver better customer and borrower experiences. • Launched New Agentic-Led Software Testing Capability through Deloitte's ASCEND Delivery Platform: UiPath announced an expanded collaboration w…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "製品・顧客",
+  "note": "顧客がAIエージェントにより業務効率や処理費用を改善する用途を紹介。",
+  "other": "導入先の効率化と、提供者自身の利益改善を区別。",
+  "flag": "",
+  "secondary": null
+ },
+ "0002054696": {
+  "primary": {
+   "a": "0001628280-26-012571",
+   "d": "2026-02-27",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/2054696/000162828026012571/0001628280-26-012571-index.htm",
+   "text": "…iency, including: • Reduced cash data costs to 15% of revenue in 2025 • Embedded AI across engineering, data operations, sales, and corporate support functions is boosting productivity, improving delivery and lowering cost-to-serve; Financial Summary & Operating Metrics --- :--- :--- :--- :--- :--- :--- :--- Three Months Ended December 31, Three Months Ended December 31, Three Months Ended December 31, Year E…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "定性報告",
+  "note": "技術開発、データ運用、営業、管理部門でAIを使い、生産性向上とサービス提供コストの低下に寄与したと報告。",
+  "other": "現金支出ベースのデータ費用は2025年の売上比15%だが、AIが何ポイント下げたかは非開示。",
+  "flag": "人員再編",
+  "secondary": {
+   "a": "0001628280-26-012571",
+   "d": "2026-02-27",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/2054696/000162828026012571/0001628280-26-012571-index.htm",
+   "text": "…similarly reflect the recast presentation. *2026 Restructuring Program* In February 2026, the Company approved an incremental cost realignment program (the \"2026 Program\") intended to further streamline the organization and drive operational efficiency. The 2026 Program is designed to generate additional annualized cost savings of approximately $55 million to $65 million by the end of fiscal year 2026. The 20…",
+   "tag": "人員再編",
+   "via": "SFD"
+  }
+ },
+ "0001047127": {
+  "primary": {
+   "a": "0001047127-26-000014",
+   "d": "2026-02-20",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/0001047127-26-000014-index.htm",
+   "text": "…pared to 2024 was primarily due to higher sales across all end markets. The computing end market increased 16% in 2025 compared to 2024 primarily driven by strength in AI related PC devices and networking infrastructure. The automotive and industrial end market increased 8% in 2025 compared to 2024 primarily due to strong advanced content growth for ADAS applications. The consumer and communications end marke…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "2025年のコンピューティング向け売上は前年比16%増。会社はAI関連PCとネットワーク機器の強さを主因に挙げた。",
+  "other": "同社は受託側。顧客の委託増とAI機器の需要増は同時に起こり得る。AI単独の金額は不明。",
+  "flag": "",
+  "secondary": {
+   "a": "0001047127-26-000014",
+   "d": "2026-02-20",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/0001047127-26-000014-index.htm",
+   "text": "…d in the conversion of approximately $5 million of obligations from our Korean severance plan to a defined contribution plan, which was funded during the first quarter of 2025. ------ [Table of Contents](#i8f2b7924bdc64972b76fc8758c4ac60f_7) AMKOR TECHNOLOGY, INC. Notes to Consolidated Financial Statements — (Continued) *Foreign Defined Benefit Pension Plans* Our subsidiaries in Japan, Korea, Malaysia, the Ph…",
+   "tag": "",
+   "via": "SFD"
+  }
+ },
+ "0000056978": {
+  "primary": {
+   "a": "0000056978-26-000040",
+   "d": "2026-11-19",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/56978/000005697826000040/0000056978-26-000040-index.htm",
+   "text": "…54,081 100.0 % $ 528,855 80.9 % Ball Bonding Equipment For fiscal 2026, Ball Bonding Equipment net revenue increased by $475.0 million as compared to fiscal 2025. This increase was primarily due to an increase in sales volume of approximately $402.8 million in general semiconductor, $57.2 million in memory and $15.1 million in automotive and industrial end markets, driven by strong demand related to artificia…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "AI関連売上",
+  "note": "2026年度のボールボンディング装置売上は4億7,500万ドル増。AI導入とデータセンター建設に伴う能力増強が販売数量を押し上げたと説明。",
+  "other": "装置の増収全額をAIに帰属できない。他装置では不利な製品構成による粗利率低下も開示。",
+  "flag": "人員再編",
+  "secondary": {
+   "a": "0000056978-26-000040",
+   "d": "2026-11-19",
+   "f": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/56978/000005697826000040/0000056978-26-000040-index.htm",
+   "text": "…ring program as part of our efforts to centralize global manufacturing. The accrued costs amounting to $1.2 million, which pertained to ongoing employee benefit arrangements arising from the restructuring program, were accounted in accordance with ASC 712 and were substantially paid in fiscal year 2026. The costs were recorded within \"Selling, general and administrative\" in the Consolidated Statements of Oper…",
+   "tag": "人員再編",
+   "via": "FEED"
+  }
+ },
+ "0001630805": {
+  "primary": {
+   "a": "0001630805-26-000030",
+   "d": "2026-05-11",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000030/0001630805-26-000030-index.htm",
+   "text": "…26 compared to $148.6 million in the three months ended March 31, 2025. The increase is primarily driven by an increase in large project volume, including $31.0 million from Base Electron. This improvement is primarily due to the increasing need for electricity from fossil fuels driven by the demand from AI, data centers and expanding economies. Costs of operations increased by $50.1 million to $171.0 million…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "2026年1〜3月の増収6,580万ドルの主因は大型案件の増加。背景としてAI、データセンター、経済成長による電力需要増を挙げた。",
+  "other": "大型案件のうちBase Electronが3,100万ドル。間接的な電力需要であり、AI向けの売上金額の内訳は不明。",
+  "flag": "売却・分離",
+  "secondary": {
+   "a": "0001630805-26-000030",
+   "d": "2026-05-11",
+   "f": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000030/0001630805-26-000030-index.htm",
+   "text": "…ded December 31, 2025. During the three months ended March 31, 2026, we recorded an additional gain of $3.5 million as part of the settlement of certain outstanding items in accordance with the agreement, which is reported in Income (loss) from discontinued operations, net of tax in the Condensed Consolidated Statements of Operations. ASH In October 2025, we completed a sale of the net assets comprising our A…",
+   "tag": "売却・分離",
+   "via": "SFD"
+  }
+ },
+ "0001697818": {
+  "primary": {
+   "a": "0001104659-26-106504",
+   "d": "2026-09-10",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926106504/0001104659-26-106504-index.htm",
+   "text": "…utions which was consolidated since March 12, 2025, partially offset by cost savings from AI-enhanced process optimization, in order to transition the business toward an AI-driven operating model. Our general and administrative expenses decreased from US$14.3 million for the six months ended June 30, 2025 to US$12.5 million for the six months ended June 30, 2026, primarily driven by lower share-based compensa…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "定性報告",
+  "note": "2026年上期の費用増をAIによる工程の最適化で一部相殺したと開示。",
+  "other": "2025年通期の急増収より後の実績であり、当該通期のAI効果としては扱えない。",
+  "flag": "集計範囲",
+  "secondary": {
+   "a": "0001104659-26-106504",
+   "d": "2026-09-10",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926106504/0001104659-26-106504-index.htm",
+   "text": "… the full-period impact of marketing and enterprise solutions which was consolidated since March 12, 2025, partially offset by cost savings from AI-enhanced process optimization, in order to transition the business toward an AI-driven operating model. Our general and administrative expenses decreased from US$14.3 million for the six months ended June 30, 2025 to US$12.5 million for the six months ended June 3…",
+   "tag": "集計範囲",
+   "via": "FEED"
+  }
+ },
+ "0001868995": {
+  "primary": {
+   "a": "0001292814-26-002933",
+   "d": "2026-05-11",
+   "f": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1868995/000129281426002933/0001292814-26-002933-index.htm",
+   "text": "…full-year revenue guidance.\" Comments on the 1Q26 financial performance Revenue reached US$136.6 million in 1Q26, a 23.2% increase from US$110.9 million in 1Q25, or a 15.5% growth at constant currency, marking our sixth consecutive quarter of double-digit organic revenue growth. This performance was underpinned by AI deployment and broad-based demand, characterized by an 18.9% expansion within our top 10 acco…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI関連売上",
+  "note": "2026年1〜3月の売上は前年同期比23.2%増、為替一定で15.5%増。AI導入と幅広い需要が寄与したと説明。",
+  "other": "比較可能な2025年通期より後の開示。2025年の従業員関連費減少には2024年の組織再編も影響。",
+  "flag": "人員再編",
+  "secondary": null
+ },
+ "0001108524": {
+  "primary": {
+   "a": "0001108524-26-000187",
+   "d": "2026-08-26",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/0001108524-26-000187-index.htm",
+   "text": "…ecurring revenue (\"ARR\") reached nearly $3.9 billion, up over 210% Y/Y •Agentforce ARR exceeded $1.5 billion, up over 240% Y/Y. Effective Q2 FY27, Agentforce ARR includes our AI offerings, Slackbot and Headless 360 •7.0 billion Agentic Work Units (“AWUs”) delivered to date across Agentforce and Slack, with 3.2 billion in Q2, growing 97% quarter-over-quarter (\"Q/Q\") •Slack delivered its fastest quarterly Net N…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "AI需要",
+  "note": "Agentforceの年間経常収益（ARR）は15億ドル超、前年比240%超の成長。ただし集計対象にSlackbot等が加わった。",
+  "other": "ARRは契約ベースの年換算指標。買収による売上増もあり、この数値だけでは会計上の増収寄与を確定できない。",
+  "flag": "集計範囲",
+  "secondary": {
+   "a": "0001108524-26-000187",
+   "d": "2026-08-26",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/0001108524-26-000187-index.htm",
+   "text": "… over 210% Y/Y •Agentforce ARR exceeded $1.5 billion, up over 240% Y/Y. Effective Q2 FY27, Agentforce ARR includes our AI offerings, Slackbot and Headless 360 •7.0 billion Agentic Work Units (“AWUs”) delivered to date across Agentforce and Slack, with 3.2 billion in Q2, growing 97% quarter-over-quarter (\"Q/Q\") •Slack delivered its fastest quarterly Net New Annual Order Value (\"NNAOV\") growth since acquisition…",
+   "tag": "集計範囲",
+   "via": "FEED"
+  }
+ },
+ "0000746838": {
+  "primary": {
+   "a": "0001104659-26-069244",
+   "d": "2026-06-02",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/746838/000110465926069244/0001104659-26-069244-index.htm",
+   "text": "…echnology Solutions & Services margin expansion Higher margin mix shift Agentic AI and automation are displacing manual delivery effort across the service stack, lowering unit cost, expanding capacity without proportional headcount growth Shifting commercial models toward outcome- and consumption-based contracts ties revenue to measurable client value, allowing productivity gains to flow through as margin Res…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "社内導入",
+  "note": "AIエージェントと自動化による手作業の代替、単位費用の低下に言及。将来の粗利率の説明に含まれるため実績への寄与額は保留。",
+  "other": "2026年4〜6月に人員削減費用を計上。英国の業務委託関連の合弁取引も粗利率に寄与した。",
+  "flag": "人員再編",
+  "secondary": null
+ },
+ "0001564408": {
+  "primary": {
+   "a": "0001564408-26-000024",
+   "d": "2026-05-06",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1564408/000156440826000024/0001564408-26-000024-index.htm",
+   "text": "…nses and AI-powered features. Early traction has been encouraging, with Lens+ contributing to higher subscription ARPU and gross margin expansion. We continue to innovate on additional direct value propositions for our community, including the launch of Creator Subscriptions in Q1. We believe this offering can deepen creator engagement on Snapchat, strengthen relationships between creators and their audiences…",
+   "tag": "AI",
+   "via": "SFD"
+  },
+  "kind": "AI需要",
+  "note": "AI機能を含むLens+が加入者当たりの売上と粗利率の向上に寄与したと報告。",
+  "other": "限定レンズも含む製品で、全社のAI由来の増収は未分離。2026年4月に正社員約16%の削減計画を公表。",
+  "flag": "人員再編",
+  "secondary": null
+ },
+ "0000898293": {
+  "primary": {
+   "a": "0001628280-26-063890",
+   "d": "2026-09-30",
+   "f": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/898293/000162828026063890/0001628280-26-063890-index.htm",
+   "text": "… than $1.5 billion in adjusted free cash flow,” said CEO Mike Dastoor. “Our teams supported significant growth in AI infrastructure, delivered strong performance across several other end markets and brought critical new capacity online. These results reflect the progress we’ve made in moving up the value chain, taking on more of our customers’ engineering and manufacturing complexity while maintaining an asse…",
+   "tag": "AI",
+   "via": "FEED"
+  },
+  "kind": "AI需要",
+  "note": "AIインフラの成長を支えたと決算発表で言及。",
+  "other": "他市場の好調や能力増強を併記。この記載から自社のAI関連売上の伸びや利益寄与は切り分けられない。",
+  "flag": "",
+  "secondary": null
+ }
+}

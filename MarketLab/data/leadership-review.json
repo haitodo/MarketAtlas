@@ -1,0 +1,2162 @@
+{
+  "0000789019": [
+    {
+      "qid": "Q7426870",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2014-02",
+          null
+        ]
+      ],
+      "career": "1992年入社。サーバー・ツール事業を経て、クラウド・法人向け事業の責任者からCEOに就任。",
+      "philosophy": "クラウドを軸に機器をまたいで使える製品を育てる。開発上の判断ではセキュリティを優先する。",
+      "sources": [
+        [
+          "Microsoft 就任発表",
+          "https://news.microsoft.com/source/2014/02/04/microsoft-board-names-satya-nadella-as-ceo/"
+        ]
+      ],
+      "statements": [
+        [
+          "2024-05-03",
+          "社員宛てメッセージ",
+          "新機能の開発や旧システム対応と安全性が競合するときは、安全性を選ぶよう社員に求めた。",
+          "https://blogs.microsoft.com/blog/2024/05/03/prioritizing-security-above-all-else/"
+        ],
+        [
+          "2014-02-04",
+          "就任初日のメール",
+          "モバイルとクラウドが前提の時代に、個人と組織の力を引き出す製品を作ると表明した。",
+          "https://news.microsoft.com/source/2014/02/04/satya-nadella-email-to-employees-on-first-day-as-ceo/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2018",
+          "Walter Isaacson · TIME 100",
+          "クラウドと異なる環境間の協働を重視し、社員が新しい製品を生み出せる組織に変えたと評価した。",
+          "https://time.com/collections/most-influential-people-2018/5217556/satya-nadella/"
+        ]
+      ]
+    },
+    {
+      "qid": "Q5284",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1981-06",
+          "2000-01"
+        ]
+      ],
+      "career": "1975年にポール・アレンと共同創業。10-Kでは法人化した1981年からCEO。2000年にスティーブ・バルマーに引き継ぎ、後に財団での活動に軸足を移した。",
+      "philosophy": "ソフトウェアが人々の仕事や暮らしを変える転機に着目。退任後は技術の恩恵が届きにくい地域にも関心を広げた。",
+      "sources": [
+        [
+          "Microsoft 2002年 10-K",
+          "https://www.sec.gov/Archives/edgar/data/789019/000103221002001351/d10k.htm"
+        ],
+        [
+          "Microsoft 創業と沿革",
+          "https://news.microsoft.com/microsoft-50/"
+        ],
+        [
+          "Computer History Museum",
+          "https://computerhistory.org/profile/bill-gates/"
+        ],
+        [
+          "法人化の日付",
+          "https://news.microsoft.com/facts-about-microsoft/"
+        ]
+      ],
+      "statements": [
+        [
+          "2023-03-21",
+          "Gates Notes · CEO退任後",
+          "AIを生産性向上や、医療と教育の格差縮小にどう使えるかを論じた。",
+          "https://www.gatesnotes.com/the-age-of-ai-has-begun"
+        ],
+        [
+          "1995-05-26",
+          "社内メモ · Microsoft社史",
+          "インターネットが事業の前提を大きく変えると予測し、会社全体での対応を促した。",
+          "https://news.microsoft.com/microsoft-50/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2016-11-22",
+          "米大統領自由勲章 · 授与式",
+          "オバマ大統領はゲイツ夫妻の財団を通じた国際保健などへの貢献を表彰した。退任後の社会活動への評価。",
+          "https://obamawhitehouse.archives.gov/the-press-office/2016/11/22/remarks-president-presentation-presidential-medal-freedom/"
+        ]
+      ]
+    },
+    {
+      "qid": "Q162005",
+      "role": "創業者",
+      "founder": true,
+      "career": "1975年にビル・ゲイツとMicrosoftを共同創業。事業家、慈善活動家としても活動した。",
+      "sources": [
+        [
+          "Microsoft 追悼記事",
+          "https://blogs.microsoft.com/blog/2018/10/15/microsoft-mourns-the-passing-of-co-founder-paul-allen/"
+        ],
+        [
+          "Microsoft 企業市民活動報告書",
+          "https://download.microsoft.com/download/d/3/d/d3db3118-dc6d-4a08-967e-485f08a57ae5/emeacitizenshipreport.pdf#page=4"
+        ]
+      ],
+      "reviews": [
+        [
+          "2018-10-15",
+          "Microsoft CEO サティア・ナデラ",
+          "製品や組織を粘り強く作り上げた実績をたたえ、好奇心と高い基準を求める姿勢から学んだと振り返った。",
+          "https://blogs.microsoft.com/blog/2018/10/15/microsoft-mourns-the-passing-of-co-founder-paul-allen/"
+        ]
+      ]
+    }
+  ],
+  "0001018724": [
+    {
+      "qid": "Q41812531",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2021-07",
+          null
+        ]
+      ],
+      "career": "AWSの上級副社長を経て2016年にAWSのCEOに就任。2021年7月からAmazon全社の社長兼CEO。",
+      "philosophy": "顧客の不便を出発点に、社内の慣習に疑問を持てるチームをつくる。対面での協働を重視する。",
+      "sources": [
+        [
+          "Amazon 2025年 10-K",
+          "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2025-04-10",
+          "2024年度 株主書簡",
+          "既存の方法に「なぜ」と問い続ける文化を、AWSなどの新事業を生む条件として説明した。",
+          "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2024-letter-to-shareholders"
+        ],
+        [
+          "2024-09-16",
+          "社員宛てメッセージ",
+          "現場の裁量を増やすため組織階層を減らし、協働を促すため原則週5日の出社に戻す方針を示した。",
+          "https://www.aboutamazon.com/news/company-news/ceo-andy-jassy-latest-update-on-amazon-return-to-office-manager-team-ratio"
+        ]
+      ],
+      "reviews": [
+        [
+          "2024-09-24",
+          "Fortune · 従業員の反応",
+          "匿名調査の回答者から週5日出社の見直しを求める声が出たと報道。回答者の意見で、全社員の総意とは限らない。",
+          "https://fortune.com/2024/09/24/amazon-employee-survey-rto-5-day-mandate-andy-jassy/"
+        ],
+        [
+          "2021-02-02",
+          "前任CEO ジェフ・ベゾス",
+          "社内での知名度と長い在籍経験を挙げ、後継者として全面的に信頼していると社員に伝えた。",
+          "https://www.aboutamazon.com/news/company-news/email-from-jeff-bezos-to-employees"
+        ]
+      ]
+    },
+    {
+      "qid": "Q312556",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1996-05",
+          "2021-07"
+        ]
+      ],
+      "career": "1994年にAmazonを創業し、社長と取締役会議長を務めた。10-Kに記載のCEO就任は1996年5月。2021年7月に執行会長へ移った。",
+      "philosophy": "顧客から継続して選ばれる仕組みに投資し、長期の株主価値で成果を測る。",
+      "sources": [
+        [
+          "Amazon 2025年 10-K",
+          "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2021-02-02",
+          "社員宛てメッセージ",
+          "新しい事業を生み続けることの大切さを説き、執行会長として新製品や初期の構想に時間を使うとした。",
+          "https://www.aboutamazon.com/news/company-news/email-from-jeff-bezos-to-employees"
+        ],
+        [
+          "1997",
+          "1997年度 株主書簡",
+          "短期の会計上の利益と将来のキャッシュフローが相反する場面では、後者を優先すると記した。",
+          "https://www.aboutamazon.com/news/company-news/amazons-original-1997-letter-to-shareholders"
+        ]
+      ],
+      "reviews": [
+        [
+          "1999-12",
+          "TIME · Person of the Year",
+          "オンラインでの買い物を広めた起業家として、同誌がその年を象徴する人物に選んだ。",
+          "https://time.com/archive/6737319/jeffrey-preston-bezos-1999-person-of-the-year/"
+        ]
+      ]
+    }
+  ],
+  "0000320193": [
+    {
+      "qid": "Q106028933",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2026-09",
+          null
+        ]
+      ],
+      "career": "2001年に製品設計チームに入社。MacやiPadなどの開発に携わり、2021年にハードウェアエンジニアリング担当上級副社長。ティム・クックからCEOを引き継いだ。",
+      "philosophy": "技術を採用する基準を、顧客が実際に使いたくなる製品を作れるかどうかに置く。",
+      "sources": [
+        [
+          "Apple 経営陣交代の発表",
+          "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-12-14",
+          "Siriに関するインタビュー報道",
+          "AIも製品づくりの一部であり、技術を搭載すること自体を目的にしないと説明した。",
+          "https://www.tomsguide.com/ai/apple-intelligence/my-concern-is-that-they-arent-even-admitting-theyre-behind-analyst-criticizes-apple-ceo-john-ternus-for-siri-ai-defense"
+        ],
+        [
+          "2026-04-20",
+          "CEO就任の発表時",
+          "ジョブズの下で働き、クックから指導を受けた経験に触れ、Appleの使命を引き継ぐと述べた。",
+          "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-12-14",
+          "Olivia Moore · a16z／Tom’s Guide",
+          "Siriの現状について利用者の受け止め方と経営側の説明に隔たりがあり、改善の道筋が見えにくいと指摘した。",
+          "https://www.tomsguide.com/ai/apple-intelligence/my-concern-is-that-they-arent-even-admitting-theyre-behind-analyst-criticizes-apple-ceo-john-ternus-for-siri-ai-defense"
+        ],
+        [
+          "2026-04-20",
+          "前任CEO ティム・クック",
+          "製品設計の知識、発想力、誠実に組織を率いる力を後継者としての強みに挙げた。",
+          "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+        ]
+      ]
+    },
+    {
+      "qid": "Q19837",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1997",
+          "2011-08"
+        ]
+      ],
+      "career": "Appleを共同創業。退社後にNeXTを創業し、Pixarを率いた。Appleに復帰し、1997年に暫定CEOに就任。表示期間は暫定期を含む。",
+      "philosophy": "異分野の経験を製品設計に生かし、複数の機能を一つの使いやすい製品にまとめる。",
+      "sources": [
+        [
+          "Apple 2007年 10-K",
+          "https://www.sec.gov/Archives/edgar/data/320193/000104746907009340/a2181030z10-k.htm"
+        ],
+        [
+          "CEO退任",
+          "https://www.apple.com/newsroom/2011/08/24Steve-Jobs-Resigns-as-CEO-of-Apple/"
+        ]
+      ],
+      "statements": [
+        [
+          "2007-01-09",
+          "初代iPhoneの発表",
+          "携帯電話、音楽プレーヤー、インターネット端末を一体化し、指で操作できることに価値があると説明した。",
+          "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+        ],
+        [
+          "2005-06-12",
+          "スタンフォード大学 卒業式",
+          "大学で学んだカリグラフィーが後にMacの書体設計に役立った経験を語り、好奇心に従う大切さを説いた。",
+          "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"
+        ]
+      ],
+      "reviews": [
+        [
+          "2012-04",
+          "Walter Isaacson · Harvard Business Review",
+          "復帰後に多数の製品企画を四つの領域に絞った決断を、組織の集中力を取り戻した事例として紹介した。",
+          "https://hbr.org/2012/04/the-real-leadership-lessons-of-steve-jobs"
+        ]
+      ]
+    },
+    {
+      "qid": "Q265852",
+      "role": "元CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2011-08",
+          "2026-09"
+        ]
+      ],
+      "career": "最高執行責任者として世界の販売・供給網を統括。2011年にジョブズからCEOを引き継ぎ、2026年9月に執行会長へ移った。",
+      "philosophy": "製品を作る過程まで企業の責任に含め、取引先も巻き込んで環境負荷を下げる。",
+      "sources": [
+        [
+          "Apple CEO就任",
+          "https://www.apple.com/newsroom/2011/08/24Steve-Jobs-Resigns-as-CEO-of-Apple/"
+        ],
+        [
+          "経営陣交代",
+          "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+        ]
+      ],
+      "statements": [
+        [
+          "2020-07-21",
+          "Apple 環境目標の発表",
+          "気候変動への対応と技術革新を結び付け、供給網や製品の使用も含めた2030年の目標を示した。",
+          "https://www.apple.com/newsroom/2020/07/apple-commits-to-be-100-percent-carbon-neutral-for-its-supply-chain-and-products-by-2030/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-20",
+          "Apple 取締役会",
+          "在任中の事業拡大と、次世代のリーダーを育てたことを評価した。",
+          "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+        ]
+      ]
+    },
+    {
+      "qid": "Q483382",
+      "role": "創業者",
+      "founder": true,
+      "career": "HPに勤務しながらApple Iの原型を設計。1976年にApple Computerを共同創業し、翌年にApple IIを発表した。",
+      "sources": [
+        [
+          "カリフォルニア大学バークレー校 略歴",
+          "https://engineering.berkeley.edu/steve-wozniak-inventor-and-apple-co-founder/"
+        ]
+      ],
+      "philosophy": "技術を使う人の気持ちを大切にする。",
+      "statements": [
+        [
+          "2018-02-21",
+          "南フロリダ大学での講演 · 大学による紹介日",
+          "成功には本人がどう感じるかが大切で、人を技術より優先するよう学生に勧めた。",
+          "https://eecs.berkeley.edu/news/steve-wozniak-emphasizes-people-over-technology/"
+        ]
+      ]
+    }
+  ],
+  "0001045810": [
+    {
+      "qid": "Q305177",
+      "ja": "ジェンスン・フアン",
+      "role": "CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1993-04",
+          "2026-11"
+        ],
+        [
+          "2026-11",
+          null
+        ]
+      ],
+      "career": "AMDでマイクロプロセッサを設計し、LSI Logicで技術・事業運営を経験。1993年に3人でNVIDIAを創業。2026年11月12日にCEOを辞任し、同月23日に復帰した。",
+      "philosophy": "GPUとソフトウェアを組み合わせ、画像処理で培った並列計算技術をデータセンターやAIに広げる。",
+      "sources": [
+        [
+          "NVIDIA 略歴",
+          "https://nvidianews.nvidia.com/bios/jensen-huang"
+        ],
+        [
+          "創業",
+          "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/"
+        ],
+        [
+          "10-K",
+          "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+        ],
+        [
+          "退任",
+          "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition"
+        ],
+        [
+          "復帰",
+          "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+        ]
+      ],
+      "statements": [
+        [
+          "2024-05-22",
+          "2025年度 第1四半期決算",
+          "企業や国が既存のデータセンターを高速計算向けに切り替え、AIを生産する新たな設備に投資し始めたと述べた。",
+          "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025"
+        ],
+        [
+          "2023-05-24",
+          "2024年度 第1四半期決算",
+          "計算の高速化と生成AIへの移行が同時に起き、汎用計算中心の設備が変化すると予想した。",
+          "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2024"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-11-24",
+          "Reuters · 投資家と企業統治の専門家",
+          "調査の完了前に復帰を決定した取締役会の独立性を疑問視する声を紹介した。復帰の判断手続きに対する批判。",
+          "https://www.investing.com/news/stock-market-news/nvidia-boards-huang-reversal-raises-doubts-about-independence-critics-say-5047621"
+        ],
+        [
+          "2026-11-23",
+          "NVIDIA 取締役会",
+          "フアンが引き続き会社を率いることが株主、社員、顧客らの利益になるとして全会一致で復帰を決めた。",
+          "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+        ],
+        [
+          "2025",
+          "英国エリザベス女王工学賞",
+          "機械学習の発展に寄与した7人の一人として共同受賞した。",
+          "https://qeprize.org/news/king-presentation-qeprize"
+        ]
+      ]
+    },
+    {
+      "qid": "Q5107317",
+      "role": "創業者",
+      "founder": true,
+      "career": "HPとSun Microsystemsで技術開発とチーム運営を経験。1993年にNVIDIAを共同創業し、製品開発や事業運営を担当。",
+      "sources": [
+        [
+          "NVIDIA 役員略歴",
+          "https://nvidianews.nvidia.com/bios/chris-a-malachowsky"
+        ]
+      ]
+    },
+    {
+      "qid": "Q5195858",
+      "role": "創業者",
+      "founder": true,
+      "career": "Sun Microsystemsでグラフィックス製品の設計に従事。1993年にNVIDIAを共同創業し、2003年まで最高技術責任者。",
+      "sources": [
+        [
+          "レンセラー工科大学",
+          "https://president.rpi.edu/leadership/curtis-r-priem-bs-82"
+        ]
+      ]
+    }
+  ],
+  "0000002488": [
+    {
+      "qid": "Q18207172",
+      "ja": "リサ・スー",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2014-10",
+          null
+        ]
+      ],
+      "career": "IBMやFreescaleで半導体の研究・事業運営を経験。2012年にAMDへ移り、事業部門の統括とCOOを経てCEOに就任。",
+      "philosophy": "高性能CPUとAI向けアクセラレーターを両方育て、データセンターの計算需要に応える。",
+      "sources": [
+        [
+          "AMD 取締役略歴",
+          "https://ir.amd.com/governance/board-of-directors/person-details/default.aspx"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-05-05",
+          "2026年 第1四半期決算",
+          "推論やAIエージェントの普及で高性能CPUとアクセラレーターの需要がともに強まっていると述べた。",
+          "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000072/q12026991.htm"
+        ],
+        [
+          "2025-02-04",
+          "2024年 通期決算",
+          "サーバー向けEPYCの採用とInstinctの成長を、データセンター部門の売上がほぼ倍増した背景に挙げた。",
+          "https://ir.amd.com/news-events/press-releases/detail/1236/amd-reports-fourth-quarter-and-full-year-2024-financial-results"
+        ]
+      ],
+      "reviews": [
+        [
+          "2024-12",
+          "TIME · CEO of the Year",
+          "業績不振だったAMDを立て直し、先端半導体で競える企業に育てたとして、同誌が年間最優秀CEOに選んだ。",
+          "https://time.com/7200909/ceo-of-the-year-2024-lisa-su/"
+        ]
+      ]
+    },
+    {
+      "qid": "Q1687865",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1969",
+          "2002-04"
+        ]
+      ],
+      "career": "1969年に仲間とAMDを設立し、2002年4月までCEOとして経営を担った。",
+      "sources": [
+        [
+          "AMD 株主総会資料",
+          "https://ir.amd.com/financial-information/sec-filings/content/0001012870-03-001178/0001012870-03-001178.pdf#page=8"
+        ]
+      ]
+    }
+  ],
+  "0001652044": [
+    {
+      "qid": "Q3503829",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2019-12",
+          null
+        ]
+      ],
+      "career": "2004年にGoogleに入社。Chromeなどの製品開発を経て2015年にGoogleのCEOに就任。表示期間は親会社AlphabetのCEOを兼務し始めた時点から。",
+      "philosophy": "AIを検索やアシスタントに組み込み、使う人の状況に応じて必要な情報を届ける。",
+      "sources": [
+        [
+          "Alphabet 経営陣交代",
+          "https://abc.xyz/investor/news/news-details/2019/Alphabet-management-change-12-03-2019/default.aspx"
+        ],
+        [
+          "米議会での証言",
+          "https://blog.google/company-news/outreach-and-initiatives/public-policy/sundar-pichais-testimony-before-the-us-house-committee-on-energy-commerce/"
+        ]
+      ],
+      "statements": [
+        [
+          "2019-12-03",
+          "就任時の社員宛てメッセージ",
+          "GoogleとAlphabetのCEOを兼任し、Googleの製品開発とグループの長期的な技術課題に取り組むとした。",
+          "https://blog.google/alphabet/letter-from-larry-and-sergey/"
+        ],
+        [
+          "2016-10-04",
+          "Google 製品発表",
+          "モバイル中心からAI中心へ移行する考えを示し、利用者ごとに応答するアシスタントを紹介した。",
+          "https://blog.google/products-and-platforms/products/assistant/personal-google-just-you/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2020",
+          "TIME 100 寄稿評",
+          "分析力があり、謙虚で、多様な意見を受け入れる姿勢を、Googleが課題に向き合う上での強みと評した。",
+          "https://time.com/collections/100-most-influential-people-2020/5888419/sundar-pichai/"
+        ]
+      ]
+    },
+    {
+      "qid": "Q4934",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "2015-10",
+          "2019-12"
+        ]
+      ],
+      "career": "スタンフォード大学でセルゲイ・ブリンと出会い、Googleを共同創業。在任期間は持株会社AlphabetのCEOとしての期間。",
+      "philosophy": "四半期の結果に縛られず、将来に大きな価値をもたらし得る技術に投資する。",
+      "sources": [
+        [
+          "Alphabet 経営陣交代",
+          "https://abc.xyz/investor/news/news-details/2019/Alphabet-management-change-12-03-2019/default.aspx"
+        ],
+        [
+          "Marconi Society",
+          "https://marconisociety.org/fellow-bio/sergey-brin/"
+        ]
+      ],
+      "statements": [
+        [
+          "2019-12-03",
+          "ブリンとの連名書簡",
+          "組織が成熟し、意思決定を簡素化できる段階に達したことを、ピチャイへの引き継ぎの理由として説明した。",
+          "https://blog.google/alphabet/letter-from-larry-and-sergey/"
+        ],
+        [
+          "2004",
+          "Google 上場時の創業者書簡",
+          "長期の株主利益を判断軸とし、大きな成果が見込める事業ではリスクも取ると説明した。",
+          "https://www.sec.gov/Archives/edgar/data/1288776/000119312504093646/dex9901.htm"
+        ]
+      ]
+    },
+    {
+      "qid": "Q92764",
+      "role": "創業者",
+      "founder": true,
+      "career": "ラリー・ペイジとGoogleを共同創業。Alphabetでは社長を務め、2019年にその役職を退いた。",
+      "philosophy": "長期的な技術の探求と、事業の成長に合わせた経営体制の見直しを重視した。",
+      "sources": [
+        [
+          "Alphabet 経営陣交代",
+          "https://abc.xyz/investor/news/news-details/2019/Alphabet-management-change-12-03-2019/default.aspx"
+        ]
+      ],
+      "statements": [
+        [
+          "2019-12-03",
+          "ペイジとの連名書簡",
+          "日々の業務執行をピチャイに託し、創業者としては取締役・株主の立場から関わると表明した。",
+          "https://blog.google/alphabet/letter-from-larry-and-sergey/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2004",
+          "Marconi Society · マルコーニ賞",
+          "情報検索の方法を根本から変えた発明を評価し、受賞者に選んだ。",
+          "https://marconisociety.org/fellow-bio/sergey-brin/"
+        ]
+      ]
+    }
+  ],
+  "0001326801": [
+    {
+      "qid": "Q36215",
+      "role": "CEO",
+      "founder": true,
+      "terms": [
+        [
+          "2004-07",
+          null
+        ]
+      ],
+      "career": "ハーバード大学在学中にFacebookを共同創業。委任状説明書によるCEO就任は2004年7月。2012年から取締役会議長も務める。",
+      "philosophy": "人と人をつなぐ手段を、SNSから仮想空間へ広げる。後に、投資を続けるために組織の効率化も打ち出した。",
+      "sources": [
+        [
+          "Facebook 2016年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1326801/000132680116000074/facebook2016definitiveprox.htm"
+        ],
+        [
+          "Meta 2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2023-03-14",
+          "従業員宛てメッセージ",
+          "組織の階層を減らし、優先度の低い案件を整理して、技術開発に集中できる体制を目指すと述べた。",
+          "https://about.fb.com/news/2023/03/mark-zuckerberg-meta-year-of-efficiency/"
+        ],
+        [
+          "2021-10-28",
+          "社名変更時の創業者書簡",
+          "一緒にいる感覚を伝えられるメタバースを、次の社会的な交流の場にしたいとした。",
+          "https://about.fb.com/news/2021/10/founders-letter/amp/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-16",
+          "Meta 取締役会 · 選任理由",
+          "創業者であり議決権を支配する株主でもあることから、会社の優先事項に関する知識を取締役会で生かせると評価。",
+          "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+        ],
+        [
+          "2022-11-02",
+          "Nils Pratley · The Guardian",
+          "メタバースへの支出と、投資家が経営方針を変えにくい議決権構造を問題視した。",
+          "https://www.theguardian.com/business/nils-pratley-on-finance/2022/nov/02/mark-zuckerberg-metaverse-is-a-joke-not-shared-equally-with-investors"
+        ]
+      ]
+    }
+  ],
+  "0001318605": [
+    {
+      "qid": "Q317521",
+      "role": "CEO",
+      "founder": true,
+      "terms": [
+        [
+          "2008-10",
+          null
+        ]
+      ],
+      "career": "SpaceXを率いながらTeslaの製品設計・開発・生産を統括。共同創業者の表記はTeslaの公式略歴に基づく。CEO就任は2008年10月。",
+      "philosophy": "高価格帯の製品から着手して普及価格帯に広げ、移動と発電・蓄電を一体で扱う。",
+      "sources": [
+        [
+          "Tesla 公式略歴",
+          "https://www.tesla.com/elon-musk"
+        ],
+        [
+          "Tesla 役員略歴",
+          "https://www.sec.gov/Archives/edgar/data/1318605/000110465925090875/tm252787d3_ars.pdf#page=26"
+        ]
+      ],
+      "statements": [
+        [
+          "2016-07-20",
+          "経営計画 第2部",
+          "太陽光発電と蓄電を統合し、電気自動車の対象市場も広げる計画を示した。",
+          "https://www.tesla.com/master-plan-part-deux"
+        ],
+        [
+          "2006-08-02",
+          "初期の事業計画 · CEO就任前",
+          "高価なスポーツカーから始め、事業で得た資金をより手頃な車の開発に回す構想を示した。",
+          "https://www.tesla.com/secret-master-plan"
+        ]
+      ],
+      "reviews": [
+        [
+          "2021-12",
+          "TIME · Person of the Year",
+          "電気自動車や宇宙開発への影響を取り上げ、その年を象徴する人物に選んだ。",
+          "https://time.com/6128235/elon-musk-interview-person-of-the-year/"
+        ],
+        [
+          "2018-09-29",
+          "米証券取引委員会（SEC）",
+          "非公開化に向けた資金確保に関する投稿を問題視。マスク氏は認否を示さず、会長職の辞任などを含む和解に合意した。",
+          "https://www.sec.gov/newsroom/press-releases/2018-226"
+        ]
+      ]
+    }
+  ],
+  "0001321655": [
+    {
+      "qid": "Q19560940",
+      "role": "CEO",
+      "founder": true,
+      "terms": [
+        [
+          "2005",
+          null
+        ]
+      ],
+      "career": "Palantirの共同創業者。2003年から取締役、2005年からCEO。役員略歴に従い、創業からCEO就任までの期間を区別した。",
+      "philosophy": "顧客組織がデータに基づき判断するためのソフトウェアを作り、長期間かけて育てる。",
+      "sources": [
+        [
+          "2025年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1321655/000132165525000057/pltr-20250424.htm"
+        ],
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2025-08",
+          "第2四半期 株主書簡",
+          "何年も前から行ってきた投資が、事業の成長加速につながったと説明した。",
+          "https://www.palantir.com/q2-2025-letter/en"
+        ],
+        [
+          "2022-02-14",
+          "年次書簡",
+          "利用者の個人情報の収益化を主眼にする消費者向けソフトウェアの事業モデルを批判した。",
+          "https://www.palantir.com/assets/xrfr7uokpv1b/4MzniN2YSm3kR8XGZgUDLb/481ff749537f8ec5ef125da6bff95c8c/Annual_Letter_from_A._Karp_February_14__2022.pdf#page=3"
+        ]
+      ],
+      "reviews": [
+        [
+          "2025",
+          "Nikhil Kumar · TIME 100",
+          "米国の公的機関と仕事をする企業の経営者として、西側諸国の力を技術で支える立場を公にしている点に注目した。",
+          "https://time.com/collections/100-most-influential-people-2025/7273812/alex-karp/"
+        ]
+      ]
+    }
+  ],
+  "0002130357": [
+    {
+      "qid": "Q103335665",
+      "role": "CEO",
+      "founder": true,
+      "terms": [
+        [
+          "2021",
+          null
+        ]
+      ],
+      "career": "OpenAIの研究担当副社長を経て2021年にAnthropicを共同創業し、CEOに就任。",
+      "philosophy": "AIが医療や経済にもたらし得る利益と、能力の拡大に伴うリスクへの備えを並行して考える。",
+      "sources": [
+        [
+          "Anthropic 経営陣紹介",
+          "https://investor.anthropic.com/leadership-governance/co-founders-executives/default.aspx"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-01",
+          "寄稿 · The Adolescence of Technology",
+          "強力なAIを扱う社会の準備が間に合うかを問い、複数のリスクと対応策を論じた。",
+          "https://darioamodei.com/essay/the-adolescence-of-technology"
+        ],
+        [
+          "2024-10",
+          "寄稿 · Machines of Loving Grace",
+          "科学研究の加速を通じてAIが医療や生活水準を改善し得るという見通しを示した。",
+          "https://darioamodei.com/essay/machines-of-loving-grace"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-12-10",
+          "TIME · Person of the Year",
+          "AIの危険性を強く訴えながら高度なモデル開発を主導する、二つの立場の緊張関係を描いた。",
+          "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+        ]
+      ]
+    }
+  ],
+  "0001046179": [
+    {
+      "qid": "Q115649193",
+      "role": "CEO",
+      "ja": "魏哲家",
+      "founder": false,
+      "terms": [
+        [
+          "2013-11",
+          "2018-06"
+        ],
+        [
+          "2018-06",
+          null
+        ]
+      ],
+      "career": "STMicroelectronics、Chartered Semiconductorを経て1998年に入社。2013年11月に共同CEO、2018年6月に単独CEO、2024年6月に会長を兼務。在任期間に共同CEOを含む。",
+      "philosophy": "顧客の先端半導体需要に合わせて技術と生産能力に投資し、地域ごとの製造拠点を整える。",
+      "sources": [
+        [
+          "TSMC 役員略歴",
+          "https://investor.tsmc.com/english/board-of-directors"
+        ]
+      ],
+      "statements": [
+        [
+          "2025",
+          "2025年度 株主書簡",
+          "台湾での2ナノメートル工場の整備や、米アリゾナ州での先端工程の量産について説明した。",
+          "https://investor.tsmc.com/static/annualReports/2025/english/index.html"
+        ]
+      ],
+      "reviews": [
+        [
+          "2017-10-02",
+          "創業者 張忠謀",
+          "劉徳音が会長、魏哲家がCEOを担う新体制でも、同社が優れた業績を維持できると信頼を表明した。",
+          "https://pr.tsmc.com/english/news/1938"
+        ]
+      ]
+    },
+    {
+      "qid": "Q4745214",
+      "ja": "張忠謀",
+      "role": "元CEO",
+      "founder": true,
+      "career": "台湾の工業技術研究院の院長を経て、1987年にTSMCを創業。2018年6月に会長を退任。",
+      "sources": [
+        [
+          "TSMC 創業の経緯",
+          "https://investor.tsmc.com/sites/ir/annual-report/1996/annual1996.pdf#page=8"
+        ],
+        [
+          "退任発表",
+          "https://pr.tsmc.com/english/news/1938"
+        ],
+        [
+          "TSMC 2013年度 20-F",
+          "https://investor.tsmc.com/sites/ir/sec-filings/20F-2013.pdf#page=39"
+        ]
+      ],
+      "philosophy": "半導体の設計と製造を分け、顧客の設計したチップの製造を専門に引き受ける事業を築いた。",
+      "statements": [
+        [
+          "2017-10-02",
+          "退任に関する声明",
+          "翌年の株主総会後は取締役を務めず、経営にも参加しないと明言した。",
+          "https://pr.tsmc.com/english/news/1938"
+        ],
+        [
+          "2007",
+          "コンピュータ歴史博物館 · 聞き取り記録",
+          "設計と製造を分け、台湾が強みを持ち得る製造に専念することが、受託製造の事業構想につながったと振り返った。",
+          "https://archive.computerhistory.org/resources/text/Oral_History/Chang_Morris/Chang_Morris_1.oral_history.2007.102658129.pdf#page=12"
+        ]
+      ],
+      "reviews": [
+        [
+          "2011",
+          "IEEE · Medal of Honor",
+          "半導体産業を変えた経営上の先見性を評価し、名誉賞を授与した。",
+          "https://ieeetv.ieee.org/live_event/2010-IEEE-honors-ceremony"
+        ]
+      ],
+      "terms": [
+        [
+          "1998-03",
+          "2005-06"
+        ],
+        [
+          "2009-06",
+          "2013-11"
+        ]
+      ]
+    }
+  ],
+  "0001730168": [
+    {
+      "qid": "Q47672827",
+      "name": "Hock E. Tan",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2006-03",
+          null
+        ]
+      ],
+      "career": "Integrated Circuit SystemsのCEO、IDTの取締役会議長を歴任。Broadcomの公式経歴に従い、前身企業を含めて在任を集計。",
+      "sources": [
+        [
+          "Broadcom 略歴",
+          "https://investors.broadcom.com/management/hock-e-tan"
+        ]
+      ],
+      "philosophy": "AI半導体の成長に注目する一方、買収したソフトウェア事業の製品と販売方法を再編する。",
+      "statements": [
+        [
+          "2025-12-11",
+          "2025年度 第4四半期決算",
+          "四半期売上が過去最高になった主因として、AI向け半導体売上の前年同期比74%増を挙げた。",
+          "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025"
+        ],
+        [
+          "2024-03-15",
+          "VMware 統合に関する発言の報道",
+          "買収後の急速な変更で顧客やパートナーに不安が生じていることを認めた。",
+          "https://arstechnica.com/information-technology/2024/03/broadcom-ceo-admits-vmware-changes-have-brought-unease-to-customers-partners/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2024-03-15",
+          "Scharon Harding · Ars Technica",
+          "買収後の契約や販売の変更に対する利用企業や取引先の不満と、経営側の対応を取り上げた。",
+          "https://arstechnica.com/information-technology/2024/03/broadcom-ceo-admits-vmware-changes-have-brought-unease-to-customers-partners/"
+        ]
+      ],
+      "ja": "ホック・タン"
+    }
+  ],
+  "0001341439": [
+    {
+      "qid": "Q138570027",
+      "name": "Clay Magouyrk",
+      "role": "共同CEO",
+      "founder": false,
+      "reportedAge": "40歳",
+      "reportedOn": "2026-09-25",
+      "terms": [
+        [
+          "2025-09",
+          null
+        ]
+      ],
+      "career": "AWSから2014年にOracleへ移籍。第2世代クラウド基盤の構築を率い、OCI事業の責任者を経て共同CEO。",
+      "philosophy": "データベースとクラウド基盤に、業界ごとの業務知識を組み合わせる。",
+      "sources": [
+        [
+          "Oracle 就任発表",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm"
+        ],
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2025-09-22",
+          "共同CEO 連名コメント",
+          "クラウド基盤と業務アプリの双方の強みを生かし、新しいAI機能を顧客に届ける方針を示した。",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2025-09-22",
+          "Oracle 会長 ラリー・エリソン",
+          "クラウド基盤事業を率い、成長させた経験を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm"
+        ]
+      ],
+      "ja": "クレイ・マゴーリック"
+    },
+    {
+      "name": "Mike Sicilia",
+      "role": "共同CEO",
+      "founder": false,
+      "reportedAge": "55歳",
+      "reportedOn": "2026-09-25",
+      "terms": [
+        [
+          "2025-09",
+          null
+        ]
+      ],
+      "career": "Primavera SystemsでCTOを務め、買収に伴いOracleへ入社。業界向けアプリケーション事業の責任者を経て共同CEO。",
+      "philosophy": "データベースとクラウド基盤に、業界ごとの業務知識を組み合わせる。",
+      "sources": [
+        [
+          "Oracle 就任発表",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm"
+        ],
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2025-09-22",
+          "共同CEO 連名コメント",
+          "クラウド基盤と業務アプリの双方の強みを生かし、新しいAI機能を顧客に届ける方針を示した。",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2025-09-22",
+          "Oracle 会長 ラリー・エリソン",
+          "産業別アプリケーションとAI活用の経験を、新たな経営体制の強みとして挙げた。",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm"
+        ]
+      ],
+      "ja": "マイク・シシリア"
+    },
+    {
+      "qid": "Q92759",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1977-06",
+          "2014-09"
+        ]
+      ],
+      "career": "1977年にOracleを共同創業し、CEOを経て2014年から会長兼CTO。",
+      "philosophy": "既存のデータベース顧客が他社のクラウドからもOracleの技術を使えるようにする。",
+      "sources": [
+        [
+          "Oracle 2024年 10-K",
+          "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2024-06-11",
+          "2024年度 決算発表 · CTOとして",
+          "MicrosoftのAzure内にOracleの基盤を設置し、両社の利用者にデータベースの提供を広げる構想を説明した。",
+          "https://investor.oracle.com/investor-news/news-details/2024/Oracle-Announces-Fiscal-2024-Fourth-Quarter-and-Fiscal-Full-Year-Financial-Results/default.aspx"
+        ]
+      ]
+    }
+  ],
+  "0001067983": [
+    {
+      "qid": "Q47168572",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2026-01",
+          null
+        ]
+      ],
+      "career": "Berkshire Hathawayの非保険事業担当副会長を経て、2026年1月にウォーレン・バフェットから社長兼CEOを引き継いだ。",
+      "sources": [
+        [
+          "Berkshire 就任発表",
+          "https://www.berkshirehathaway.com/news/may0525.pdf"
+        ],
+        [
+          "2026年 委任状説明書",
+          "https://www.berkshirehathaway.com/meet01/2026proxystatement.pdf#page=4"
+        ]
+      ],
+      "reviews": [
+        [
+          "2025-11-10",
+          "前任CEO ウォーレン・バフェット",
+          "経営者としての手腕と仕事への粘り強さを挙げ、後継者への信頼を示した。",
+          "https://www.berkshirehathaway.com/news/nov1025.pdf"
+        ]
+      ],
+      "philosophy": "自律的な企業文化を受け継ぎ、株主から預かった資本を長期で運用する。",
+      "statements": [
+        [
+          "2026",
+          "2025年度 株主書簡",
+          "経営陣が交代しても文化や価値観を守り、長期で1株当たりの本質的価値を伸ばすことを目標に掲げた。",
+          "https://www.berkshirehathaway.com/letters/2025ltr.pdf"
+        ]
+      ]
+    }
+  ],
+  "0000909832": [
+    {
+      "qid": "Q114361370",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2024-01",
+          null
+        ]
+      ],
+      "career": "フォークリフトの運転から店舗運営、商品調達の要職を経て、2022年に社長兼COOに就任。2024年1月にCEOを引き継いだ。",
+      "sources": [
+        [
+          "Costco 経営陣",
+          "https://investor.costco.com/governance/board-of-directors/default.aspx"
+        ],
+        [
+          "選任発表",
+          "https://investor.costco.com/news/news-details/2023/Costco-Wholesale-Corporation-Announces-Craig-Jelinek-Will-Step-Down-as-CEO-Ron-Vachris-Elected-as-New-CEO-And-Quarterly-Cash-Dividend-Declared/"
+        ]
+      ],
+      "reviews": [
+        [
+          "2023-10-18",
+          "前任CEO クレイグ・ジェリネック",
+          "経営陣の層の厚さに触れ、40年以上の経験を持つ後継者への信頼を表明した。",
+          "https://investor.costco.com/news/news-details/2023/Costco-Wholesale-Corporation-Announces-Craig-Jelinek-Will-Step-Down-as-CEO-Ron-Vachris-Elected-as-New-CEO-And-Quarterly-Cash-Dividend-Declared/"
+        ]
+      ],
+      "philosophy": "会員に質の高い商品を低価格で提供し、その基盤となる従業員の待遇を重視する。",
+      "statements": [
+        [
+          "2025-12-04",
+          "2025年度 株主書簡",
+          "従業員の経験と献身が企業文化を支えると述べ、賃金の引き上げや会員向けアプリの改善について説明した。",
+          "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf#page=3"
+        ]
+      ],
+      "ja": "ロン・ヴァクリス"
+    }
+  ],
+  "0000050863": [
+    {
+      "name": "Lip-Bu Tan",
+      "ja": "リップブー・タン",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2025-03",
+          null
+        ]
+      ],
+      "career": "Cadence Design SystemsのCEO、取締役会会長を歴任。Intelの取締役を経て、2025年3月にCEOに就任。",
+      "sources": [
+        [
+          "Intel 年次報告書",
+          "https://www.sec.gov/Archives/edgar/data/50863/000005086326000060/intc014890-arsa.pdf#page=58"
+        ],
+        [
+          "就任発表",
+          "https://newsroom.intel.com/de/corporate/frank-d-yeary-introducing-intels-next-ceo"
+        ],
+        [
+          "Intel 2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/50863/000005086326000061/proxy2026.htm"
+        ]
+      ],
+      "philosophy": "顧客の信頼を取り戻すために、開発への投資と意思決定の迅速化を重視する。",
+      "statements": [
+        [
+          "2025-04-29",
+          "Intel Foundry 基調講演",
+          "半導体製造を受託する事業では、設計ツール企業と協力して顧客を支える方針を説明した。",
+          "https://newsroom.intel.com/intel-foundry/direct-connect-2025-keynote-livestream-replay"
+        ],
+        [
+          "2025-04-24",
+          "社員宛てメッセージ",
+          "技術者や製品開発に投資するためにコストを見直し、組織を簡素にして意思決定を速めると述べた。",
+          "https://newsroom.intel.com/de/corporate/lip-bu-tan-our-path-forward"
+        ]
+      ],
+      "reviews": [
+        [
+          "2025-03-12",
+          "Intel 独立取締役会長 Frank D. Yeary",
+          "Cadenceで企業変革を率いた経験を、後任CEOに選んだ理由として挙げた。",
+          "https://newsroom.intel.com/de/corporate/frank-d-yeary-introducing-intels-next-ceo"
+        ]
+      ],
+      "reportedAge": "66歳",
+      "reportedOn": "2026年 委任状説明書"
+    },
+    {
+      "qid": "Q243969",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1979",
+          "1987"
+        ]
+      ],
+      "career": "1968年にロバート・ノイスとIntelを共同創業。副社長、社長を経て1979年に会長兼CEOに就任し、1987年にCEO職を引き継いだ後も会長を務めた。",
+      "philosophy": "集積回路の進歩を数値で予測し、その後の実績を踏まえて見通しを改めた。",
+      "sources": [
+        [
+          "Intel 略歴",
+          "https://newsroom.intel.com/corporate/gordon-moore-obituary"
+        ]
+      ],
+      "statements": [
+        [
+          "1975",
+          "集積回路の予測改定 · Intel",
+          "集積回路のトランジスタ数が倍増する周期の見通しを2年に改めた。",
+          "https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html"
+        ],
+        [
+          "1965",
+          "集積回路の将来予測 · Intel",
+          "今後10年にわたって集積回路のトランジスタ数が毎年倍増すると予測した。",
+          "https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html"
+        ]
+      ],
+      "reviews": [
+        [
+          "2023-03-24",
+          "Intel 元取締役会長 アンディ・ブライアント",
+          "科学者としての才能、率直な物言いと事業家としての判断力をたたえた。",
+          "https://newsroom.intel.com/corporate/gordon-moore-obituary"
+        ]
+      ]
+    }
+  ],
+  "0001571996": [
+    {
+      "qid": "Q218630",
+      "role": "CEO",
+      "founder": true,
+      "terms": [
+        [
+          "1984",
+          "2004-07"
+        ],
+        [
+          "2007-01",
+          null
+        ]
+      ],
+      "career": "1984年にDellを創業。2004年7月にいったんCEO職を退き、2007年1月に復帰。前身のDell Inc.を含めた在任期間。",
+      "sources": [
+        [
+          "Dell 2026年 委任状説明書",
+          "https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001193125-26-226734/d132444ddef14a.htm"
+        ]
+      ],
+      "philosophy": "複数の製品をまとめて提供し、顧客企業がAIを導入する際の負担を減らす。",
+      "statements": [
+        [
+          "2024-03-18",
+          "NVIDIAとの協業発表",
+          "企業がAIを容易に導入できる仕組みを求めていることが、NVIDIAと共同で製品を提供する理由だと述べた。",
+          "https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2024~03~20240318-dell-offers-complete-nvidia-powered-ai-factory-solutions-to-help-global-enterprises-accelerate-ai-adoption.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2013",
+          "フランクリン研究所 · Bower Award",
+          "パソコンを広く普及させた経営と、若者や家庭を支援する慈善活動を評価し、経営リーダーシップ賞を授与した。",
+          "https://fi.edu/en/awards/laureates/michael-s-dell"
+        ]
+      ]
+    }
+  ],
+  "0000937966": [
+    {
+      "qid": "Q138786664",
+      "name": "Christophe Fouquet",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2024-04",
+          null
+        ]
+      ],
+      "career": "2018年からEUV事業を統括し、2022年に最高事業責任者へ。2024年4月25日に社長兼CEOに就任。",
+      "sources": [
+        [
+          "ASML 2025年 年次報告書",
+          "https://ourbrand.asml.com/m/24fb6cd4a43aa039/original/asml-2025-annual-report-corporate-governance-section.pdf#page=5"
+        ],
+        [
+          "就任日",
+          "https://ourbrand.asml.com/m/10230a77cff6864b/original/ASML-Statutory-Interim-Report-2024.pdf#page=5"
+        ]
+      ],
+      "philosophy": "顧客の中期的な増産計画に合わせ、EUV露光装置と納入済み装置のサービスを伸ばす。",
+      "statements": [
+        [
+          "2026-01-28",
+          "2025年度 決算発表",
+          "AI関連の需要を背景に顧客が設備投資計画を引き上げており、成長を支えるため人材と拠点への投資を続けると説明した。",
+          "https://www.asml.com/news/press-releases/2026/q4-2025-financial-results"
+        ],
+        [
+          "2023-11-30",
+          "CEO後継候補としての声明",
+          "現行の戦略とチームを生かし、前任者が築いた事業をさらに発展させると述べた。",
+          "https://www.asml.com/news/press-releases/2023/asml-board-of-management-changes"
+        ]
+      ],
+      "reviews": [
+        [
+          "2023-11-30",
+          "ASML 監査役会議長 ニルス・アンデルセン",
+          "社内外のさまざまな職務を通じて身に付けた技術と半導体産業への深い理解を選任の理由に挙げた。",
+          "https://www.asml.com/news/press-releases/2023/asml-board-of-management-changes"
+        ]
+      ],
+      "ja": "クリストフ・フーケ"
+    }
+  ],
+  "0001408710": [
+    {
+      "name": "Seamus Grady",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2017-09",
+          null
+        ]
+      ],
+      "reportedAge": "59歳",
+      "reportedOn": "2026-10-20",
+      "career": "Sanminaの機械システム事業で執行副社長兼COOを務めた後、2017年9月にFabrinetのCEOに就任。2025年10月から取締役会議長を兼務。",
+      "sources": [
+        [
+          "Fabrinet 2026年 委任状説明書",
+          "https://investor.fabrinet.com/static-files/4e1d5ddc-5f24-417b-9d75-8c57e2b82bb0#page=22"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-11-02",
+          "2027年度 第1四半期決算",
+          "売上高と調整後1株利益が会社予想の範囲を上回り、新年度は好調に始まったと述べた。",
+          "https://investor.fabrinet.com/news-releases/news-release-details/fabrinet-announces-first-quarter-fiscal-year-2027-financial"
+        ],
+        [
+          "2026-08",
+          "2026年度 第4四半期 決算説明会 · 22分57秒以降",
+          "事務スペースを製造用に転換し、新棟でも生産能力を増やす計画を説明。実際に供給できる規模は製品構成によって変わると述べた。",
+          "https://www.marketbeat.com/earnings/reports/2026-8-18-fabrinet-stock/"
+        ],
+        [
+          "2018-02-05",
+          "2018年度 第2四半期決算",
+          "光通信を軸に、精密光学や電気機械などの技術を活用できる他の産業にも事業を広げ、利益を伴う成長を目指すと述べた。",
+          "https://investor.fabrinet.com/static-files/74386254-f58c-4bc2-a897-f4b9cd5ebfcb#page=4"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-10-20",
+          "Fabrinet 委任状説明書 · 取締役候補の評価",
+          "電子機器の製造受託業に対する理解と、複数の海外拠点の運営を監督してきた経験を挙げている。",
+          "https://investor.fabrinet.com/static-files/4e1d5ddc-5f24-417b-9d75-8c57e2b82bb0#page=22"
+        ],
+        [
+          "2018-02-05",
+          "創業者 トム・ミッチェル",
+          "新しい視点で各市場の事業機会を追求することに期待を示した。",
+          "https://investor.fabrinet.com/static-files/74386254-f58c-4bc2-a897-f4b9cd5ebfcb#page=4"
+        ]
+      ],
+      "philosophy": "光通信で培った技術をほかの分野にも生かし、顧客の製品構成を考慮しながら生産能力を広げる。",
+      "ja": "シェイマス・グレイディ"
+    },
+    {
+      "name": "David T. (Tom) Mitchell",
+      "ja": "トム・ミッチェル",
+      "role": "元CEO",
+      "founder": true,
+      "terms": [
+        [
+          "2000",
+          "2017-09"
+        ]
+      ],
+      "reportedAge": "82歳",
+      "reportedOn": "2024-10-16",
+      "career": "Seagate Technologyを共同創業し、同社社長などを経て2000年にFabrinetを創業。2017年9月にCEOを退き、2025年10月に会長を退任した。",
+      "sources": [
+        [
+          "Fabrinet 2020年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1408710/000114036120023601/nc10008146x1_def14a.htm"
+        ],
+        [
+          "年齢 · 2024年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1408710/000114036124043972/ny20035073x1_def14a.htm"
+        ],
+        [
+          "退任 · 2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1408710/000114036126040144/ny20081940x1_def14a.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2018-02-05",
+          "会長として · 2018年度 第2四半期決算",
+          "後任のグレイディが新しい視点で幅広い市場の事業機会を追求することに期待を寄せた。",
+          "https://investor.fabrinet.com/static-files/74386254-f58c-4bc2-a897-f4b9cd5ebfcb#page=4"
+        ]
+      ],
+      "reviews": [
+        [
+          "2020",
+          "Fabrinet 委任状説明書 · 選任理由",
+          "創業以来の社内事情への理解と、ディスクや光電子機器の製造で培った30年超の経営経験を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1408710/000114036120023601/nc10008146x1_def14a.htm"
+        ]
+      ]
+    }
+  ],
+  "0000019617": [
+    {
+      "qid": "Q922169",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2006-01",
+          null
+        ]
+      ],
+      "career": "Citigroupの社長、Bank Oneの会長兼CEOを経て、統合後のJPMorgan Chaseで社長兼COOを務めた。2006年にCEO、翌年に会長を兼務。",
+      "sources": [
+        [
+          "JPMorgan Chase 略歴",
+          "https://www.jpmorganchase.com/about/leadership/jamie-dimon"
+        ]
+      ],
+      "philosophy": "AIを長期で銀行の業務や働き方を変える技術と位置付け、機会とリスクの両方に備える。",
+      "statements": [
+        [
+          "2025-05",
+          "投資家説明会 · TIME報道",
+          "ビットコインには懐疑的だが、顧客が自分の資金で購入する権利は尊重すると述べた。",
+          "https://time.com/7287164/jpmorgan-chase-bitcoin-jamie-dimon/"
+        ],
+        [
+          "2024-04",
+          "2023年度 株主書簡",
+          "AIによる変化の速さや規模には不確実性があるが、過去の大きな技術革新に匹敵する影響を及ぼし得ると述べた。",
+          "https://www.jpmorganchase.com/ir/annual-report/2023/ar-ceo-letters"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-01",
+          "JPMorgan Chase 独立取締役 · 報酬決定",
+          "主要事業の業績や財務の健全性に加え、次代を担う幹部の育成や長年の指導力を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/19617/000001961726000052/jpm-20260120.htm"
+        ],
+        [
+          "2025-05-20",
+          "TIME · ビットコインの扱いに関する論評",
+          "本人が懐疑的な姿勢を保ちながら顧客の購入を認めたことを、暗号資産が金融機関に受け入れられるうえで大きな転機と評した。",
+          "https://time.com/7287164/jpmorgan-chase-bitcoin-jamie-dimon/"
+        ]
+      ],
+      "ja": "ジェイミー・ダイモン"
+    }
+  ],
+  "0000104169": [
+    {
+      "qid": "Q99670302",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2026-02",
+          null
+        ]
+      ],
+      "career": "1993年に店舗の時給制従業員として入社。2019年からWalmart米国事業を率い、2026年2月に全社の社長兼CEOに就任。",
+      "sources": [
+        [
+          "Walmart 経歴",
+          "https://corporate.walmart.com/about/leadership/john-furner"
+        ],
+        [
+          "就任発表",
+          "https://corporate.walmart.com/news/2025/11/14/walmart-announces-john-furner-as-president-and-chief-executive-o0/press-center"
+        ]
+      ],
+      "reviews": [
+        [
+          "2025-11-14",
+          "Walmart 取締役会長 グレッグ・ペナー",
+          "店舗から世界戦略までを理解し、会社の価値観を実践しながら成果を上げてきたことを評価した。",
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000172/pressrelease111425.htm"
+        ]
+      ],
+      "philosophy": "従業員への投資やAI活用を通じ、配送の迅速化や買い物の利便性向上を目指す。",
+      "statements": [
+        [
+          "2026-04-23",
+          "初の株主・従業員宛て書簡",
+          "既存事業の着実な運営やデジタル技術の活用、配送の迅速化が安定した実績につながったと述べた。",
+          "https://corporate.walmart.com/news/2026/04/23/walmart-releases-2026-annual-report-and-proxy-statement"
+        ]
+      ],
+      "ja": "ジョン・ファーナー"
+    }
+  ],
+  "0000723125": [
+    {
+      "qid": "Q20714493",
+      "role": "CEO",
+      "founder": false,
+      "terms": [
+        [
+          "2017-05",
+          null
+        ]
+      ],
+      "career": "SanDiskの共同創業者で、2011年から2016年に同社の社長兼CEO。2017年5月にMicronのCEOに就任した。",
+      "sources": [
+        [
+          "Micron 就任発表",
+          "https://investors.micron.com/news/press-release/2017/Micron-Appoints-Sanjay-Mehrotra-as-President-and-Chief-Executive-Officer-04-27-2017/default.aspx"
+        ]
+      ],
+      "philosophy": "AIを支える計算環境ではメモリーの役割が大きくなると捉えている。",
+      "statements": [
+        [
+          "2026-06-24",
+          "2026年度 第3四半期決算",
+          "過去最高の四半期業績と次の四半期の見通しは、AI時代のメモリーの戦略的な価値を示すと述べた。",
+          "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx"
+        ]
+      ],
+      "reviews": [
+        [
+          "2017-04-27",
+          "Micron 取締役会長 Robert E. Switz",
+          "メモリーとストレージへの深い知識、消費者向けと法人向けの双方を経験した点を評価した。",
+          "https://investors.micron.com/news/press-release/2017/Micron-Appoints-Sanjay-Mehrotra-as-President-and-Chief-Executive-Officer-04-27-2017/default.aspx"
+        ]
+      ]
+    }
+  ],
+  "0000851520": [
+    {
+      "name": "Catherine Corrigan",
+      "role": "CEO",
+      "career": "1996年にExponentに入社。生体力学部門を経て2016年に社長、2018年にCEOと取締役に就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/851520/000119312526163945/0001193125-26-163945-index.htm"
+        ],
+        [
+          "役職開示 · 2026-11-25",
+          "https://www.sec.gov/Archives/edgar/data/851520/000085152026000105/0000851520-26-000105-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-04-30",
+          "SEC 8-K · 提出日",
+          "四半期配当と自社株買い枠の拡大は、株主還元を続ける方針の表れだと説明した。",
+          "https://www.sec.gov/Archives/edgar/data/851520/000117184326002896/0001171843-26-002896-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-20",
+          "自社の委任状説明書 · 取締役の評価",
+          "経営経験と社内業務への深い理解、取締役としての貢献を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/851520/000119312526163945/0001193125-26-163945-index.htm"
+        ]
+      ],
+      "philosophy": "配当と自社株買いを組み合わせて株主に資金を還元する。",
+      "terms": [
+        [
+          "2018-05",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001048477": [
+    {
+      "name": "Alexander Hardy",
+      "role": "CEO",
+      "career": "RocheとGenentechで約20年を過ごし、GenentechのCEOを経てBioMarinの社長兼CEOに就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1048477/000162828026026290/0001628280-26-026290-index.htm"
+        ],
+        [
+          "役職開示 · 2026-12-03",
+          "https://www.sec.gov/Archives/edgar/data/1048477/000162828026077280/0001628280-26-077280-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-04-27",
+          "SEC 8-K · 提出日",
+          "Amicusの買収完了が、事業の成長源を多様化し希少疾患の患者に薬を届ける戦略を前進させると述べた。",
+          "https://www.sec.gov/Archives/edgar/data/1048477/000119312526179243/0001193125-26-179243-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-21",
+          "自社の委任状説明書 · 取締役の評価",
+          "バイオ企業の経営、事業開発、医薬品の販売とマーケティングの経験を推薦理由に挙げた。",
+          "https://www.sec.gov/Archives/edgar/data/1048477/000162828026026290/0001628280-26-026290-index.htm"
+        ]
+      ],
+      "philosophy": "希少疾患向けの薬を届けるという目的に沿って、買収で成長の柱を増やす。",
+      "terms": [
+        [
+          "2023-12",
+          null
+        ]
+      ],
+      "reportedAge": "57歳",
+      "reportedOn": "2026-04-21"
+    }
+  ],
+  "0000833079": [
+    {
+      "name": "Phillippe Lord",
+      "role": "CEO",
+      "career": "Meritage Homesの西部地域責任者、COOを経て、2021年にCEOと取締役に就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/833079/000083307926000098/0000833079-26-000098-index.htm"
+        ],
+        [
+          "役職開示 · 2026-11-13",
+          "https://www.sec.gov/Archives/edgar/data/833079/000083307926000138/0000833079-26-000138-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-04-22",
+          "SEC 8-K · 提出日",
+          "第1四半期の工程短縮と、同じ四半期中に販売した住宅が引き渡しの約7割を占めたことを報告した。",
+          "https://www.sec.gov/Archives/edgar/data/833079/000083307926000103/0000833079-26-000103-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-07",
+          "自社の委任状説明書 · 取締役の評価",
+          "CEOの立場から取締役に適任と評価した。",
+          "https://www.sec.gov/Archives/edgar/data/833079/000083307926000098/0000833079-26-000098-index.htm"
+        ]
+      ],
+      "philosophy": "自社で改善できる建設や引き渡しの工程を重視する。",
+      "terms": [
+        [
+          "2021-01",
+          null
+        ]
+      ],
+      "reportedAge": "52歳",
+      "reportedOn": "2026-04-07"
+    }
+  ],
+  "0001000753": [
+    {
+      "name": "Paul J. Sarvadi",
+      "role": "CEO",
+      "career": "複数の小企業を経営し、1986年にInsperityの前身を共同創業。1989年から会長兼CEO。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1000753/000100075326000043/0001000753-26-000043-index.htm"
+        ],
+        [
+          "役職開示 · 2026-09-14",
+          "https://www.sec.gov/Archives/edgar/data/1000753/000100075326000092/0001000753-26-000092-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-04-30",
+          "SEC 8-K · 提出日",
+          "2025年に生じた利益率への圧力に対する対策が第1四半期の業績に表れたと述べた。",
+          "https://www.sec.gov/Archives/edgar/data/1000753/000100075326000048/0001000753-26-000048-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-14",
+          "自社の委任状説明書 · 取締役の評価",
+          "営業、顧客関係、中小企業が抱える課題への理解と実務経験を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1000753/000100075326000043/0001000753-26-000043-index.htm"
+        ]
+      ],
+      "founder": true,
+      "terms": [
+        [
+          "1989",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001039399": [
+    {
+      "name": "Mike Slessor",
+      "role": "CEO",
+      "career": "MicroProbe社長兼CEOを務め、買収後はFormFactorの事業部門を率いた。2013年に社長、翌年にCEOに就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1039399/000103939926000016/0001039399-26-000016-index.htm"
+        ],
+        [
+          "役職開示 · 2026-11-09",
+          "https://www.sec.gov/Archives/edgar/data/1039399/000162828026072341/0001628280-26-072341-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-04-29",
+          "SEC 8-K · 提出日",
+          "売上高が2四半期連続で過去最高となり、粗利益率と1株利益も予想の上限を超えたと説明した。",
+          "https://www.sec.gov/Archives/edgar/data/1039399/000103939926000020/0001039399-26-000020-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-02",
+          "自社の委任状説明書 · 取締役の評価",
+          "半導体製造装置と検査分野の知識に加え、2社のCEOを経験したことによる洞察を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1039399/000103939926000016/0001039399-26-000016-index.htm"
+        ]
+      ],
+      "terms": [
+        [
+          "2014-12",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001493761": [
+    {
+      "name": "Cris Keirn",
+      "role": "CEO",
+      "career": "Turtle Beachの世界営業責任者を経て2023年7月から暫定CEO。2024年3月に正式就任。在任期間は正式就任から。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1493761/000119312526167148/0001193125-26-167148-index.htm"
+        ],
+        [
+          "役職開示 · 2026-05-04",
+          "https://www.sec.gov/Archives/edgar/data/1493761/000094562126000629/0000945621-26-000629-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-05-04",
+          "SEC 8-K · 提出日",
+          "融資枠の再編は資本配分の規律と会社の長期的価値への自信を反映していると述べた。",
+          "https://www.sec.gov/Archives/edgar/data/1493761/000119312526204193/0001193125-26-204193-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-21",
+          "自社の委任状説明書 · 取締役の評価",
+          "家電・通信業界での30年の経験と複数の社内職務を通じた事業理解を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1493761/000119312526167148/0001193125-26-167148-index.htm"
+        ]
+      ],
+      "philosophy": "資金調達の見直しを通じて、規律ある資本配分を重視する。",
+      "terms": [
+        [
+          "2024-03",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001484612": [
+    {
+      "name": "Leslie Trigg",
+      "role": "CEO",
+      "career": "Warburg Pincusを経て、2014年11月にOutsetの社長兼CEO、2022年2月に会長に就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1484612/000119312526177150/0001193125-26-177150-index.htm"
+        ],
+        [
+          "役職開示 · 2026-11-17",
+          "https://www.sec.gov/Archives/edgar/data/1484612/000148461226000052/0001484612-26-000052-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-05-07",
+          "SEC 8-K · 提出日",
+          "粗利益率の最高記録を再び更新し、黒字化に向けて前進したと説明した。",
+          "https://www.sec.gov/Archives/edgar/data/1484612/000119312526211980/0001193125-26-211980-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-24",
+          "自社の委任状説明書 · 取締役の評価",
+          "医療技術企業での経営、規制対応、事業運営とヘルスケア分野の取締役経験を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1484612/000119312526177150/0001193125-26-177150-index.htm"
+        ]
+      ],
+      "philosophy": "粗利益率の改善を重ねて黒字化を目指す。",
+      "terms": [
+        [
+          "2014-11",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001488139": [
+    {
+      "name": "George P. Sakellaris",
+      "role": "CEO",
+      "career": "1989年にNorescoを創業し、2000年まで社長兼CEO。同年にAmerescoを創業し会長・社長兼CEOに就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1488139/000162828026026695/0001628280-26-026695-index.htm"
+        ],
+        [
+          "役職開示 · 2026-09-14",
+          "https://www.sec.gov/Archives/edgar/data/1488139/000162828026061871/0001628280-26-061871-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-05-04",
+          "SEC 8-K · 提出日",
+          "バイオ燃料事業に関してHASIと4億ドル規模の投資契約を締結し、合弁会社を設けると発表した。",
+          "https://www.sec.gov/Archives/edgar/data/1488139/000162828026029811/0001628280-26-029811-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-23",
+          "自社の委任状説明書 · 取締役の評価",
+          "エネルギー関連で35年以上の経験があり、複数社の創業と経営を担った点を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1488139/000162828026026695/0001628280-26-026695-index.htm"
+        ]
+      ],
+      "philosophy": "他社との共同出資でバイオガスを低炭素燃料として活用する事業を広げる。",
+      "founder": true,
+      "terms": [
+        [
+          "2000",
+          null
+        ]
+      ],
+      "reportedAge": "79歳",
+      "reportedOn": "2026-04-23"
+    }
+  ],
+  "0001462056": [
+    {
+      "name": "Gleb Budman",
+      "role": "CEO",
+      "career": "SonicWallなどの要職を経てBackblazeを共同創業し、2007年からCEO。2021年に取締役会議長に就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1462056/000114036126014778/0001140361-26-014778-index.htm"
+        ],
+        [
+          "役職開示 · 2026-11-23",
+          "https://www.sec.gov/Archives/edgar/data/1462056/000185785026000004/0001857850-26-000004-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-05-04",
+          "SEC 8-K · 提出日",
+          "B2の売上高が前年同期比24％増加し、全社の売上高と調整後EBITDAが会社予想の上限を超えたと報告した。",
+          "https://www.sec.gov/Archives/edgar/data/1462056/000162828026029795/0001628280-26-029795-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-15",
+          "自社の委任状説明書 · 取締役の評価",
+          "複数の技術企業で組織を率いた経験と、共同創業者として経営の継続性を支える点を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1462056/000114036126014778/0001140361-26-014778-index.htm"
+        ]
+      ],
+      "founder": true,
+      "terms": [
+        [
+          "2007",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001327811": [
+    {
+      "name": "Aneel Bhusri",
+      "role": "CEO",
+      "career": "PeopleSoftの副会長などを歴任しWorkdayを共同創業。2009〜2014年に共同CEO、2014〜2020年にもCEOを務めた。 在任期間は直近の復帰分。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1327811/000110465926055687/0001104659-26-055687-index.htm"
+        ],
+        [
+          "役職開示 · 2026-12-08",
+          "https://www.sec.gov/Archives/edgar/data/1327811/000119657926000016/0001196579-26-000016-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-05-21",
+          "SEC 8-K · 提出日",
+          "主力事業が堅調でAI戦略が成果を出しており、業界を率いるために実行速度を上げていると述べた。",
+          "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000024/0001327811-26-000024-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-10-13",
+          "Fortune · CEO復帰に関する論評",
+          "AIで業界が変わる中、社員を励ます指導スタイルを持つ創業者の復帰が、変革に有効かという問いを提起した。",
+          "https://fortune.com/2026/10/13/workday-ceo-aneel-bhusri-unfinished-business/"
+        ],
+        [
+          "2026-05-05",
+          "自社の委任状説明書 · 取締役の評価",
+          "技術やAIの知見と、共同創業者ならではの事業理解を重視した。",
+          "https://www.sec.gov/Archives/edgar/data/1327811/000110465926055687/0001104659-26-055687-index.htm"
+        ]
+      ],
+      "qid": "Q18352311",
+      "philosophy": "既存事業を土台に、社内の戦略と実行をAIに集中する。",
+      "founder": true,
+      "terms": [
+        [
+          "2026-02",
+          null
+        ]
+      ]
+    }
+  ],
+  "0000318154": [
+    {
+      "name": "Robert A. Bradway",
+      "role": "CEO",
+      "career": "2006年にAmgen入社。CFO、COOを経て2012年にCEO、翌年に会長に就任。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/318154/000119312526145588/0001193125-26-145588-index.htm"
+        ],
+        [
+          "役職開示 · 2026-05-11",
+          "https://www.sec.gov/Archives/edgar/data/318154/000031815426000084/0000318154-26-000084-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-04-30",
+          "SEC 8-K · 提出日",
+          "16ブランドが2桁成長を達成し、後期開発中の新薬候補も長期成長を支えるとの見方を示した。",
+          "https://www.sec.gov/Archives/edgar/data/318154/000031815426000054/0000318154-26-000054-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-11",
+          "コロンビア大学経営大学院 · Deming Cup 受賞者発表",
+          "科学的な革新と事業運営の改善を組み合わせ、医薬品の普及を進めたリーダーシップを評価した。",
+          "https://business.columbia.edu/press-releases/deming-center-announces-2026-honorees"
+        ],
+        [
+          "2026-04-07",
+          "自社の委任状説明書 · 取締役の評価",
+          "ブラッドウェイ会長と筆頭独立取締役が組む体制で、事業計画や課題を幅広く監督できると評価した。",
+          "https://www.sec.gov/Archives/edgar/data/318154/000119312526145588/0001193125-26-145588-index.htm"
+        ]
+      ],
+      "qid": "Q17180532",
+      "philosophy": "特許切れや競争激化に備え、複数製品の成長と次の新薬候補を重視する。",
+      "terms": [
+        [
+          "2012-05",
+          null
+        ]
+      ]
+    }
+  ],
+  "0001280452": [
+    {
+      "name": "Michael Hsing",
+      "role": "CEO",
+      "terms": [
+        [
+          "1997-08",
+          null
+        ]
+      ],
+      "career": "アナログ半導体企業で技術開発に従事し、1997年8月にMPSを創業。社長兼CEOと取締役を務めてきた。",
+      "philosophy": "チップ単体の供給から、半導体を使った総合的な製品・サービスの提供へ事業を広げる。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1280452/000143774926014084/0001437749-26-014084-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2025-05-01",
+          "2025年第1四半期 決算説明",
+          "長期的な成長戦略を維持しながら、顧客への提供範囲を広げていると説明した。",
+          "https://www.monolithicpower.com/media/investor-relations/press-releases/Q1_2025_MPS_Earnings_Commentary.pdf#page=3"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-30",
+          "自社の委任状説明書 · 取締役の評価",
+          "電源管理技術の先見性、組織を率いて人を動かす力、起業家としての実績を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1280452/000143774926014084/0001437749-26-014084-index.htm"
+        ]
+      ],
+      "founder": true
+    }
+  ],
+  "0001451809": [
+    {
+      "name": "Rajesh Vashist",
+      "role": "CEO",
+      "terms": [
+        [
+          "2007-09",
+          null
+        ]
+      ],
+      "career": "2007年9月にSiTimeの社長兼CEOと取締役に就任し、2019年11月から会長を兼ねる。",
+      "philosophy": "買収を通じてタイミング製品の品ぞろえを拡充し、顧客の難しい技術課題に対応する。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000026/0001451809-26-000026-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-02-04",
+          "SEC 8-K · 提出日",
+          "ルネサスのタイミング事業を取得すると、クロック製品の品ぞろえを10倍以上に拡大できると述べた。",
+          "https://www.sec.gov/Archives/edgar/data/1451809/000119312526037802/0001193125-26-037802-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-15",
+          "自社の委任状説明書 · 取締役の評価",
+          "現職CEOとしての役割と、複数の半導体企業での経営経験を評価した。",
+          "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000026/0001451809-26-000026-index.htm"
+        ]
+      ]
+    }
+  ],
+  "0000740260": [
+    {
+      "name": "Debra A. Cafaro",
+      "role": "CEO",
+      "terms": [
+        [
+          "1999",
+          null
+        ]
+      ],
+      "career": "上場集合住宅REITの社長・取締役を経て、1999年からVentasのCEO、2003年から会長を兼務。",
+      "philosophy": "高齢者向け住宅を複数年にわたる成長機会とみて、既存事業と外部投資の双方を伸ばす。",
+      "sources": [
+        [
+          "2026年 委任状説明書",
+          "https://www.sec.gov/Archives/edgar/data/740260/000074026026000010/0000740260-26-000010-index.htm"
+        ]
+      ],
+      "statements": [
+        [
+          "2026-02-05",
+          "SEC 8-K · 提出日",
+          "2025年度に高齢者向け住宅の事業拡大を進め、成長機会を取り込んだと説明した。",
+          "https://www.sec.gov/Archives/edgar/data/740260/000074026026000003/0000740260-26-000003-index.htm"
+        ]
+      ],
+      "reviews": [
+        [
+          "2026-04-01",
+          "自社の委任状説明書 · 取締役の評価",
+          "取締役会は会長とCEOを兼務する体制が会社と株主に有利だと評価した。",
+          "https://www.sec.gov/Archives/edgar/data/740260/000074026026000010/0000740260-26-000010-index.htm"
+        ]
+      ]
+    }
+  ]
+}

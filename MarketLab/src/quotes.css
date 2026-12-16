@@ -1,0 +1,8 @@
+.scope-line:has(.quote-tools){flex-wrap:wrap;row-gap:5px}
+.quote-tools,.quote-tools label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.quote-tools{color:#abc0d3;font-size:clamp(12px,.48vw,17px);font-variant-numeric:tabular-nums}
+.quote-tools label{color:#deebf8}
+.quote-tools select,.quote-tools button{font-size:inherit;height:2.25em}
+.quote-tools select{color:#78e2cc}
+.quote-tools .quote-warning{color:#ffbf7a}
+.quote-basis{display:block;grid-column:1/-1;line-height:1.5;color:#a7bdcf;margin:3px 0;overflow-wrap:anywhere}

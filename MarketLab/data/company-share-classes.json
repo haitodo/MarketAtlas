@@ -1,0 +1,64 @@
+[
+  {
+    "cik": "0001403161",
+    "sharesPerUnit": {"V": 1000000},
+    "note": "Visaは優先株を含む期末のクラスA換算株数を使用。開示単位は百万株。",
+    "reports": [
+      {
+        "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/v/NYSE_V_2019.pdf#page=118",
+        "counts": {"20180930": 2291, "20190930": 2237}
+      },
+      {
+        "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/v/NYSE_V_2021.pdf#page=102",
+        "counts": {"20200930": 2197, "20210930": 2161}
+      },
+      {
+        "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/v/NYSE_V_2023.pdf#page=98",
+        "counts": {"20220930": 2103, "20230930": 2047}
+      },
+      {
+        "url": "https://www.annualreports.com/Click/37870#page=104",
+        "counts": {"20240930": 1983}
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+        "counts": {"20250930": 1930, "20260930": 1867}
+      }
+    ]
+  },
+  {
+    "cik": "0001067983",
+    "sharesPerUnit": {"BRK.A": 1, "BRK.B": 1500},
+    "note": "Berkshireは全株をA株に換算した期末株数を使用。B株はその1,500倍にB株の終値を掛けます。",
+    "reports": [
+      {
+        "url": "https://www.berkshirehathaway.com/2019ar/2019ar.pdf#page=123",
+        "counts": {"20181231": 1640929, "20191231": 1624958}
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/2021ar/2021ar.pdf#page=119",
+        "counts": {"20201231": 1543960, "20211231": 1477429}
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/2023ar/2023ar.pdf#page=131",
+        "counts": {"20221231": 1459733, "20231231": 1441483}
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/2025ar/2025ar.pdf#page=128",
+        "counts": {"20241231": 1438223, "20251231": 1438223}
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/qtrly/1stqtr26.pdf#page=21",
+        "counts": {"20260331": 1437903}
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/qtrly/2ndqtr26.pdf#page=23",
+        "counts": {"20260630": 1431693}
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/qtrly/3rdqtr26.pdf#page=23",
+        "counts": {"20260930": 1418900}
+      }
+    ]
+  }
+]
