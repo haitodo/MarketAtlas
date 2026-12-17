@@ -9,9 +9,15 @@ if errorlevel 1 if exist "..\MarketAtlas.html" (
     start "" "%~dp0..\MarketAtlas.html"
     exit /b 0
 )
-if not exist "dist\index.html" (
-    call pnpm install --frozen-lockfile || goto failed
+where.exe pnpm >nul 2>&1
+if not errorlevel 1 (
+    if not exist "node_modules" (
+        call pnpm install --frozen-lockfile || goto failed
+    )
     call pnpm run build || goto failed
+) else if not exist "dist\index.html" (
+    echo pnpm is required to build the UI.
+    goto failed
 )
 echo Market Atlas - http://127.0.0.1:8741/
 echo Press Ctrl+C to stop the local server.
