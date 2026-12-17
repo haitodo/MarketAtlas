@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {csvParse} from 'd3'
-import {businessPoints,effects,initialFilters,matches,outlookCsv,rankOutlook,research,sortOutlook,weights} from '../src/outlookModel.ts'
+import {businessPoints,demandTypes,effects,initialFilters,matches,outlookCsv,rankOutlook,research,sortOutlook,weights} from '../src/outlookModel.ts'
 
 const html=readFileSync(new URL('../../MarketAtlas.html',import.meta.url),'utf8')
 const {finance:f}=JSON.parse(html.split('id="snapshot">')[1].split('</script>')[0])
@@ -24,6 +24,10 @@ for(const [i,r] of ranked.entries()){
   assert([r.fact,r.name,r.industry,r.partner,r.moat,r.watch,r.risk,r.thesis,r.highlight].every(x=>x?.trim()))
   assert(r.effects.length>0&&r.effects.every(x=>effects.includes(x)))
   assert.equal(new Set(r.effects).size,r.effects.length)
+  assert(r.routes.length>0&&r.routes.every(t=>t==='直接'||demandTypes.includes(t)),r.ticker)
+  assert.equal(r.routes.length,new Set(r.routes).size)
+  assert.equal(Boolean(r.demand?.trim()),r.indirect.length>0,r.ticker)
+  if(r.direct&&r.indirect.length)assert.notEqual(r.demand,r.thesis)
   assert(r.sources.length>0&&new Set(r.sources.map(s=>s.url)).size===r.sources.length,r.ticker)
   for(const s of r.sources){
     assert.equal(new URL(s.url).protocol,'https:')
@@ -38,17 +42,39 @@ const bbva=byTicker.get('BBVA')
 assert.equal(bbva.sales,null)
 assert.equal(bbva.points[4],5)
 assert.equal(bbva.conservative,90)
-assert.equal(bbva.alternativeRank,7)
+assert.equal(bbva.alternativeRank,8)
 assert.equal(byTicker.get('IQV').alternativeRank,2)
 assert.equal(new Set(ranked.map(r=>r.alternativeRank)).size,ranked.length)
 assert(matches(bbva,{...initialFilters,query:'ＢＢＶＡ openai',effect:'人員効率',measured:true,partner:true,strong:true}))
 assert(!matches(bbva,{...initialFilters,effect:'研究開発'}))
 assert(!matches(byTicker.get('ADMA'),{...initialFilters,partner:true}))
+const route=(ticker,route,other={})=>matches(byTicker.get(ticker),{...initialFilters,route,...other})
+assert(route('NET','間接',{query:'クラウドフレア ＣＤＮ Workers',strong:true,partner:true}))
+assert(!route('NET','直接'))
+assert(!route('NET','間接',{measured:true}))
+assert.equal(byTicker.get('NET').points[1],30)
+assert.equal(byTicker.get('NET').culture.jobs.eng,210)
+assert(route('AMZN','直接')&&route('AMZN','クラウド・計算設備'))
+assert(route('TMO','直接')&&route('TMO','間接',{effect:'増収',query:'質量分析計'}))
+assert(route('JKS','直接',{effect:'研究開発'})&&!route('JKS','間接'))
+for(const [t,topic] of [['NET','アプリ開発・運用'],['CRWD','アプリ開発・運用'],['NET','クラウド・計算設備'],
+  ['SDGR','研究データ・設計'],['TWST','試験・製造受託'],['DHR','実験機器・消耗品'],['V','情報・決済']]){
+  assert(route(t,topic)&&route(t,'間接'),t)
+}
+assert(!route('NET','試験・製造受託'))
+assert.deepEqual(ranked.filter(r=>matches(r,{...initialFilters,query:'CDN'})).map(r=>r.ticker).sort(),['AKAM','NET'])
+assert(!route('TWST','間接',{sector:'金融・情報'}))
+assert(!route('BBVA','間接'))
 const sorted=ranked.toSorted((a,b)=>sortOutlook(a,b,'増収率'))
 assert.equal(sorted.at(-1).sales,null)
 const csv=csvParse(outlookCsv(ranked).slice(1))
 assert.equal(csv.length,ranked.length)
 assert.equal(csv[0]['銘柄'],ranked[0].ticker)
 assert(csv.every((row,i)=>row.資料.includes(ranked[i].sources[0].url)))
+assert(csv.every((row,i)=>row.恩恵の経路===ranked[i].routeLabel&&row.間接需要の種類===ranked[i].indirect.join(' / ')))
+assert(csv.every((row,i)=>row.直接効果の仮説===(ranked[i].direct?ranked[i].thesis:'')&&row.間接需要の仮説===(ranked[i].demand??'')))
+assert.equal(+csv.find(r=>r.銘柄==='NET')['Engineer求人割合%'],byTicker.get('NET').culture.jobs.share)
+assert.equal(csv.find(r=>r.銘柄==='TMO').間接需要の仮説,byTicker.get('TMO').demand)
+assert.equal(csv.find(r=>r.銘柄==='BBVA').間接需要の仮説,'')
 console.log('AI outlook:',ranked.length,'issuers,',links.size,'unique URLs',effects.map(effect=>[effect,ranked.filter(r=>r.effects.includes(effect)).length]))
 console.log('Top 10:',ranked.slice(0,10).map(r=>[r.ticker,r.score]))

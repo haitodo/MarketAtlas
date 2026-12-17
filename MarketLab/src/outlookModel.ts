@@ -6,6 +6,7 @@ import tech from '../data/ai-outlook-tech.json' with {type:'json'}
 
 export const period='2026.12.17 – 2027.12.17'
 export const effects=['増収','費用削減','人員効率','研究開発']
+export const demandTypes=['アプリ開発・運用','クラウド・計算設備','研究データ・設計','実験機器・消耗品','試験・製造受託','情報・決済']
 export const axes=['実現性','参入障壁','AI協業','開示根拠','業績']
 export const weights=[30,30,20,10,10]
 const groups=[
@@ -41,8 +42,15 @@ export function rankOutlook(rows:Row[],data:Financials){
     const score=points.reduce((a,b)=>a+b,0)
     const missingPoints=(sales===null?2:0)+(margin===null?1:0)+(delta===null?2:0)
     const conservative=score-missingPoints
-    const search=[item.ticker,item.name,row.name,item.industry,item.fact,item.partner,item.thesis,item.moat,item.watch].join(' ').normalize('NFKC').toLowerCase()
-    return [{...item,row,score,conservative,points,end,freq,sales,margin,delta,employees,staffDate,search,local:b?.reviewed?b:undefined}]
+    // One score per issuer. A second hypothesis never adds points.
+    const direct=item.routes.includes('直接')
+    const indirect=item.routes.filter(r=>r!=='直接')
+    const demand=direct?item.demand:item.thesis
+    const routeLabel=direct?(indirect.length?'直接＋間接':'直接'):'間接'
+    const search=[item.name,row.name,'aliases' in item?item.aliases:'',item.industry,routeLabel,...indirect,
+      item.fact,item.partner,item.thesis,demand,item.moat,item.watch,item.risk].join(' ').normalize('NFKC').toLowerCase()
+    return [{...item,row,score,conservative,points,end,freq,sales,margin,delta,employees,staffDate,search,local:b?.reviewed?b:undefined,
+      direct,indirect,demand,routeLabel,culture:data.culture?.rows[item.ticker]}]
   })
   type Entry=typeof ranked[number]
   const tie=(a:Entry,b:Entry)=>b.scores[0]-a.scores[0]||b.scores[3]-a.scores[3]||b.scores[1]-a.scores[1]||a.ticker.localeCompare(b.ticker)
@@ -53,11 +61,14 @@ export function rankOutlook(rows:Row[],data:Financials){
   return ranked.map((r,i)=>({...r,rank:i+1,alternativeRank:alternative.get(r.ticker)!}))
 }
 export type Candidate=ReturnType<typeof rankOutlook>[number]
-export const initialFilters={query:'',sector:'',effect:'',sort:'おすすめ順',strong:false,measured:false,partner:false}
+export const initialFilters={query:'',sector:'',effect:'',route:'',sort:'おすすめ順',strong:false,measured:false,partner:false}
+export function matchesRoute(r:Candidate,route:string){
+  return !route||(route==='間接'?r.indirect.length>0:r.routes.includes(route))
+}
 export function matches(r:Candidate,filter:typeof initialFilters){
-  return (!filter.sector||r.sector===filter.sector)&&(!filter.effect||r.effects.includes(filter.effect))
+  return matchesRoute(r,filter.route)&&(!filter.sector||r.sector===filter.sector)&&(!filter.effect||r.effects.includes(filter.effect))
     &&(!filter.strong||r.scores[1]===5)&&(!filter.measured||r.scores[3]===5)&&(!filter.partner||r.scores[2]>=4)
-    &&filter.query.normalize('NFKC').toLowerCase().trim().split(/\s+/).every(q=>r.search.includes(q))
+    &&filter.query.normalize('NFKC').toLowerCase().trim().split(/\s+/).every(q=>r.ticker.toLowerCase()===q||r.search.includes(q))
 }
 export function sortOutlook(a:Candidate,b:Candidate,sort:string){
   const k=axes.indexOf(sort)
@@ -68,9 +79,13 @@ export function sortOutlook(a:Candidate,b:Candidate,sort:string){
 
 export function outlookCsv(list:Candidate[]){
   const body=[['評価期間','総合順位','銘柄','企業','業種','期待する効果','総合点',...axes.map((label,i)=>label+'点/'+weights[i]),
-    '業績欠測を0点とした総合点','同順位','期末','集計','増収率%','営業利益率%','営業利益率前年差pt','従業員数','測定日','公表事実','12カ月の仮説','参入障壁','協業関係','リスク','確認指標','資料'],
+    '業績欠測を0点とした総合点','同順位','期末','集計','増収率%','営業利益率%','営業利益率前年差pt','従業員数','測定日',
+    '恩恵の経路','間接需要の種類','公表事実','直接効果の仮説','間接需要の仮説','参入障壁','協業関係','リスク','確認指標',
+    '研究開発費率%','研究開発費の決算月','Engineer求人割合%','求人集計日','資料'],
     ...list.map(r=>[period,r.rank,r.ticker,r.name,r.industry,r.effects.join('・'),r.score,...r.points,
-      r.conservative,r.alternativeRank,r.end,r.freq,r.sales,r.margin,r.delta,r.employees,r.staffDate,r.fact,r.thesis,r.moat,r.partner,r.risk,r.watch,
+      r.conservative,r.alternativeRank,r.end,r.freq,r.sales,r.margin,r.delta,r.employees,r.staffDate,
+      r.routeLabel,r.indirect.join(' / '),r.fact,r.direct?r.thesis:'',r.demand,r.moat,r.partner,r.risk,r.watch,
+      r.culture?.investment?.ratio,r.culture?.investment?.day,r.culture?.jobs?.share,r.culture?.jobs?.day,
       r.sources.map(s=>[s.date,s.title,s.url].join(' ')).join(' | ')])]
   return '\uFEFF'+body.map(row=>row.map(x=>{
     const prefix=typeof x==='string'&&/^[=+@-]/.test(x.trimStart())?"'":''

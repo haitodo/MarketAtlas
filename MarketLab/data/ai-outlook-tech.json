@@ -1,6 +1,8 @@
 [
   {
     "ticker": "AMZN",
+    "routes": ["直接","クラウド・計算設備"],
+    "demand": "Anthropicが契約したAWSの計算資源を使い始めればクラウド利用料も増える。複数年の約束分は稼働に応じて売上に変わる。",
     "highlight": "買い物支援AIの増収分を年換算約120億ドルと推計",
     "name": "Amazon",
     "industry": "通販・物流",
@@ -19,7 +21,7 @@
     "moat": "購買履歴から在庫、倉庫、配送、返品まで自社網でつなぎ、推薦から配達完了まで検証できる。",
     "thesis": "比較・定期注文の自動化で購入率が上がり、倉庫の移動短縮が出荷当たりの原価を下げれば小売利益が伸びる。",
     "risk": "外部AIが購買の窓口を握ると広告収入が圧迫される。主にAI設備投資が膨らみ、2026年9月までの12カ月のフリーキャッシュフローは424億ドルの赤字。",
-    "watch": "北米・海外の営業利益率、売上に対する出荷関連費、買い物AIの再利用率",
+    "watch": "北米・海外の営業利益率、出荷関連費、買い物AIの再利用率、AWS売上と設備投資",
     "sources": [
       {
         "date": "2026-10-29",
@@ -45,6 +47,8 @@
   },
   {
     "ticker": "TSM",
+    "routes": ["直接","クラウド・計算設備"],
+    "demand": "AIの学習や推論を担う計算機の増設で、NVIDIAなどの顧客が先端半導体の生産を追加委託すれば、工場の稼働率が上がる。",
     "highlight": "製造工程の制御と微細な欠陥の検出にAIを採用",
     "name": "TSMC",
     "industry": "半導体製造",
@@ -85,6 +89,7 @@
   },
   {
     "ticker": "ABNB",
+    "routes": ["直接"],
     "highlight": "全サポート案件の約40%を有人対応なしで解決",
     "name": "Airbnb",
     "industry": "宿泊仲介",
@@ -125,6 +130,7 @@
   },
   {
     "ticker": "MELI",
+    "routes": ["直接"],
     "highlight": "財務部門で業務時間を約2割捻出",
     "name": "Mercado Libre",
     "industry": "中南米の通販・決済",
@@ -170,6 +176,7 @@
   },
   {
     "ticker": "NIQ",
+    "routes": ["直接"],
     "highlight": "開発やデータ運用の効率化でサービス原価が低下",
     "name": "NielsenIQ",
     "industry": "消費データ",
@@ -215,6 +222,7 @@
   },
   {
     "ticker": "DASH",
+    "routes": ["直接"],
     "highlight": "配達員の登録・初回準備の質問を約95%解決",
     "name": "DoorDash",
     "industry": "地域配送",
@@ -249,6 +257,7 @@
   },
   {
     "ticker": "UBER",
+    "routes": ["直接"],
     "highlight": "運転者の習熟を支援、音声による配車にも活用",
     "name": "Uber",
     "industry": "配車・配送",
@@ -278,6 +287,7 @@
   },
   {
     "ticker": "SHOP",
+    "routes": ["情報・決済"],
     "highlight": "AI経由の注文が前年同期の3.3倍に",
     "name": "Shopify",
     "industry": "通販基盤",
@@ -311,6 +321,7 @@
   },
   {
     "ticker": "SNPS",
+    "routes": ["直接"],
     "highlight": "半導体設計の特定の検証工程で最大50倍の高速化を実演",
     "name": "Synopsys",
     "industry": "半導体設計支援",
@@ -345,6 +356,7 @@
   },
   {
     "ticker": "CDNS",
+    "routes": ["直接"],
     "highlight": "顧客の設計検証の一部で負担が約10分の1に",
     "name": "Cadence",
     "industry": "半導体設計支援",
@@ -379,6 +391,8 @@
   },
   {
     "ticker": "MSFT",
+    "routes": ["直接","クラウド・計算設備"],
+    "demand": "OpenAIや外部開発者のアプリがAzure上で稼働し、処理量が増えれば、クラウドの利用料も増える。",
     "highlight": "Microsoft 365 Copilotの有料契約が3千万席超",
     "name": "Microsoft",
     "industry": "業務ソフト・クラウド",
@@ -396,7 +410,7 @@
     "moat": "既存の法人契約、社内文書のアクセス権管理、業務アプリとクラウド運用を一体提供できる。",
     "thesis": "文書作成や会議後の処理で時間短縮を確認した顧客が契約を他部署に広げれば、利用者当たり売上が伸びる。",
     "risk": "AI企業の直接販売や既存契約への値引きで単価上昇が弱くなる。推論用設備の償却負担にも注意。",
-    "watch": "有料席数、法人向け単価、クラウド粗利率と設備投資",
+    "watch": "有料席数、法人向け単価、Azureの増収率、クラウド粗利率と設備投資",
     "sources": [
       {
         "date": "2026-07-29",
@@ -412,6 +426,7 @@
   },
   {
     "ticker": "CRM",
+    "routes": ["直接"],
     "highlight": "Agentforceの年間経常収益が15億ドル超",
     "name": "Salesforce",
     "industry": "顧客管理",
@@ -452,6 +467,8 @@
   },
   {
     "ticker": "GOOGL",
+    "routes": ["直接","クラウド・計算設備"],
+    "demand": "Anthropic向けの次世代TPUが2027年中に稼働すれば、Google Cloudの計算資源の利用が増える。立ち上げが遅れれば期間内の寄与は小さい。",
     "highlight": "Geminiで四半期に15億件超の広告素材を作成",
     "name": "Alphabet",
     "industry": "検索・広告",
@@ -469,7 +486,7 @@
     "moat": "検索意図、広告入札と配信後の反応を結びつける規模が大きく、計算基盤も自社設計。",
     "thesis": "多言語や長い検索文にも広告を合わせやすくなり、従来は広告を表示できなかった検索から収益を得られる。",
     "risk": "外部の対話AIに検索が移り、自社の回答だけでも閲覧が完結する。推論費が増えれば検索当たりの利益が落ちる。",
-    "watch": "検索広告収入、トラフィック獲得費、サービス部門の営業利益率",
+    "watch": "検索広告収入、トラフィック獲得費、Google Cloudの売上と営業利益率",
     "sources": [
       {
         "date": "2026-10-28",
@@ -485,6 +502,7 @@
   },
   {
     "ticker": "META",
+    "routes": ["直接"],
     "highlight": "広告推薦の改善でFacebookのクリックが3.5%増",
     "name": "Meta Platforms",
     "industry": "SNS広告",
@@ -523,6 +541,7 @@
   },
   {
     "ticker": "RDDT",
+    "routes": ["直接"],
     "highlight": "初期試験で広告主の顧客獲得単価が17%低下",
     "name": "Reddit",
     "industry": "コミュニティ広告",
@@ -551,6 +570,330 @@
         "date": "2024-05-16",
         "title": "OpenAI｜Redditとの提携発表",
         "url": "https://openai.com/index/openai-and-reddit-partnership/"
+      }
+    ]
+  },
+  {
+    "ticker": "NET",
+    "name": "Cloudflare",
+    "aliases": "クラウドフレア",
+    "industry": "CDN・セキュリティ・クラウド",
+    "routes": ["アプリ開発・運用", "クラウド・計算設備"],
+    "effects": ["増収"],
+    "scores": [4, 5, 4, 4],
+    "highlight": "開発者が前四半期の740万人から1,000万人超に",
+    "fact": "10月に開発者数が1,000万人を超えたと発表。AIエージェントからの1日当たりのリクエストは前年比1,700%超増えた。いずれも有料利用の増加率は示していない。",
+    "thesis": "AIで作ったアプリが本番稼働し、開発者がWorkersの有料プランに移ると、月額料金と契約枠を超えた実行回数・CPU時間の利用料が入る。CDNに加え、API保護や不正通信対策も販売できる。",
+    "moat": "世界各地の自社設計サーバーで配信・防御・コード実行を一体運用する。拠点網と少ない計算資源で多くの処理をさばく技術に加え、顧客が組み込んだ認証や防御設定の移行にも手間がかかる。",
+    "partner": "Nebiusと企業向けAIアプリの本番運用で提携。別に12月14日、社名非公表のAI企業と7年で86億ドル超の契約を発表。CPU基盤などの契約総額で、開発者の利用料とは別。",
+    "risk": "試作品が無料枠に収まり、配信や防御を他社クラウドの標準機能で済ませれば課金は増えない。大口契約でもサーバー投資が先行し、稼働が遅れると採算が悪化する。",
+    "watch": "有料顧客数、既存顧客の売上維持率、開発基盤の利用料、粗利率と設備投資後の現金収支",
+    "sources": [
+      {
+        "date": "2026-10-20",
+        "title": "Cloudflare｜開発者数とAIエージェントの通信量",
+        "url": "https://www.cloudflare.com/press/press-releases/2026/more-than-10-million-developers-are-building-on-cloudflare/"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "Cloudflare｜Workersの無料枠と従量料金",
+        "url": "https://developers.cloudflare.com/workers/platform/pricing/"
+      },
+      {
+        "date": "2026-12-08",
+        "title": "Cloudflare｜NebiusとAIアプリの本番運用で提携",
+        "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-and-nebius-partner-to-simplify-and-secure-ai-production-for-enterprises/"
+      },
+      {
+        "date": "2026-12-14",
+        "title": "Cloudflare｜AI企業との契約と設備投資計画",
+        "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/"
+      },
+      {
+        "date": "2026-02-10",
+        "title": "NET｜8-K AIとエージェントによる需要への言及",
+        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000008/0001477333-26-000008-index.htm"
+      },
+      {
+        "date": "2026-02-26",
+        "title": "NET｜10-K 事業・技術開発とリスク",
+        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm"
+      }
+    ]
+  },
+  {
+    "ticker": "AKAM",
+    "name": "Akamai Technologies",
+    "aliases": "アカマイ",
+    "industry": "CDN・分散クラウド",
+    "routes": ["アプリ開発・運用", "クラウド・計算設備"],
+    "effects": ["増収"],
+    "scores": [4, 5, 2, 4],
+    "highlight": "利用者に近い拠点でAIを実行する基盤を提供開始",
+    "fact": "Akamai Inference Cloudを立ち上げたと年次報告書に記載。会社はAIアプリやエージェントの普及と同基盤への顧客の関心に言及。契約額はこの説明からは分からない。",
+    "thesis": "応答の速さが必要なアプリが増えると、利用者に近い拠点での推論処理とAPIのセキュリティ対策を既存のCDN顧客に追加販売できる。",
+    "moat": "各地の通信網に近い配信拠点と大規模な攻撃に対処する運用体制を持ち、顧客が設定済みの通信経路を活用できる。",
+    "partner": "自社の推論基盤が対象。引用した資料では外部AI企業との共同開発による増収は確認できない。",
+    "risk": "遅延が問題にならなければ顧客は処理を大手クラウドに集約できる。配信単価の下落が新規売上を上回る恐れもある。",
+    "watch": "クラウドインフラ売上、セキュリティ売上、配信売上の減少額、設備投資比率",
+    "sources": [
+      {
+        "date": "2026-02-20",
+        "title": "AKAM｜10-K エッジ推論基盤の提供開始",
+        "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000022/0001086222-26-000022-index.htm"
+      },
+      {
+        "date": "2026-02-19",
+        "title": "AKAM｜8-K AIアプリ需要と顧客の関心",
+        "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000017/0001086222-26-000017-index.htm"
+      },
+      {
+        "date": "2026-05-07",
+        "title": "AKAM｜8-K 企業向けセキュリティの需要見通し",
+        "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000054/0001086222-26-000054-index.htm"
+      }
+    ]
+  },
+  {
+    "ticker": "CRWD",
+    "name": "CrowdStrike",
+    "aliases": "クラウドストライク",
+    "industry": "クラウドセキュリティ",
+    "routes": ["直接", "アプリ開発・運用"],
+    "effects": ["増収"],
+    "scores": [4, 5, 5, 4],
+    "highlight": "AWSとAIアプリ向け防御機能を発表、EYもFalconを採用",
+    "fact": "6月にセキュリティ業務用のAIエージェントを作る仕組みを公開。8月にAWSとのクラウド防御機能を発表し、11月にはEYがFalconを事業基盤に選んだと報告。",
+    "thesis": "セキュリティ担当者が調査や対応を自動化できれば、既存顧客にFalconの追加機能を販売しやすくなる。",
+    "demand": "開発チームがAIアプリを公開するたびに、端末以外のクラウド環境や不審なアクセスも保護の対象になれば、契約範囲が広がる。",
+    "moat": "端末とクラウドの脅威データを同じ基盤に蓄積する。既存の監視ルールや対応手順の移し替えには再検証が必要。",
+    "partner": "AWS、NVIDIA、OpenAIとCharlotte AI AgentWorksの仕組みを開発。AWSとはAIアプリを保護する機能でも連携。",
+    "risk": "クラウド標準の防御や一括契約で追加料金を取れない場合がある。監視対象が増えるほどデータ処理費もかかる。",
+    "watch": "年間経常収益の純増、複数機能の採用率、サブスクリプション粗利率",
+    "sources": [
+      {
+        "date": "2026-08-26",
+        "title": "CRWD｜8-K AWSとのAIアプリ防御",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/0001535527-26-000029-index.htm"
+      },
+      {
+        "date": "2026-06-03",
+        "title": "CRWD｜8-K AgentWorksの共同開発",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000022/0001535527-26-000022-index.htm"
+      },
+      {
+        "date": "2026-11-23",
+        "title": "CRWD｜10-Q FalconとAIの利用",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/0001535527-26-000038-index.htm"
+      },
+      {
+        "date": "2026-11-23",
+        "title": "CrowdStrike｜8-K EYによるFalconの採用",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/0001535527-26-000035-index.htm"
+      }
+    ]
+  },
+  {
+    "ticker": "PANW",
+    "name": "Palo Alto Networks",
+    "aliases": "パロアルトネットワークス",
+    "industry": "AI・ネットワーク防御",
+    "routes": ["アプリ開発・運用"],
+    "effects": ["増収"],
+    "scores": [4, 5, 2, 4],
+    "highlight": "AI導入時のセキュリティ需要と既存事業の受注加速を報告",
+    "fact": "6月の決算発表で、顧客の大規模なAI導入を守る需要と、買収影響を除く受注の伸びの加速に言及。AI関連の受注額は切り分けられない。",
+    "thesis": "社内アプリが複数のAIモデルやデータに接続し、アクセス制御や利用状況の点検が必要になれば、既存の防御契約にPrisma AIRSを追加する企業が増える。",
+    "moat": "企業の通信経路を制御する機器と運用規則が広く組み込まれ、複数の環境にまたがるセキュリティの設定を一元管理できる。",
+    "partner": "Prisma AIRSは複数のモデルやアプリを保護する。今回は顧客の導入需要を評価し、特定のAI企業との共同開発は織り込まない。",
+    "risk": "標準機能への組み込みや契約統合時の値引きで追加売上が小さくなる。買収の寄与が大きい時期は全社増収率だけで判断しにくい。",
+    "watch": "買収影響を除く受注、次世代セキュリティの年間経常収益、営業利益率",
+    "sources": [
+      {
+        "date": "2026-06-02",
+        "title": "PANW｜8-K AI導入と受注動向",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000012/0001327567-26-000012-index.htm"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "Palo Alto Networks｜Prisma AIRSの保護対象",
+        "url": "https://www.paloaltonetworks.com/network-security/ai-runtime-security"
+      }
+    ]
+  },
+  {
+    "ticker": "DDOG",
+    "name": "Datadog",
+    "aliases": "データドッグ",
+    "industry": "クラウド監視・障害分析",
+    "routes": ["直接", "アプリ開発・運用"],
+    "effects": ["増収"],
+    "scores": [4, 4, 4, 3],
+    "highlight": "障害調査を支援するAIとGPU監視を一般提供",
+    "fact": "2月にBits AI SRE Agent、5月にGPU Monitoringなどの一般提供を報告。大規模言語モデルの処理を記録する監視サービスには利用量に応じた料金がある。",
+    "thesis": "障害の原因調査を支援するAIを、既にログや性能データを集めている運用チームに追加販売できる。",
+    "demand": "AIで作ったアプリが稼働し、誤回答や遅延の原因を調べるために記録する処理が増えれば、監視料やログの保存料が増える。",
+    "moat": "アプリの動作履歴、障害通知、顧客が調整した監視ルールが結び付く。複数クラウドの異常を同じ画面でたどれる。",
+    "partner": "OpenAIとの接続機能を提供。製品連携の確認にとどまり、OpenAIからの購入保証は前提にしない。",
+    "risk": "顧客がログの抽出率や保存期間を下げて支出を抑えれば、アプリ数ほど売上は増えない。標準の監視機能とも競合する。",
+    "watch": "大口顧客数、既存顧客の売上維持率、複数製品の利用率、粗利率",
+    "sources": [
+      {
+        "date": "2026-02-10",
+        "title": "DDOG｜8-K AIによる障害調査支援",
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026006645/0001628280-26-006645-index.htm"
+      },
+      {
+        "date": "2026-05-07",
+        "title": "DDOG｜8-K GPU監視などの一般提供",
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026031677/0001628280-26-031677-index.htm"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "Datadog｜言語モデルの監視と課金単位",
+        "url": "https://www.datadoghq.com/product/llm-observability/"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "Datadog｜OpenAI接続機能",
+        "url": "https://docs.datadoghq.com/integrations/openai/"
+      }
+    ]
+  },
+  {
+    "ticker": "MDB",
+    "name": "MongoDB",
+    "aliases": "モンゴDB モンゴディービー",
+    "industry": "クラウドデータベース",
+    "routes": ["アプリ開発・運用"],
+    "effects": ["増収"],
+    "scores": [4, 4, 4, 3],
+    "highlight": "通常の業務データとAI検索・エージェントの記憶を統合",
+    "fact": "5月にエージェントの記憶を保持する機能の強化を発表。11月には通常のデータ処理、ベクトル検索、AIモデルをまとめて提供していると説明。",
+    "thesis": "試作アプリが本番に移り、利用者の履歴や文書検索を継続して処理するようになれば、Atlasの保存容量と計算資源の利用料が増える。",
+    "moat": "顧客アプリのデータ構造、検索処理、バックアップの運用が結び付く。稼働中のデータベースを移す際の検証負担も大きい。",
+    "partner": "AWSのAmazon Bedrockは知識ベースの保存先としてMongoDB Atlasに接続できる。利用先は顧客が選べる。",
+    "risk": "無料の試作にとどまるか、既存のリレーショナルデータベースの検索拡張やクラウド標準機能で足りれば利用料が伸びない。",
+    "watch": "Atlas売上成長率、従量利用の拡大、大口顧客数と粗利率",
+    "sources": [
+      {
+        "date": "2026-11-17",
+        "title": "MDB｜8-K データ処理とAI機能の統合",
+        "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026074373/0001628280-26-074373-index.htm"
+      },
+      {
+        "date": "2026-05-28",
+        "title": "MDB｜8-K エージェントの記憶と検索",
+        "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026038798/0001628280-26-038798-index.htm"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "AWS｜BedrockでのMongoDB Atlas連携",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+      }
+    ]
+  },
+  {
+    "ticker": "ORCL",
+    "name": "Oracle",
+    "aliases": "オラクル",
+    "industry": "クラウド・データベース",
+    "routes": ["クラウド・計算設備"],
+    "effects": ["増収"],
+    "scores": [4, 5, 4, 4],
+    "highlight": "AI向け計算需要が売上と残存契約額の増加に寄与",
+    "fact": "6月にAIの学習・推論向けクラウド需要が売上と残存履行義務の増加をけん引したと説明。9月にも需要が供給の伸びを上回ると報告。",
+    "thesis": "AI企業が追加の計算を外部に委ね、電力とサーバーを確保した拠点から利用が始まれば、契約済みの容量が順次クラウド売上に変わる。",
+    "moat": "大規模な電力と計算機の確保、データセンターの運用に加え、既存の企業向けデータベースとの接続に強みがある。",
+    "partner": "OpenAIとStargateで連携。Abilene拠点でNVIDIAの計算機を提供。契約規模の全額を1年間の売上には含めない。",
+    "risk": "工事や通電の遅れ、少数顧客への依存、借入金利や設備償却の増加が利益と現金収支を圧迫し得る。",
+    "watch": "OCIの売上、12カ月内に売上計上予定の残存履行義務、設備投資後の現金収支",
+    "sources": [
+      {
+        "date": "2026-06-10",
+        "title": "ORCL｜8-K クラウド需要と契約残高",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/0001193125-26-265848-index.htm"
+      },
+      {
+        "date": "2026-09-10",
+        "title": "ORCL｜8-K AI計算資源の需給",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/0001193125-26-387905-index.htm"
+      },
+      {
+        "date": "2025-09-23",
+        "title": "OpenAI｜Oracleとの契約と拠点整備",
+        "url": "https://openai.com/index/five-new-stargate-sites/"
+      }
+    ]
+  },
+  {
+    "ticker": "NBIS",
+    "name": "Nebius Group",
+    "aliases": "ネビウス",
+    "industry": "AIクラウド",
+    "routes": ["クラウド・計算設備"],
+    "effects": ["増収"],
+    "scores": [5, 4, 4, 5],
+    "highlight": "AIクラウド売上が前年同期比514%増の5億7,500万ドル",
+    "fact": "8月発表の四半期のAIクラウド売上は5億7,500万ドル、前年同期比514%増。AIクラウド事業の実績であり、全社の増収率や利益率とは集計が異なる。",
+    "thesis": "アプリの推論処理が試験段階から常時稼働に移り、増設した計算設備を顧客が継続利用すれば、クラウド利用料が積み上がる。",
+    "moat": "電力や用地の手配から機器の設計、クラウド運用まで自社に技術者を持つ。建設とソフトの両方に長期の投資が要る。",
+    "partner": "12月にCloudflareと企業のAIアプリの本番導入を支援する提携を発表。8月発表の増収はこの提携より前の実績。",
+    "risk": "需要の伸びより増設が速いと、空き設備の償却や電力費で損失が拡大する。売上が急増しても全社は営業赤字。",
+    "watch": "AIクラウド売上と稼働容量、全社営業損益、設備投資額と資金調達",
+    "sources": [
+      {
+        "date": "2026-08-12",
+        "title": "NBIS｜6-K AIクラウド売上と成長率",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094568/0001104659-26-094568-index.htm"
+      },
+      {
+        "date": "2026-04-30",
+        "title": "NBIS｜20-F 設備開発と運用体制",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/0001104659-26-052948-index.htm"
+      },
+      {
+        "date": "2026-12-08",
+        "title": "Cloudflare｜NebiusとAIアプリの本番運用で提携",
+        "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-and-nebius-partner-to-simplify-and-secure-ai-production-for-enterprises/"
+      }
+    ]
+  },
+  {
+    "ticker": "NVDA",
+    "name": "NVIDIA",
+    "aliases": "エヌビディア",
+    "industry": "計算機・研究基盤",
+    "routes": ["クラウド・計算設備"],
+    "effects": ["増収"],
+    "scores": [4, 5, 5, 4],
+    "highlight": "Lillyの研究用計算基盤にGPU 1,016基を供給",
+    "fact": "2月にイーライリリーの研究用計算基盤LillyPodが稼働。GPUは1,016基。10月にはDanaherと科学機器へのAI導入で協業を発表。研究用途単独の増収額は不明。",
+    "thesis": "企業が分子や材料の計算を増やし、自社の研究設備や外部クラウドが処理能力を増強すれば、GPUと接続機器の追加発注につながる。",
+    "moat": "GPUに加えて通信機器、計算ライブラリー、研究者が蓄積したプログラムや検証手順が結び付き、他方式への移行に時間を要する。",
+    "partner": "LillyとAI創薬の共同研究所を計画し、Danaherと機器連携を推進。共同投資の予定額は機器の受注額ではない。",
+    "risk": "既存設備の稼働率を上げるだけで間に合えば新規発注は増えない。専用チップへの移行、電力制約、研究予算の先送りも影響する。",
+    "watch": "製薬・科学向けの追加導入、クラウド各社の稼働開始、データセンター売上と粗利率",
+    "sources": [
+      {
+        "date": "2026-02-26",
+        "title": "NVIDIA｜LillyPod稼働",
+        "url": "https://blogs.nvidia.com/blog/lilly-ai-factory-live/"
+      },
+      {
+        "date": "2026-01-12",
+        "title": "Lilly｜共同研究所への投資計画",
+        "url": "https://investor.lilly.com/news-releases/news-release-details/nvidia-and-lilly-announce-co-innovation-ai-lab-reinvent-drug"
+      },
+      {
+        "date": "2026-10-14",
+        "title": "Danaher｜科学機器とNVIDIA技術の統合",
+        "url": "https://investors.danaher.com/2026-10-14-Danaher-Collaborates-with-NVIDIA-to-Advance-Autonomous-Science"
+      },
+      {
+        "date": "2026-02-25",
+        "title": "NVDA｜10-K 計算基盤・開発体制と全社の増収要因",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm"
       }
     ]
   }

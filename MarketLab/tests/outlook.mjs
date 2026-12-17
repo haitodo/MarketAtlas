@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {csvParse} from 'd3'
-import {research} from '../src/outlookModel.ts'
+import {demandTypes,research} from '../src/outlookModel.ts'
 
 const url=process.argv[2]?pathToFileURL(process.argv[2]).href:new URL('../../MarketAtlas.html',import.meta.url).href
 const executablePath=process.env.CHROME_BIN||['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe'].find(fs.existsSync)
@@ -18,13 +18,19 @@ try{
   const button=name=>p.getByRole('button',{name,exact:true}).first()
   const symbol=()=>p.locator('.ao-name h2 span').innerText()
   const rows=p.locator('.ao-item')
+  const route=name=>p.locator('.ao-routes button').filter({hasText:name})
+  const demand=name=>p.locator('.ao-types button').filter({hasText:name})
   await p.goto(url,{timeout:60000})
   await button('AI恩恵・1年').click()
   await p.locator('.ao-analysis').waitFor()
   assert.equal(await symbol(),'AMZN')
   assert.equal(await rows.count(),research.length)
   assert.equal(await p.locator('.ao-highlight').count(),research.length+1)
-  for(const [width,height] of [[3840,2560],[3840,2420],[3072,1940],[2560,1580],[2194,1330],[1920,1160],[1751,1000],[1536,900],[1500,800],[1366,768],[1280,760]]){
+  const exportAll=p.waitForEvent('download')
+  await button('一覧CSV').click()
+  const saved=fs.readFileSync(new URL('../ai-outlook.csv',import.meta.url),'utf8')
+  assert.equal(fs.readFileSync(await (await exportAll).path(),'utf8').replaceAll('\r\n','\n')===saved.replaceAll('\r\n','\n'),true,'Published CSV and unfiltered download differ')
+  const fit=async(width,height,mode)=>{
     await p.setViewportSize({width,height})
     await p.waitForTimeout(200)
     const clipped=await p.evaluate(()=>[...document.querySelectorAll('html,.summary,.ao,.ao-body,.ao-head,.ao-filters,.ao-ranking,.ao-scroll,.ao-line,.ao-analysis,.ao-notes,.ao-results,.ao-bars')].flatMap(el=>{
@@ -32,9 +38,11 @@ try{
       return x>1||(innerWidth>=1500&&y>1&&!el.matches('.ao-scroll,.ao-analysis'))?[[el.className,x,y]]:[]
     }))
     assert.deepEqual(clipped,[],width+' × '+height+' '+JSON.stringify(clipped))
-    if(process.env.ATLAS_SCREENSHOTS&&[1920,1536].includes(width))
-      await p.screenshot({path:path.join(process.env.ATLAS_SCREENSHOTS,'outlook-'+width+'.png')})
+    if(process.env.ATLAS_SCREENSHOTS&&(mode==='all'?[1920,1536].includes(width):width===1920))
+      await p.screenshot({path:path.join(process.env.ATLAS_SCREENSHOTS,'outlook-'+(mode==='all'?width:mode)+'.png')})
   }
+  const sizes=[[3840,2560],[3840,2420],[3072,1940],[2560,1580],[2194,1330],[1920,1160],[1751,1000],[1536,900],[1500,800],[1366,768],[1280,760]]
+  for(const size of sizes)await fit(...size,'all')
   await p.setViewportSize({width:1920,height:1160})
   await button('採点方法').click()
   await p.getByRole('dialog').waitFor()
@@ -42,7 +50,51 @@ try{
   await rows.first().click()
   await p.keyboard.press('ArrowDown')
   assert.equal(await symbol(),'BBVA')
-  assert.match(await p.locator('.ao-alternative').innerText(),/90点・7位/)
+  assert.match(await p.locator('.ao-alternative').innerText(),/90点・8位/)
+  await route('間接').click()
+  assert.equal(await rows.count(),research.filter(r=>r.routes.some(t=>t!=='直接')).length)
+  await label('候補を検索').fill('Cloudflare')
+  assert.equal(await symbol(),'NET')
+  await p.locator('[data-symbol="NBIS"]').click()
+  assert.equal(await symbol(),'NBIS')
+  await label('候補を検索').fill('ＮＥＴ')
+  assert.equal(await symbol(),'NET')
+  await label('候補を検索').fill('')
+  for(const type of demandTypes){
+    await demand(type).click()
+    assert.deepEqual((await rows.evaluateAll(els=>els.map(e=>e.dataset.symbol))).sort(),research.filter(r=>r.routes.includes(type)).map(r=>r.ticker).sort())
+  }
+  await demand('アプリ開発・運用').click()
+  await p.locator('[data-symbol="NET"]').click()
+  assert.equal(await symbol(),'NET')
+  assert.match(await p.locator('.ao-thesis').innerText(),/Workers/)
+  await p.locator('.ao-engineering summary').click()
+  assert.match(await p.locator('.ao-engineering').innerText(),/中央値は21.5%/)
+  assert.match(await p.locator('.ao-engineering').innerText(),/210件/)
+  assert.match(await p.locator('.ao-engineering').innerText(),/RFC 9218/)
+  for(const size of sizes)await fit(...size,'cloudflare')
+  await p.setViewportSize({width:1920,height:1160})
+  await label('候補を検索').fill('クラウドフレア')
+  assert.equal(await rows.count(),1)
+  const exportNet=p.waitForEvent('download')
+  await button('一覧CSV').click()
+  const net=csvParse(fs.readFileSync(await (await exportNet).path(),'utf8').slice(1))
+  assert.equal(net.length,1)
+  assert.equal(net[0].銘柄,'NET')
+  assert.equal(net[0].恩恵の経路,'間接')
+  assert.match(net[0].間接需要の仮説,/Workers/)
+  await label('候補を検索').fill('')
+  await demand('実験機器・消耗品').click()
+  await p.locator('[data-symbol="TMO"]').click()
+  assert.match(await p.locator('.ao-thesis p').first().innerText(),/質量分析計/)
+  assert.equal(await p.locator('.ao-thesis p').count(),2)
+  await fit(1920,1160,'lab')
+  await route('直接').click()
+  assert.equal(await symbol(),'TMO')
+  assert.equal(await p.locator('.ao-types').count(),0)
+  assert.equal(await rows.count(),research.filter(r=>r.routes.includes('直接')).length)
+  assert.match(await p.locator('.ao-thesis p').first().innerText(),/^直接/)
+  await button('候補条件を解除').click()
   await p.locator('.ao-effects button').filter({hasText:'研究開発'}).click()
   assert.equal(await rows.count(),research.filter(r=>r.effects.includes('研究開発')).length)
   await label('候補の分野').selectOption({label:'医療・科学'})

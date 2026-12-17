@@ -564,7 +564,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
   {tableQuery&&<button aria-label="一覧の検索を解除" onClick={()=>searchTable('')}>一覧検索 · {tableQuery}<X/></button>}
   {outlookOnly&&<button aria-label="AI恩恵・1年の絞り込みを解除" onClick={()=>{
      limitOutlook(false);setOutlookFilter(initialFilters);if(lab==='outlook')openLab(null)
-  }}>AI恩恵・1年{outlookFilter.effect&&' · '+outlookFilter.effect}{outlookFilter.sector&&' · '+outlookFilter.sector}{outlookFilter.query&&' · '+outlookFilter.query}<X/></button>}
+  }}>AI恩恵・1年{outlookFilter.route&&' · '+outlookFilter.route}{outlookFilter.effect&&' · '+outlookFilter.effect}{outlookFilter.sector&&' · '+outlookFilter.sector}{outlookFilter.query&&' · '+outlookFilter.query}<X/></button>
   {dcfOnly&&<button onClick={()=>setDcfOnly(false)}>逆DCF基礎データあり<X/></button>}
   {growthSet&&<button aria-label="織り込み比較の絞り込みを解除" onClick={()=>{limitGrowth(false);setGrowthView(standardView)}}>織り込み比較 · {num(list.length)}銘柄<X/></button>}
   {peerSet&&<button aria-label="多軸比較の絞り込みを解除" onClick={()=>setPeerSet(null)}>多軸比較 · {peerSet.ticker} 基準 · {peerSet.ids.size}銘柄<X/></button>}
