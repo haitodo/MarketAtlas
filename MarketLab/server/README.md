@@ -18,11 +18,12 @@ py -3.14 -m unittest server.test_server -v
 
 - [創業者・CEO](../leadership.md) の情報は `data/leadership.json` 、`data/leadership-review.json` と補足の `data/leadership-evidence.json` を発行体のCIKで照合し、`finance.leadership.byCik` に格納する。基準日は `finance.leadership.asOf`。比較用の3指標は書き出し時にも計算する。人物データの基礎ファイルがない構成では、この機能を省略する。
 
-- 起動時か書き出し時に `data/market_lab.duckdb` を読み取る。ない場合は MarketLab の親にある同名の DB を参照する。DuckDB は読み取り専用・外部アクセス無効。接続は読み取り後に閉じる。
+- 起動時と書き出し時は `data/market_lab.duckdb` と MarketLab の親にある同名の DB が候補。両方あれば市場データの SHA-256 に一致する全米財務を優先し、企業情報まで収録したものを選ぶ。同条件なら `data` 側を使う。どちらも一致しない場合は全米財務を取り込まない。DuckDB は読み取り専用・外部アクセス無効。接続は読み取り後に閉じる。
+- サーバーはDBがないPCでも `data/market.json` で「米国上場株」を開く。「AI恩恵・1年」の採点に使う業績がDBにないときは、[調査時点の一覧](../ai-outlook.csv)から各社の期末・増収率・利益率・従業員数などをまとめて読み込む。空欄は欠測のままにし、順位は通常と同じ計算で求める。DBがある場合も、取引ネットワークの収録状況にかかわらずランキングを利用できる。
 - `data/market.json` があれば補足の市場データを含める。欠けている場合は空の行集合と注記を返す。ファイル変更の反映にはサーバーの再起動または再書き出しが必要。
 - `data/descriptions.json` は SBI の同一掲載一覧から取得した事業概要と、概要内の語句による推定分類。掲載行 ID と銘柄記号の両方を確認する。概要がない ETF や、ファイルが欠けている場合は空欄とする。キーワードは取引相手や用途を指す場合もあり、公式業種や主力事業の判定には使えない。原本 HTML の同一性を確認できる場合は `py -3.14 tools/extract_descriptions.py 元の一覧.html` で再現できる。
 - `GET /api/dataset` で企業調査・SBI 掲載情報・指標辞書・PCA・市場データを返す。空欄を数値の 0 で埋めず、元のデータ区分を維持する。SBI 掲載は購入可否の確定を意味しない。旧スコアや調査資料の全文は配信しない。
-- `GET /api/health` は稼働状態と各集合の件数を返す。ルートからは `dist` 内の配布用ファイルのみ公開する。秘密情報や元の DB は `dist` 内に入れない。
+- `GET /api/health` は稼働状態、各集合の件数、使用中の DB のリポジトリ内の相対パス（`database`）、全米財務を読み込めなかった理由（`financeIssue`、正常時は `null`）を返す。ルートからは `dist` 内の配布用ファイルのみ公開する。秘密情報や元の DB は `dist` 内に入れない。
 
 ## 旧調査と市況の主成分
 

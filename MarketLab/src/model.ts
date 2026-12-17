@@ -16,7 +16,7 @@ export type PCA={variance:number[],features:string[],loadings:number[][],count?:
 export type FinanceRow={ticker:string,cik:string|null,issuer:string|null,end:string|null,filed:string|null,form:string|null,url:string|null,note:string,values:Record<string,number|null>,projection_x:number|null,projection_y:number|null,projection_z:number|null,dcf?:import('./dcf').Bridge}
 export type FAxis={key:string,label:string,unit:string,count:number,method:string,source:string,group:string}
 export type Financials={asOf:string,notes:string,rows:FinanceRow[],axes:FAxis[],pca:PCA|null,estimates?:import('./growthModel').Estimates,benefits?:Record<string,import('./Benefits').Benefit>,reviews?:Record<string,import('./Evidence').Review>,network?:import('./Network').GraphData,profiles?:Record<string,import('./Company').Profile>,leadership?:LeadershipData,culture?:CultureData}
-export type Dataset={seed:Seed[],market:{meta:{source:string,url:string,observed:string,asOf:string|null,notes:string,[key:string]:any},rows:Market[],pca?:PCA|null},pca:PCA,sbi:Sbi[],metrics:Metric[],finance?:Financials,context?:import('./ContextPanel').ContextData}
+export type Dataset={seed:Seed[],market:{meta:{source:string,url:string,observed:string,asOf:string|null,notes:string,financeIssue?:string,[key:string]:any},rows:Market[],pca?:PCA|null},pca:PCA|null,sbi:Sbi[],metrics:Metric[],finance?:Financials,outlook?:import('./outlookModel').OutlookSnapshot,context?:import('./ContextPanel').ContextData}
 export type Axis={key:string,label:string,format:(n:number)=>string,log?:boolean,unit?:string,bound?:number,group?:string,method?:string,source?:string,count?:number}
 export type Row={id:string,ticker:string,name:string,exchange:string,values:Record<string,number|null>,groups:Record<Group,string>,sbi?:Sbi,seed?:Seed,market?:Market,finance?:FinanceRow,search:string,listing:string,leaders?:Leader[]}
 export type Brush=Record<string,[number,number]>
@@ -45,6 +45,7 @@ const marketAxes:Axis[]=[
  {key:'rotation',label:'売買代金 / 時価総額',format:v=>num(v,3)+'%'},
 ]
 function seedAxes(data:Dataset) {
+ if(!data.seed.length)return []
  const map=new Map(data.metrics.map(a=>[a.metric_id,a]))
  return Object.entries(label).map(([key,name])=>{
    const m=map.get(key)!,u=m.unit
@@ -241,7 +242,7 @@ export function prepare(data:Dataset,scope:Scope){
  const defaults=scope==='seed'?['revenue_yoy_pct','operating_margin_pct','fcf_margin_pct_derived','roic_pct','psr_derived','net_debt_market_cap_pct_derived']:
    (scope==='finance'?presets[0]?.keys:undefined)??axes.filter(a=>a.count!==0).slice(0,6).map(a=>a.key)
  const stats=new Map(axes.map(a=>[a.key,scalar(rows,a)]))
- const peers=scope==='seed'?data.pca.features:scope==='finance'?
+ const peers=scope==='seed'?data.pca?.features??[]:scope==='finance'?
    (data.finance?.pca?.features??defaults).filter(k=>map.has(k)):marketAxes.map(a=>a.key).filter(k=>!['turnover','rotation'].includes(k))
  return {rows,axes,lookup,map,groups,defaults,stats,peers,scope,presets,financeAxes}
 }

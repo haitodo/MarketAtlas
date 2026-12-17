@@ -1,6 +1,10 @@
 .scope-switch button.finance-tab:not(.active):not(:disabled){color:#b5d4f3}
 .finance-tab>svg{color:#72b8ef;margin-right:-4px}
 .finance-tab.active>svg{color:var(--teal)}
+.finance-issue{margin-bottom:var(--gap,10px);padding:6px 12px;border-left:3px solid #e6b269;background:#2b251e;font-size:var(--small,13px)}
+.finance-issue summary{color:#ffcf8b;cursor:pointer}
+.finance-issue summary span{margin-left:.5em;text-decoration:underline}
+.finance-issue p{margin:5px 0 2px;line-height:1.6}
 .scope-line,.summary,.table-part .panel-bar{flex-wrap:wrap}
 .source-stamp{flex-shrink:0}
 .summary .preset-switch{color:#b8d8f8;border-color:#314d66;background-color:#142639}

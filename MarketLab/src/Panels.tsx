@@ -93,13 +93,15 @@ export function DataNotes({d}:{d:Dataset}){
  {finance?.leadership&&<><h3>創業者・CEO　{finance.leadership.asOf} 版</h3>
  <p>役職はSEC Form 4の提出時点、個別調査分は掲載資料に基づきます。経歴・性別・生年月日は公開資料の記録を使用し、氏名や写真からは推定していません。機械照合には誤りや人事異動の反映遅れがあり得ます。就任月の一部はChief Index公開名簿から抽出し、在任期間を計算しました。</p>
  <div className="linkset"><a href="https://huggingface.co/datasets/FinzData/sec-insider-transactions" target="_blank" rel="noreferrer">FinzData · SEC Form 4 <ExternalLink/></a><a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata <ExternalLink/></a><a href="https://chiefindex.com" target="_blank" rel="noreferrer">Chief Index <ExternalLink/></a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 <ExternalLink/></a></div></>}
- <h3>SBI掲載分と照合方法</h3>
+ {!!d.sbi.length&&<><h3>SBI掲載分と照合方法</h3>
  <p>2026年12月14日に確認。普通株式・ADR等4,288行が対象です。銘柄コードの一致は暫定的です。掲載と新規買付可否を区別し、掲載欄で記号が重複する9記号には市況を結合しません。「事業キーワード」は事業説明に現れる単語から推定し、顧客や用途に関する語も含みます。</p>
  <div className="linkset"><a href="https://search.sbisec.co.jp/v2/popwin/info/stock/pop6040_usequity_list.html" target="_blank" rel="noreferrer">SBI取扱一覧 <ExternalLink/></a><a href="https://search.sbisec.co.jp/v2/popwin/attention/stock/usstock.html" target="_blank" rel="noreferrer">注意銘柄 <ExternalLink/></a></div>
- <h3>旧調査とデータの限界</h3>
+ </>}
+ {!!d.seed.length&&<><h3>旧調査とデータの限界</h3>
  <p>market_lab.duckdb から、10テーマで選んだ100社の旧調査を読み込んでいます。価格基準日は2026年12月11日、財務の対象月は企業ごとに異なります。公表時刻と原数値は未検証です。母集団を代表せず、過去の運用成績検証には使えません。「旧調査」は当時の値を使うため、価格や財務内容が他の画面と異なる場合があります。</p>
+ </>}
  <p>USDの K・M・B・T はそれぞれ千・百万・十億・兆を表します。財務値の USD million は画面でドルへ換算。空欄と「—」は欠損です。銘柄一覧CSVは元の単位を使います。</p>
- <h3>指標辞書　{list.length} / {d.metrics.length}</h3>
+ {!!d.metrics.length&&<><h3>指標辞書　{list.length} / {d.metrics.length}</h3>
  <p>行を開くと定義、計算方法、出典、未取得の理由を確認できます。全米財務は有効な値がある銘柄数、マクロは観測数です。</p>
  <div className="toolbar dictionary-controls"><input aria-label="指標検索" value={q} onChange={e=>Q(e.target.value)} placeholder="指標名・分類・出典で検索"/>
  {finance&&<select value={stage} onChange={e=>filter(e.target.value)} aria-label="全米財務の収録状況"><option value="">全米財務・すべて</option>
@@ -107,6 +109,7 @@ export function DataNotes({d}:{d:Dataset}){
  <select value={status} onChange={e=>S(e.target.value)} aria-label="指標の収録状況"><option value="all">旧調査・すべて</option><option value="seed_present">元の数値</option><option value="seed_derived">計算済み</option><option value="pending">未取得</option></select></div>
  {list.map(m=><DictionaryEntry m={m} name={labels.get(m.metric_id)} key={m.metric_id}/>)}
  {!list.length&&<p>条件に合う指標がありません。</p>}
+ </>}
  </>
 }
 export function Guide({d,u}:{d:Dataset,u:Universe}){
@@ -119,6 +122,7 @@ export function Guide({d,u}:{d:Dataset,u:Universe}){
  {d.finance&&<p>「米国上場株」「全米財務」では「指標セット」で散布図、平行座標、分布、一覧を一度に変更できます。全米財務の軸名を押すと指標を個別に検索できます。両軸の数値がそろう銘柄だけを散布図に載せます。「旧調査」は仮説を含む100社の記録です。</p>}
  {d.finance?.profiles&&<p>「絞り込み」の「決算」で、通期・半期・四半期の収録状況を確認できます。「通期売上が過去のみ」は最新の通期に売上高がなく、それ以前に収録値のある銘柄です。売上がゼロと確認できた期も収録に含みます。</p>}
  <h3>2　複数の図で同じ銘柄群を絞り込む</h3>
+ <p>「米国上場株」の「画面全体」から<strong>AI恩恵・1年</strong>を開けます。「間接」を押すと、顧客のAI活用で需要が増える可能性のある企業を支出先別に絞り込めます。</p>
  {d.finance?.network&&<p><strong>織り込み比較</strong> は「米国上場株」と「全米財務」から開けます。必要な売上成長率が過去3年の実績やアナリスト予想をどれだけ上回るかを調べます。点を押すとランキングと詳細が連動し、ドラッグで範囲を絞れます。「未比較」で欠けている項目を確認し、「売上予想を補充」で予想を更新できます。</p>}
  {d.finance?.network&&<p><strong>逆DCF</strong> は「米国上場株」と「全米財務」から開けます。「絞り込み」で「逆DCF基礎データあり」を選び、銘柄を切り替えてください。成長率、営業利益率、割引率のうち1つを動かし、株価に届くほかの前提がどう変わるかを確認します。金色の逆算値や感応度表のマスを選ぶと前提に反映します。計算内容と入力単位は「計算方法」にあります。</p>}
  {d.finance?.network&&<p><strong>多軸比較</strong> は基準企業に似た企業を、選んだ指標の順位と重みで探します。「業種横断」「同セクター」「同業種」で評価の差を比べ、行を選んで4期の業績を確認できます。「この組で絞り込む」で候補を市場探索に引き継ぎます。「全米財務」の指標セット「3年の持続性」では連続4期の実績を散布図でも調べられます。</p>}

@@ -2,17 +2,19 @@
 
 import argparse
 import asyncio
+import hashlib
 import os
 import tempfile
 import webbrowser
 from pathlib import Path
 
-from .dataset import ROOT, build_dataset, database_path, encode
+from .dataset import ROOT, build_dataset, database_paths, encode
 
 
 def export(path: Path, *, with_statements=True):
     if path.resolve() in {
-        database_path().resolve(), (ROOT / "data" / "market.json").resolve(),
+        *(db.resolve() for db in database_paths()),
+        (ROOT / "data" / "market.json").resolve(),
         (ROOT / "data" / "descriptions.json").resolve(),
         (ROOT / "data" / "leadership.json").resolve(),
         (ROOT / "data" / "leadership-review.json").resolve(),
@@ -47,6 +49,9 @@ def run(port: int, open_browser: bool):
             await super().startup(sockets=sockets)
             if self.started and open_browser:
                 url = f"http://127.0.0.1:{port}/"
+                index = ROOT / "dist" / "index.html"
+                if index.is_file():
+                    url += "?ui=" + hashlib.sha256(index.read_bytes()).hexdigest()[:12]
                 asyncio.get_running_loop().run_in_executor(None, webbrowser.open, url)
 
     LocalServer(uvicorn.Config(

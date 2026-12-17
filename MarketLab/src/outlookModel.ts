@@ -1,4 +1,5 @@
 import type {Financials, Row} from './model'
+import type {CultureRecord} from './cultureModel'
 import finance from '../data/ai-outlook-finance.json' with {type:'json'}
 import health from '../data/ai-outlook-health.json' with {type:'json'}
 import industry from '../data/ai-outlook-industry.json' with {type:'json'}
@@ -22,22 +23,34 @@ export function businessPoints(sales:N,margin:N,delta:N){
   return positive(sales,4)+positive(margin,2)+positive(delta,4)
 }
 
-export function rankOutlook(rows:Row[],data:Financials){
+export type OutlookSnapshot=Record<string,{
+  end:string|null,freq:string,sales:N,margin:N,delta:N,employees:N,staffDate:string|null,
+  culture?:Pick<CultureRecord,'investment'|'benchmark'|'jobs'|'github'|'external'>
+}>
+
+function financialResults(row:Row,data?:Financials){
+  const b=data?.benefits?.[row.ticker],f=row.finance
+  // Keep all three measures on the same period. Never mix an annual margin into a quarter.
+  const useBenefit=!!b?.latest_end
+  const staff=data?.profiles?.[row.ticker]?.staff.at(-1)
+  return {
+    end:useBenefit?b.latest_end:f?.end??null,
+    freq:useBenefit?b.latest_freq:'通期',
+    sales:(useBenefit?b.latest_sales:f?.values.revenue_yoy_pct)??null,
+    margin:(useBenefit?b.latest_margin:f?.values.operating_margin_pct)??null,
+    delta:useBenefit?b.latest_delta??null:null,
+    employees:staff?.[1]??f?.values.employees??null,
+    staffDate:staff?String(staff[0]).replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'):null,
+  }
+}
+
+export function rankOutlook(rows:Row[],data?:Financials,snapshot?:OutlookSnapshot){
   const universe=new Map(rows.map(row=>[row.ticker,row]))
   const ranked=research.flatMap(item=>{
     const row=universe.get(item.ticker)
     if(!row)return []
-    const b=data.benefits?.[item.ticker],f=row.finance
-    // Keep all three measures on the same period. Never mix an annual margin into a quarter.
-    const useBenefit=!!b?.latest_end
-    const end=useBenefit?b.latest_end:f?.end??null
-    const freq=useBenefit?b.latest_freq:'通期'
-    const sales=(useBenefit?b.latest_sales:f?.values.revenue_yoy_pct)??null
-    const margin=(useBenefit?b.latest_margin:f?.values.operating_margin_pct)??null
-    const delta=useBenefit?b.latest_delta??null:null
-    const staff=data.profiles?.[item.ticker]?.staff.at(-1)
-    const employees=staff?.[1]??f?.values.employees??null
-    const staffDate=staff?String(staff[0]).replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'):null
+    const b=data?.benefits?.[item.ticker],saved=snapshot?.[item.ticker]
+    const {end,freq,sales,margin,delta,employees,staffDate}=saved??financialResults(row,data)
     const points=[...item.scores.map((v,i)=>v*weights[i]/5),businessPoints(sales,margin,delta)]
     const score=points.reduce((a,b)=>a+b,0)
     const missingPoints=(sales===null?2:0)+(margin===null?1:0)+(delta===null?2:0)
@@ -50,7 +63,7 @@ export function rankOutlook(rows:Row[],data:Financials){
     const search=[item.name,row.name,'aliases' in item?item.aliases:'',item.industry,routeLabel,...indirect,
       item.fact,item.partner,item.thesis,demand,item.moat,item.watch,item.risk].join(' ').normalize('NFKC').toLowerCase()
     return [{...item,row,score,conservative,points,end,freq,sales,margin,delta,employees,staffDate,search,local:b?.reviewed?b:undefined,
-      direct,indirect,demand,routeLabel,culture:data.culture?.rows[item.ticker]}]
+      direct,indirect,demand,routeLabel,culture:data?.culture?.rows[item.ticker]??saved?.culture}]
   })
   type Entry=typeof ranked[number]
   const tie=(a:Entry,b:Entry)=>b.scores[0]-a.scores[0]||b.scores[3]-a.scores[3]||b.scores[1]-a.scores[1]||a.ticker.localeCompare(b.ticker)

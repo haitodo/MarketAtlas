@@ -40,7 +40,7 @@
  .screen-tools .whole .secondary{padding-inline:6px}
 }
 @media(max-width:1580px){
- .screen-tools .whole .target-label,.stock-choose>svg:first-child{display:none}
+ .screen-tools .whole .target-label svg,.stock-choose>svg:first-child{display:none}
 }
 @media(max-width:800px){
  .stock-picker .stock-dcf,.stock-choose>span{display:none}

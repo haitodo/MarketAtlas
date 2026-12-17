@@ -1,5 +1,7 @@
 """固定されたデータ源からブラウザー用の断面を生成する。"""
 
+import csv
+import gzip
 import json
 import math
 import hashlib
@@ -30,12 +32,46 @@ FEATURES = (
 MARKET_FEATURES = ("cap", "price", "volume", "change")
 
 
-def database_path() -> Path:
+def database_paths() -> tuple[Path, Path]:
     local = ROOT / "data" / "market_lab.duckdb"
-    return local if local.is_file() else ROOT.parent / local.name
+    return local, ROOT.parent / local.name
 
 
-def database(path: Path):
+def _finance_build(con):
+    if not con.execute("SELECT 1 FROM information_schema.tables WHERE table_name='finance_build'").fetchone():
+        return None
+    return con.execute("SELECT snapshot_date, market_sha256 FROM finance_build").fetchone()
+
+
+def database_path(market_path: Path | None = None) -> Path | None:
+    candidates = [path for path in database_paths() if path.is_file()]
+    if not candidates:
+        return None
+    market = market_path or ROOT / "data" / "market.json"
+    if len(candidates) == 1 or not market.is_file():
+        return candidates[0]
+
+    # Each PC may have a different pair of untracked databases. Prefer a matching
+    # financial snapshot, keeping the data/ copy first when both are suitable.
+    digest = hashlib.sha256(market.read_bytes()).hexdigest()
+    readable = matching = None
+    for path in candidates:
+        try:
+            with closing(database(path)) as con:
+                build = _finance_build(con)
+                readable = readable or path
+                if build and build[1] == digest:
+                    matching = matching or path
+                    if con.execute("SELECT 1 FROM information_schema.tables WHERE table_name='company_summary'").fetchone():
+                        return path
+        except duckdb.Error:
+            continue
+    return matching or readable or candidates[0]
+
+
+def database(path: Path | None):
+    if path is None:
+        raise FileNotFoundError("MarketLab/data/market_lab.duckdb がありません。")
     return duckdb.connect(
         str(path),
         read_only=True,
@@ -138,12 +174,65 @@ def add_descriptions(sbi: list[dict], path: Path):
 
 FINANCE_FEATURES = ('revenue_yoy_pct','net_margin_pct_derived','asset_turnover','equity_ratio','cfo_margin')
 
+def _culture(digest: str):
+    path = ROOT / "data" / "culture.json.gz"
+    if path.is_file():
+        with gzip.open(path, "rt", encoding="utf-8") as source:
+            culture = json.load(source)
+        if culture.pop("marketHash") == digest:
+            return culture
+    return None
+
+
+def _outlook_snapshot(market_path: Path, *, include_culture: bool) -> dict:
+    """Use the published observations as a set, including missing values and reporting periods."""
+    with (ROOT / "ai-outlook.csv").open(encoding="utf-8-sig", newline="") as source:
+        results = {
+            row["銘柄"]: {
+                "end": row["期末"] or None,
+                "freq": row["集計"],
+                "sales": float(row["増収率%"]) if row["増収率%"] else None,
+                "margin": float(row["営業利益率%"]) if row["営業利益率%"] else None,
+                "delta": float(row["営業利益率前年差pt"]) if row["営業利益率前年差pt"] else None,
+                "employees": int(row["従業員数"]) if row["従業員数"] else None,
+                "staffDate": row["測定日"] or None,
+            } for row in csv.DictReader(source)
+        }
+    if include_culture:
+        culture = _culture(hashlib.sha256(market_path.read_bytes()).hexdigest())
+        if culture:
+            for ticker, result in results.items():
+                record = culture["rows"].get(ticker, {})
+                result["culture"] = {k: record[k] for k in
+                                     ("investment", "benchmark", "jobs", "github", "external") if k in record}
+    return results
+
+
+def market_dataset() -> dict:
+    """Market and AI research included in a checkout without a local DuckDB."""
+    path = ROOT / "data" / "market.json"
+    market = _market(path)
+    if not market["rows"]:
+        raise FileNotFoundError("MarketLab/data/market.json または market_lab.duckdb が必要です。")
+    market["meta"]["financeIssue"] = "このPCに財務データベースがありません。"
+    return {
+        "market": market, "outlook": _outlook_snapshot(path, include_culture=True),
+        "seed": [], "sbi": [], "metrics": [], "pca": None,
+    }
+
+
 def financial_data(con, market, metrics, path, *, with_statements=True):
-    if not market['rows'] or not con.execute("select count(*) from information_schema.tables where table_name='finance_build'").fetchone()[0]:
+    if not market['rows']:
+        market['meta']['financeIssue'] = '市場の銘柄一覧を読み込めませんでした。'
         return {}
-    asof,digest=con.execute("select snapshot_date,market_sha256 from finance_build").fetchone()
+    build = _finance_build(con)
+    if not build:
+        market['meta']['financeIssue'] = 'このデータベースには全米財務が収録されていません。'
+        return {}
+    asof,digest=build
     # Stale price denominators are never silently applied to a new universe.
     if digest != hashlib.sha256(path.read_bytes()).hexdigest():
+        market['meta']['financeIssue'] = '市場の銘柄一覧と財務データの版が一致しません。'
         market['meta']['notes'] += ' 市況が変更されたため、財務DBの再構築までは全米財務を無効にしています。'
         return {}
     from .quotes import offline
@@ -167,7 +256,6 @@ def financial_data(con, market, metrics, path, *, with_statements=True):
     result={'rows':rows,'asOf':asof.isoformat(),'notes':notes,
             'estimates':{k:v for k,v in estimates.items() if k in refs}}
     if con.execute("select count(*) from information_schema.tables where table_name='network_payload'").fetchone()[0]:
-        import gzip
         result['network']=json.loads(gzip.decompress(con.execute('select gz from network_payload').fetchone()[0]))
     if con.execute("select count(*) from information_schema.tables where table_name='company_summary'").fetchone()[0]:
         profiles={t:dict(industry=i,summary=b,staff=[]) for t,i,b in
@@ -210,15 +298,12 @@ def financial_data(con, market, metrics, path, *, with_statements=True):
             for k in ('projection_x','projection_y','projection_z'):r[k]=p[k]
     result['pca']=pca
     attach_leadership(con,result,metrics,ROOT/'data')
-    culture_file=ROOT/'data/culture.json.gz'
-    if culture_file.is_file():
-        import gzip
-        culture=json.loads(gzip.decompress(culture_file.read_bytes()))
+    culture=_culture(digest)
+    if culture:
         records=culture['rows']
-        if culture.pop('marketHash')==digest:
-            if records.keys()!=refs.keys() or any(records[t]['cik']!=r['cik'] for t,r in refs.items()):
-                raise ValueError('企業風土データと発行体が一致しません。')
-            result['culture']=culture
+        if records.keys()!=refs.keys() or any(records[t]['cik']!=r['cik'] for t,r in refs.items()):
+            raise ValueError('企業風土データと発行体が一致しません。')
+        result['culture']=culture
     if con.execute("select count(*) from information_schema.tables where table_name='review_payload'").fetchone()[0]:
         result['reviews']={t:json.loads(raw) for t,raw in con.execute('select ticker,detail from review_payload order by ticker').fetchall()}
     if con.execute("select count(*) from information_schema.tables where table_name='benefit_payload'").fetchone()[0]:
@@ -230,12 +315,15 @@ def build_dataset(db: Path | None = None, market_path: Path | None = None,
     """SQLと公開範囲を固定し、非公開の原文・旧スコア等は配信しない。"""
     path=market_path or ROOT / 'data' / 'market.json'
     market=_market(path)
-    with closing(database(db or database_path())) as con:
+    with closing(database(db or database_path(path))) as con:
         seed = _rows(con, "SELECT * FROM market_explorer_seed ORDER BY seed_id")
         sbi = _rows(con, "SELECT * FROM sbi_symbol_review ORDER BY row_id")
         metrics = _rows(con, "SELECT * FROM metric_coverage ORDER BY metric_id")
         finance=financial_data(con,market,metrics,path,with_statements=with_statements)
     add_descriptions(sbi, descriptions_path or ROOT / "data" / "descriptions.json")
+    financials = finance.get("finance", {})
+    if market["rows"] and not financials.get("benefits"):
+        finance["outlook"] = _outlook_snapshot(path, include_culture=not financials.get("culture"))
     return {
         "seed": seed,
         "sbi": sbi,

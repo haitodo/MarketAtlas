@@ -34,6 +34,7 @@ test-results/
 
 # Local databases and DuckDB working files
 *.duckdb
+MarketAtlas-DB-*.zip
 *.duckdb.wal
 *.duckdb.tmp/
 

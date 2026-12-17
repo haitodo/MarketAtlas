@@ -87,6 +87,13 @@ function App({d:source}:{d:Dataset}){
   {(seed||finance)&&<div className="source-stamp">{seed?'旧調査の価格基準日':'財務データ基準日'}　{stamp?.slice(0,10)||'不明'}</div>}
   {!seed&&controls}
  </div>
+ {!d.finance?.rows.length&&<details className="finance-issue">
+   <summary>全米財務を利用できません。{d.market.meta.financeIssue} <span>復旧手順</span></summary>
+   {location.protocol==='file:'?<p>全米財務を収録した単体HTMLで開き直すか、財務データのあるPCで Start.cmd を起動してください。</p>:
+    <p>サーバーを Ctrl+C で停止してください。{d.market.rows.length
+      ?'全米財務が使えるPCから市場データと同じ版の market_lab.duckdb をコピーし、既存のファイルを退避して MarketLab/data に置いてください。'
+      :'MarketLab/data/market.json を復元してください。'} その後、Start.cmd で起動し直してください。</p>}
+ </details>}
  <Desk key={finance?'market':scope} wide={wide} d={d} u={u} universes={universes} transfer={transfer} tab={tab} changeTab={T} changeScope={pickScope} remember={remember} target={target} requested={requested} modal={M}/>
  <footer><span>Market Atlas　/　個人研究用</span><span>記号照合は暫定 · 新規買付可否は未判定 · 外部配布不可</span></footer>
  </main>
@@ -151,11 +158,12 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [profileChoice,showProfile]=useState<boolean|null>(null)
  const profileOpen=profileChoice??(wide&&tab==='analysis')
  const [people,setPeople]=useState<string|null>(null)
- const culture=(finance||u.scope==='market')?d.finance?.culture:undefined
+ const usStocks=finance||u.scope==='market'
+ const culture=usStocks?d.finance?.culture:undefined
  const [cultureRule,setCultureRule]=useState<CultureRule>(emptyCulture)
  const [cultureOpen,showCulture]=useState(false)
  const [lab,openLab]=useState<'peers'|'dcf'|'growth'|'outlook'|null>(
-   (finance||u.scope==='market')&&location.hash==='#ai-outlook'?'outlook':null)
+   usStocks&&location.hash==='#ai-outlook'?'outlook':null)
  const [growthView,setGrowthView]=useState(standardView)
  const [growthTerms,setGrowthTerms]=useState(standardTerms)
  const drafts=useRef(new Map<string,DcfDraft>())
@@ -283,7 +291,8 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const entries=useGrowthEntries(universes.finance.rows,growthActive||growthFilter?d.finance:undefined,growthView,growthTerms,salesSource)
  const growthSet=useMemo(()=>growthFilter&&!shown?new Set(filterList(entries,growthView).sorted.map(e=>e.id)):null,[growthFilter,shown,entries,growthView])
  const eligible=useMemo(()=>new Set(base.filter(r=>!growthSet||growthSet.has(r.id)).map(r=>r.id)),[base,growthSet])
- const outlook=useOutlook(universes.finance.rows,outlookOnly&&!shown?d.finance:undefined,eligible,outlookFilter)
+ const outlookRows=universes.finance.rows.length?universes.finance.rows:universes.market.rows
+ const outlook=useOutlook(outlookRows,outlookOnly&&!shown?d:undefined,eligible,outlookFilter)
  const growthInput=useMemo(()=>{
    if(!growthActive)return new Set<string>()
    const ids=new Set(base.map(r=>r.id))
@@ -528,7 +537,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    reset();PO(true);searchTable(savedQuery);sortMarket(savedOrder);chooseMarket(focus.id)
    changeTab('analysis');SA(false);V(null);Z(false)
  }
- const hasLabs=(u.scope==='market'||finance)&&!!d.finance?.network
+ const hasLabs=usStocks&&!!d.finance?.network
  const returnToPanels=()=>{showCulture(false);openLab(null)}
  const openLeft=(selector:string)=>{
    returnToPanels()
@@ -542,14 +551,15 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     <button aria-expanded={filtersOpen} className={'secondary '+(filtersOpen?'active':'')} onClick={()=>FO(!filtersOpen)}><ListFilter size={15}/>絞り込み</button>
     <button className="clear" onClick={reset} disabled={!isFiltered}><RotateCcw size={13}/>リセット</button>
    </div>
-   {(hasLabs||culture)&&<div className="toolbar view-group whole" role="group" aria-label="画面全体の切り替え">
+   {usStocks&&<div className="toolbar view-group whole" role="group" aria-label="画面全体の切り替え">
     <span className="target-label"><Square/>画面全体</span>
     <button className="secondary" aria-pressed={!globalView} onClick={returnToPanels}>{wide?<Columns2/>:<Rows2/>}{wide?'分割表示':'通常表示'}</button>
     {globalView&&<button className="secondary company-link" disabled={!ordered.length} onClick={()=>{compare(null);expandProfile()}}><Building2/>企業・決算</button>}
-    {hasLabs&&([
+    {([
       ['outlook','AI恩恵・1年',ListOrdered,'ao-toggle'],
       ['dcf','逆DCF',Calculator,'dc-toggle'],['growth','織り込み比較',ChartScatter,'gx-toggle'],['peers','多軸比較',SlidersVertical,'mx-toggle']
     ] as const).map(([key,label,Icon,cls])=>{
+      if(key!=='outlook'&&!hasLabs)return null
       const active=labActive&&lab===key
       return <button key={key} className={'secondary '+cls+(active?' active':'')} aria-pressed={active} onClick={()=>{
         if(key==='outlook'&&!active){limitOutlook(true);sortMarket(['outlook',1])}
@@ -645,7 +655,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     {d.finance?.leadership&&<button className="secondary leadership-toggle" aria-pressed={profileOpen&&people!==null} onClick={()=>expandProfile(people===null?'':null)}><ContactRound size={15}/>創業者・CEO</button>}
    </div>
  </div>}
- {labActive&&lab==='outlook'&&d.finance?<AiOutlook outlook={outlook} focus={focus.id}
+ {outlookActive?<AiOutlook outlook={outlook} focus={focus.id}
    set={next=>{setOutlookFilter(next);sortMarket(['outlook',1])}}
    pick={id=>A(id)} detail={id=>{A(id);compare(null);expandProfile()}} reset={reset} close={()=>openLab(null)}/>:
  labActive&&lab==='growth'&&d.finance&&universes.finance.lookup.has(focus.id)?<GrowthLab
@@ -763,7 +773,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
 async function boot(){
  const snap=document.getElementById('snapshot')
  const d:Dataset=snap?JSON.parse(snap.textContent!):await fetch('/api/dataset').then(r=>{if(!r.ok)throw Error('API ('+r.status+')');return r.json()})
- if(!d.seed?.length||!d.sbi?.length)throw Error('データベースが空です')
+ if(!d.market?.rows.length&&!d.seed?.length)throw Error('市場データと旧調査が空です')
  createRoot(document.getElementById('root')!).render(<App d={d}/>)
 }
 boot().catch(e=>{document.querySelector('#root')!.textContent='データを読み込めません。MarketAtlas.html またはローカルサーバーから開いてください。 '+e.message})

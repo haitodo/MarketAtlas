@@ -1,13 +1,13 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ArrowUpRight,BookOpen,Building2,ChevronRight,Download,FileCheck2,Handshake,ListOrdered,RotateCcw,ShieldCheck,Target,TriangleAlert,X} from 'lucide-react'
-import {num,type Financials,type Row} from './model'
+import {num,type Dataset,type Row} from './model'
 import {Modal,Pin} from './Panels'
 import {axes,demandTypes,effects,initialFilters,matches,matchesRoute,outlookCsv,period,rankOutlook,sectors,sortOutlook,weights,type Candidate} from './outlookModel'
 import './outlook.css'
 
 // Keep this projection alive when the detail pane replaces the ranking.
-export function useOutlook(rows:Row[],data:Financials|undefined,selected:Set<string>,filter:typeof initialFilters){
-  const ranked=useMemo(()=>data?rankOutlook(rows,data):[],[rows,data])
+export function useOutlook(rows:Row[],data:Dataset|undefined,selected:Set<string>,filter:typeof initialFilters){
+  const ranked=useMemo(()=>data?rankOutlook(rows,data.finance,data.outlook):[],[rows,data])
   return useMemo(()=>{
     const pool=ranked.filter(r=>selected.has(r.row.id))
     // Each set of counts respects the other filters, including the market selection.
@@ -15,8 +15,8 @@ export function useOutlook(rows:Row[],data:Financials|undefined,selected:Set<str
     const filtered=available.filter(r=>matchesRoute(r,filter.route))
     const byEffect=available.filter(r=>!filter.effect||r.effects.includes(filter.effect))
     const list=byEffect.filter(r=>matchesRoute(r,filter.route)).sort((a,b)=>sortOutlook(a,b,filter.sort))
-    return {ranked,pool,filtered,byEffect,list,filter,universe:rows.length}
-  },[ranked,selected,filter,rows.length])
+    return {ranked,pool,filtered,byEffect,list,filter,universe:rows.length,archived:!!data?.outlook}
+  },[ranked,selected,filter,rows.length,data?.outlook])
 }
 type Props={outlook:ReturnType<typeof useOutlook>,set:(next:typeof initialFilters)=>void,focus:string,pick:(id:string)=>void,detail:(id:string)=>void,close:()=>void,reset:()=>void}
 function change(value:number|null,unit='%'){
@@ -159,7 +159,7 @@ export default function AiOutlook({outlook,set,focus,pick,detail,reset,close}:Pr
     <div className="ao-head">
       <h2><ListOrdered/>AI恩恵ランキング</h2>
       <span>{period}</span>
-      <small>今後1年の事業効果で評価　株価の上昇余地は対象外</small>
+      <small>{outlook.archived?'調査時点の業績で集計':'今後1年の事業効果で評価'}　株価の上昇余地は対象外</small>
       <div className="spacer"/>
       <button className="secondary" onClick={()=>show(true)}><BookOpen/>採点方法</button>
       <button className="secondary" disabled={!list.length} onClick={()=>exportList(list)}><Download/>一覧CSV</button>
