@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {BookmarkPlus,ChevronLeft,ChevronRight,CircleHelp,Download,ExternalLink,RotateCcw,Table2,X} from 'lucide-react'
 import {num,pct,saveCSV,type Financials,type Row} from './model'
 import {Modal,Pin,persist,stored} from './Panels'
@@ -75,13 +75,16 @@ function exportRun(row:Row,b:Basis,s:Scenario,run:Run,solutions:NonNullable<Retu
   ],'market-atlas-dcf-'+row.ticker+'.csv')
 }
 
-export default function ReverseDcf({row,data,ready,pick,close,detail,launch}:{
+export type DcfDraft={ttm:boolean,edits:Partial<Record<keyof Basis,string>>,scenario:Scenario}
+export default function ReverseDcf({row,data,ready,pick,close,detail,launch,drafts}:{
+  drafts:Map<string,DcfDraft>
   row:Row,data:Financials,ready:Row[],pick:(r:Row)=>void,close:()=>void,detail:()=>void,launch:Launch|null
 }){
   const index=ready.findIndex(r=>r.id===row.id)
   const cycle=(step:number)=>pick(ready[(index<0?(step>0?0:ready.length-1):index+step+ready.length)%ready.length])
   const bridge=row.finance?.dcf,periods=operatingPeriods(row,data)
-  const [ttm,setTTM]=useState(!!periods.ttm)
+  const draft=drafts.get(row.id)
+  const [ttm,setTTM]=useState(draft?.ttm??!!periods.ttm)
   const period=ttm?periods.ttm:periods.annual
   const partialYear=!period&&row.finance?.end&&row.finance.form!=='10-Q'?row.finance:null
   const periodEnd=period?.end??partialYear?.end
@@ -94,8 +97,9 @@ export default function ReverseDcf({row,data,ready,pick,close,detail,launch}:{
     netDebt:bridge?.debt!=null&&bridge.cash!=null?round(bridge.debt-bridge.cash):null,
     other:round((bridge?.securities??0)-(bridge?.otherClaims??0))
   }
-  const [edits,edit]=useState<Partial<Record<keyof Basis,string>>>(launch?.zeroDebt?{netDebt:'0'}:{})
-  const [s,change]=useState(()=>launch?.scenario??initialScenario(row,original.margin))
+  const [edits,edit]=useState<DcfDraft['edits']>(()=>draft?.edits??(launch?.zeroDebt?{netDebt:'0'}:{}))
+  const [s,change]=useState(()=>draft?.scenario??launch?.scenario??initialScenario(row,original.margin))
+  useEffect(()=>{drafts.set(row.id,{ttm,edits,scenario:s})},[drafts,row.id,ttm,edits,s])
   const [method,explain]=useState(false)
   const [tables,showTables]=useState(false)
   const [year,inspect]=useState<number|null>(null)
@@ -132,7 +136,7 @@ export default function ReverseDcf({row,data,ready,pick,close,detail,launch}:{
     <div className="dc-head">
       <h2>逆DCF</h2><strong>{row.ticker}</strong><Pin id={row.id}/><span className="truncate" title={row.name}>{row.name}</span>
       <span>{periodEnd?periodEnd+'　'+(ttm?'直近4四半期':'通期'):'決算期未収録'}{edits.sales!=null||edits.margin!=null?' · 手動調整あり':''}</span>
-      {!!ready.length&&<div className="dc-cycle" title="絞り込みと一覧の並び順に従って、基礎データのそろう銘柄に切り替えます。未保存の編集はリセットされます。">
+      {!!ready.length&&<div className="dc-cycle" title="絞り込みと一覧の並び順に従って、基礎データのそろう銘柄に切り替えます。入力した前提は銘柄ごとにこの画面を再読み込みするまで保持します。">
         <button className="secondary" aria-label="逆DCFの前の銘柄" onClick={()=>cycle(-1)}><ChevronLeft size={15}/></button>
         <span>データあり {index>=0?num(index+1)+' / ':''}{num(ready.length)}銘柄</span>
         <button className="secondary" aria-label="逆DCFの次の銘柄" onClick={()=>cycle(1)}><ChevronRight size={15}/></button>

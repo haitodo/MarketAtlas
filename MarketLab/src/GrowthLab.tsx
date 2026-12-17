@@ -11,9 +11,9 @@ import {analystUrl,SalesSources,type SalesSource} from './SalesSources'
 import './growth.css'
 
 type Props={
-  all:Row[],data:Financials,selected:Set<string>,focus:Row,pick:(row:Row)=>void,close:()=>void,
+  all:Row[],entries:Entry[],selected:Set<string>,focus:Row,pick:(row:Row)=>void,close:()=>void,
   detail:(e:Entry)=>void,view:View,setView:(next:View)=>void,terms:Terms,setTerms:(next:Terms)=>void,
-  source:SalesSource,apply:(ids:Set<string>)=>void
+  source:SalesSource,apply:()=>void
 }
 const money=(n:number)=>'$'+compact(n)
 const labels:Record<SortKey,string>={ticker:'銘柄',cap:'時価総額',required:'必要',benchmark:'基準',gap:'差',past:'過去3年',
@@ -147,7 +147,7 @@ function Sectors({pool,view,change}:{pool:Entry[],view:View,change:(v:Partial<Vi
 function Ranking({rows,view,change,pick,focus,reveal}:{rows:Entry[],view:View,change:(v:Partial<View>)=>void,pick:Props['pick'],focus:Row,reveal:number}){
   const [page,turn]=useState(0)
   const table=useRef<HTMLDivElement>(null)
-  const lastFocus=useRef({id:focus.id,reveal})
+  const lastFocus=useRef({id:view===standardView?focus.id:'',reveal})
   const pages=Math.max(1,Math.ceil(rows.length/size)),index=Math.min(page,pages-1)
   const position=rows.findIndex(e=>e.id===focus.id)
   useEffect(()=>{turn(0);if(table.current)table.current.scrollTop=0},[view])
@@ -207,14 +207,17 @@ function Ranking({rows,view,change,pick,focus,reveal}:{rows:Entry[],view:View,ch
   </section>
 }
 
-export default function GrowthLab({all,data,selected,focus,pick,close,detail,view:v,setView,terms,setTerms,source,apply}:Props){
+export function useGrowthEntries(all:Row[],data:Financials|undefined,v:View,terms:Terms,source:SalesSource){
+  const stocks=useMemo(()=>data?all.map(r=>prepareStock(r,data)):[],[all,data])
+  const solved=useMemo(()=>stocks.map(stock=>solve(stock,terms)),[stocks,terms])
+  return useMemo(()=>solved.map(s=>compare(s,v.ref,source.estimates[s.ticker],v.minCount,v.caution,v.reported)),
+    [solved,v.ref,v.minCount,v.caution,v.reported,source.estimates])
+}
+
+export default function GrowthLab({all,entries,selected,focus,pick,close,detail,view:v,setView,terms,setTerms,source,apply}:Props){
   const [modal,show]=useState<'help'|'sales'|null>(null)
   const [reveal,locate]=useState(0)
   const change=(next:Partial<View>)=>setView({...v,...next})
-  const stocks=useMemo(()=>all.map(r=>prepareStock(r,data)),[all,data])
-  const solved=useMemo(()=>stocks.map(stock=>solve(stock,terms)),[stocks,terms])
-  const entries=useMemo(()=>solved.map(s=>compare(s,v.ref,source.estimates[s.ticker],v.minCount,v.caution,v.reported)),
-    [solved,v.ref,v.minCount,v.caution,v.reported,source.estimates])
   const included=useMemo(()=>entries.filter(e=>selected.has(e.id)),[entries,selected])
   const scope=useMemo(()=>filterList(included,v),[included,v])
   const {pool,ready,excess,sorted}=scope
@@ -265,7 +268,7 @@ export default function GrowthLab({all,data,selected,focus,pick,close,detail,vie
       <label><input type="checkbox" checked={v.caution} onChange={e=>change({caution:e.target.checked})}/>赤字・金融等を含む</label>
       <label><input type="checkbox" checked={v.reported} onChange={e=>change({reported:e.target.checked})}/>開示株数のみ</label>
       <button className="text-action" onClick={()=>setView(standardView)}><RotateCcw size={13}/>比較条件を戻す</button>
-      <button className="secondary" disabled={!sorted.length} onClick={()=>apply(new Set(sorted.map(r=>r.id)))}>この{num(sorted.length)}銘柄で市場探索</button>
+      <button className="secondary" disabled={!sorted.length} onClick={apply}>この{num(sorted.length)}銘柄で市場探索</button>
     </div>
     {invalid&&<p className="warn" role="alert">{invalid}</p>}
     <div className="gx-main">

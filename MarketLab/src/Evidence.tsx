@@ -74,13 +74,14 @@ export function EventLine({d}:{d:Pick<Review,'ticker'|'path'|'before_date'|'retu
   <small>基準日 {d.before_date} を0%とする終値変化率。破線は同セクターの中央値。{d.return_20d==null?'20日分の終値が不足。':d.excess_20d==null?'比較群不足。':''}</small>
  </div>
 }
-type Props={data:Record<string,Review>,list:Row[],focus:string,rule:ReviewRule,
+type Props={ordering:[Sort,number],reorder:(next:[Sort,number])=>void,data:Record<string,Review>,list:Row[],focus:string,rule:ReviewRule,
  change:(v:ReviewRule)=>void,hover:(id:string|null)=>void,pick:(r:Row)=>void,
  detail:(r:Row)=>void,network?:(r:Row)=>void,apply:(perHead:boolean)=>void,reset:()=>void,close:()=>void,collapse:()=>void}
+export type ReviewOrder=[Sort,number]
 type Sort='ticker'|'peer_gap'|'excess_20d'|'op_per_head_pct'|'impact'
 const titles:Record<Sort,string>={ticker:'銘柄',impact:'効果',op_per_head_pct:'利益/人',peer_gap:'PSR差',excess_20d:'20日差'}
 const rank=(v:string)=>v==='定量報告'?2:v==='定性報告'?1:0
-function ordered(a:Review,b:Review,k:Sort,dir:number){
+export function compareReviews(a:Review,b:Review,k:Sort,dir:number){
  if(k==='ticker')return a.ticker.localeCompare(b.ticker)*dir
  const x=k==='impact'?rank(a.impact):a[k],y=k==='impact'?rank(b.impact):b[k]
  if(x==null||y==null)return Number(x==null)-Number(y==null)
@@ -88,8 +89,8 @@ function ordered(a:Review,b:Review,k:Sort,dir:number){
 }
 export default function Evidence(p:Props){
  const {data,list,focus,rule}=p
- const [sort,order]=useState<Sort>('impact'),[dir,direction]=useState(-1)
- const rows=useMemo(()=>list.filter(r=>data[r.ticker]).sort((a,b)=>ordered(data[a.ticker],data[b.ticker],sort,dir)),[list,data,sort,dir])
+ const [sort,dir]=p.ordering
+ const rows=useMemo(()=>list.filter(r=>data[r.ticker]).sort((a,b)=>compareReviews(data[a.ticker],data[b.ticker],sort,dir)),[list,data,sort,dir])
  const current=rows.find(r=>r.ticker===focus)??rows[0]
  const d=current&&data[current.ticker]
  useEffect(()=>{
@@ -102,7 +103,7 @@ export default function Evidence(p:Props){
     <option value="">すべて</option>{opts.map(s=><option key={s}>{s}</option>)}
    </select></label>
  const bands=['プラス','ゼロ以下','欠損']
- const switches=(Object.keys(titles) as Sort[]).map(k=><button key={k} onClick={()=>{order(k);direction(sort===k?-dir:k==='ticker'?1:-1)}}>{titles[k]}{sort===k?(dir===-1?'↓':'↑'):''}</button>)
+ const switches=(Object.keys(titles) as Sort[]).map(k=><button key={k} onClick={()=>p.reorder([k,sort===k?-dir:k==='ticker'?1:-1])}>{titles[k]}{sort===k?(dir===-1?'↓':'↑'):''}</button>)
  const docs=Object.values(data)
  return <section className="panel ev" aria-label="AI検証と織り込み">
   <header><FileSearch size={18}/><h2>AI導入と利益の検証</h2>

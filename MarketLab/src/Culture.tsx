@@ -2,13 +2,13 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import {ArrowDown,ArrowLeft,ArrowUp,BookOpen,ChartScatter,ChevronLeft,ChevronRight,Download,ExternalLink,FlaskConical,Lightbulb,MessagesSquare,Pin,PinOff,Search,X} from 'lucide-react'
 import {num, type Row} from './model'
 import {bucket,category,cellLabel,cultureText,emptyCulture,factorNames,fields,fieldLabel,level,signals,special,techModes,dreamModes,type Cell,type CultureData,type CultureRule,type CultureKey,type Rating,type TechMode,type DreamMode} from './cultureModel'
-import {Modal} from './Panels'
+import {Modal,type StockOrder} from './Panels'
 import './culture.css'
 
 type Props={
  data:CultureData,all:Row[],list:Row[],focus:Row,rule:CultureRule,change:(rule:CultureRule)=>void
  pick:(r:Row)=>void,close:()=>void,reset:()=>void,plot:(a:string,b:string)=>void,detail:(person:boolean)=>void
- fixed:string[],setFixed:(v:string[])=>void
+ fixed:string[],setFixed:(v:string[])=>void,ordering:StockOrder,setOrdering:(value:StockOrder)=>void
 }
 const sampleSource='https://www.kaggle.com/datasets/scrapifier/glassdoor-employee-reviews-top-us-employers'
 const archive='https://clickhouse.com/docs/getting-started/example-datasets/github'
@@ -195,22 +195,7 @@ function Measure({value,unit,color,note}:{value?:number|null,unit:string,color:s
  return <span className="ct-meter"><i style={{background:'linear-gradient(to right,'+color+' '+value+'%,#293b4a 0)'}}/><b style={{color}}>{format(value,unit)}</b>{note&&<small>{note}</small>}</span>
 }
 
-export default function Culture({data,all,list,focus,rule,change,pick,close,reset,plot,detail,fixed,setFixed}:Props){
- const {tech,dream}=rule
- const primary:CultureKey[]=[tech,dream,'ct_ceo']
- const extras=fields.filter(([k])=>!primary.includes(k))
- const custom=tech!=='ct_tech'||dream!=='ct_dream'
- const [extra,metricChange]=useState<CultureKey|undefined>(()=>extras.find(([k])=>rule.min[k])?.[0]??(rule.evidence==='both'?'ct_joint':undefined))
- const metric=extra&&!primary.includes(extra)?extra:dream==='ct_mission'?'ct_stay':tech==='ct_allocation'?'ct_floor':'ct_culture'
- const direct=tech==='ct_practice'&&dream==='ct_mission'
- const [sortKey,order]=useState<string>(rule.evidence==='both'?metric:tech),[asc,flip]=useState(false)
- const sort=[...primary,metric,'ticker','rd_intensity'].includes(sortKey)?sortKey:tech
- const [page,move]=useState(0),[help,explain]=useState(false),[matrix,setMatrix]=useState(false)
- const [y,setY]=useState(custom?'ct_dream':'ct_ceo')
- const tbody=useRef<HTMLDivElement>(null)
- const sectors=useMemo(()=>Array.from(new Set(all.map(r=>r.groups.sector))).sort(),[all])
- const pinned=useMemo(()=>fixed.map(id=>all.find(r=>r.id===id)!).filter(Boolean),[all,fixed])
- const ordered=useMemo(()=>{
+export function orderByCulture(list:Row[],sort:string,asc:boolean,{tech,dream}:CultureRule){
    const compare=(a:Row,b:Row)=>{
      const x=a.values[sort],z=b.values[sort]
      if(sort==='ticker')return (asc?1:-1)*a.ticker.localeCompare(b.ticker)
@@ -226,7 +211,25 @@ export default function Culture({data,all,list,focus,rule,change,pick,close,rese
      return (b.values.cap||0)-(a.values.cap||0)||a.ticker.localeCompare(b.ticker)
    }
    return [...list].sort(compare)
- },[list,sort,asc,tech,dream])
+}
+
+export default function Culture({data,all,list,focus,rule,change,pick,close,reset,plot,detail,fixed,setFixed,ordering,setOrdering}:Props){
+ const {tech,dream}=rule
+ const primary:CultureKey[]=[tech,dream,'ct_ceo']
+ const extras=fields.filter(([k])=>!primary.includes(k))
+ const custom=tech!=='ct_tech'||dream!=='ct_dream'
+ const [extra,metricChange]=useState<CultureKey|undefined>(()=>extras.find(([k])=>rule.min[k])?.[0]??(rule.evidence==='both'?'ct_joint':undefined))
+ const metric=extra&&!primary.includes(extra)?extra:dream==='ct_mission'?'ct_stay':tech==='ct_allocation'?'ct_floor':'ct_culture'
+ const direct=tech==='ct_practice'&&dream==='ct_mission'
+ const sort=ordering[0].startsWith('culture:')?ordering[0].slice(8):''
+ const asc=ordering[1]>0
+ const order=(key:string,up=false)=>setOrdering(['culture:'+key,up?1:-1])
+ const [page,move]=useState(0),[help,explain]=useState(false),[matrix,setMatrix]=useState(false)
+ const [y,setY]=useState(custom?'ct_dream':'ct_ceo')
+ const tbody=useRef<HTMLDivElement>(null)
+ const sectors=useMemo(()=>Array.from(new Set(all.map(r=>r.groups.sector))).sort(),[all])
+ const pinned=useMemo(()=>fixed.map(id=>all.find(r=>r.id===id)!).filter(Boolean),[all,fixed])
+ const ordered=list
  const counts=useMemo(()=>Object.fromEntries([...techModes,...dreamModes,'ct_ceo'].map(key=>[key,all.filter(r=>r.values[key]!=null).length])),[all])
  const pageSize=60
  const pages=Math.max(1,Math.ceil(ordered.length/pageSize))
@@ -234,9 +237,21 @@ export default function Culture({data,all,list,focus,rule,change,pick,close,rese
  const view=ordered.slice(visiblePage*pageSize,(visiblePage+1)*pageSize)
  const inside=list.includes(focus)
  const visible=!!list.length||pinned.includes(focus)
- useEffect(()=>{move(0)},[ordered])
- useEffect(()=>{if(tbody.current)tbody.current.scrollTop=0},[ordered,visiblePage])
- function sortBy(k:string){if(k===sort)flip(!asc);else{order(k);flip(k==='ticker')}}
+ useEffect(()=>{
+   const i=ordered.indexOf(focus)
+   if(i>=0)move(Math.floor(i/pageSize))
+ },[ordered,focus])
+ useEffect(()=>{
+   const el=tbody.current
+   if(!el)return
+   const row=el.querySelector<HTMLElement>('tr.selected:not(.ct-fixed)')
+   if(!row){el.scrollTop=0;return}
+   const top=el.getBoundingClientRect().top+(el.querySelector('thead')?.clientHeight??0)
+   const box=row.getBoundingClientRect()
+   if(box.top<top)el.scrollTop+=box.top-top
+   else if(box.bottom>el.getBoundingClientRect().bottom)el.scrollTop+=box.bottom-el.getBoundingClientRect().bottom
+ },[ordered,visiblePage,focus])
+ function sortBy(k:string){order(k,k===sort?!asc:k==='ticker')}
  const setMin=(k:CultureKey,s:string)=>change({...rule,cell:k===tech||k===dream?undefined:rule.cell,min:{...rule.min,[k]:s}})
  const add=(r:Row)=>setFixed(pinned.includes(r)?fixed.filter(id=>id!==r.id):[...fixed,r.id])
  const patch=(q:Partial<CultureRule>)=>change({...rule,...q})
@@ -253,7 +268,7 @@ export default function Culture({data,all,list,focus,rule,change,pick,close,rese
    patch({tech:t,dream:d,cell:undefined,multi:t==='ct_tech'&&rule.multi,
      evidence:validEvidence(rule.evidence,t,d)?rule.evidence:'',min})
    if(metric===t||metric===d||!min[metric])metricChange(undefined)
-   order(t!==tech?t:d);flip(false);setY('ct_dream')
+   order(t!==tech?t:d);setY('ct_dream')
  }
  const header=(k:string,label:string)=><th key={k} aria-sort={sort===k?(asc?'ascending':'descending'):'none'}>
    <button onClick={()=>sortBy(k)}>{label}{sort===k&&(asc?<ArrowUp/>:<ArrowDown/>)}</button></th>
@@ -303,7 +318,7 @@ export default function Culture({data,all,list,focus,rule,change,pick,close,rese
      <select aria-label="風土の根拠" value={rule.evidence} onChange={e=>{
        const evidence=e.target.value
        if(evidence==='both'){
-         metricChange('ct_joint');order('ct_joint');flip(false)
+         metricChange('ct_joint');order('ct_joint')
          patch({evidence,min:metric==='ct_joint'?rule.min:{...rule.min,[metric]:''}})
        }else patch({evidence})
      }}>
@@ -317,7 +332,7 @@ export default function Culture({data,all,list,focus,rule,change,pick,close,rese
      <strong>{num(list.length)} 銘柄</strong>
      {rule.cell?<button className="secondary" onClick={()=>patch({cell:undefined})}>{cellLabel(rule.cell)}<X size={12}/></button>:
        <button className="secondary" onClick={()=>setMatrix(true)}>分布表</button>}
-     <select aria-label="追加比較指標" value={metric} onChange={e=>{metricChange(e.target.value as CultureKey);if(sort===metric)order(e.target.value);patch({min:{...rule.min,[metric]:''}})}}>
+     <select aria-label="追加比較指標" value={metric} onChange={e=>{metricChange(e.target.value as CultureKey);if(sort===metric)order(e.target.value,asc);patch({min:{...rule.min,[metric]:''}})}}>
       {extras.map(([k,l,u])=><option key={k} value={k}>{l}（{u}）</option>)}</select>
      <input aria-label="追加指標の下限" type="number" step="any" min="0" placeholder="指定なし" value={rule.min[metric]||''} onChange={e=>setMin(metric,e.target.value)}/> 以上
      {metric==='ct_joint'&&<span>各50%で比較</span>}

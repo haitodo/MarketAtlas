@@ -152,20 +152,24 @@ function StaffComparison({company,group}:{company:FinanceRow|undefined,group:Ret
 }
 
 function annualCount(p:Profile|undefined){return new Map(p?.staff||[])}
-type CompanyProps=Basic&{comparison:Rule|null,universe:Row[],list:Row[],move:(r:Row)=>void,close:()=>void,tools?:ReactNode,people:string|null,setPeople:(name:string|null)=>void,choices:Row[]}
-export default function Company({r,p,fin,data,comparison,universe,list,move,close,tools,people,setPeople,choices}:CompanyProps){
- const db=r.market?data?.network?.h[r.ticker]:undefined
- const desc=description(r,p)
+export function useCompanyView(){
  const [period,setPeriod]=useState<Period>('y')
- const [display,layer]=useState<Display>(comparison?'overlay':'grid')
- const valuation=display==='multiples'
- const payouts=display==='payouts'
- const [range,setRange]=useState(comparison?-comparison.years:10)
- const [money,setMoney]=useState('auto')
+ const [display,layer]=useState<Display>('grid')
+ const [range,setRange]=useState(10)
  const [cash,setCash]=useState('margin')
  const [staffKey,setStaffKey]=useState('people')
- const [locked,pin]=useState<number|null>(null),[peek,point]=useState<number|null>(null)
  const [table,showTable]=useState(false)
+ return {period,setPeriod,display,layer,range,setRange,cash,setCash,staffKey,setStaffKey,table,showTable}
+}
+type CompanyProps=Basic&{settings:ReturnType<typeof useCompanyView>,comparison:Rule|null,universe:Row[],list:Row[],move:(r:Row)=>void,close:()=>void,tools?:ReactNode,people:string|null,setPeople:(name:string|null)=>void,choices:Row[]}
+export default function Company({r,p,fin,data,comparison,settings,universe,list,move,close,tools,people,setPeople,choices}:CompanyProps){
+ const db=r.market?data?.network?.h[r.ticker]:undefined
+ const desc=description(r,p)
+ const {period,setPeriod,display,layer,range,setRange,cash,setCash,staffKey,setStaffKey,table,showTable}=settings
+ const valuation=display==='multiples'
+ const payouts=display==='payouts'
+ const [money,setMoney]=useState('auto')
+ const [locked,pin]=useState<number|null>(null),[peek,point]=useState<number|null>(null)
  useEffect(()=>{pin(null);point(null);setMoney('auto')},[r.id])
  useEffect(()=>{
    if(comparison){

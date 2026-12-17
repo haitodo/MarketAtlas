@@ -111,7 +111,10 @@ export function DataNotes({d}:{d:Dataset}){
 }
 export function Guide({d,u}:{d:Dataset,u:Universe}){
  const seed=u.scope==='seed',finance=u.scope==='finance',pca=seed?d.pca:finance?d.finance?.pca:d.market.pca
- return <><h3>1　全体の分布を眺める</h3>
+ return <><h3>同じ一覧で企業を見比べる</h3>
+ <p>「絞り込み一覧」を押すと、今の条件と並び順を保ったまま銘柄を探せます。上部の銘柄コードや矢印、J（次）と K（前）で銘柄を切り替え、同じ企業の決算、逆DCF、企業風土を見比べられます。</p>
+ <p>「銘柄一覧」の検索は分析対象も絞り込みます。条件を外すには上部の × を押します。「保存銘柄」から分析を開くと、対象はその保存一覧に切り替わります。</p>
+ <h3>1　全体の分布を眺める</h3>
  <p>「米国上場株」「SBI掲載」「全米財務」「旧調査」を切り替えます。面積図では時価総額が面積、騰落率が色です。市況の株価と騰落率は上部の期間に連動します。財務指標の日足は固定です。旧調査ではグループ別の色を使います。面積が小さな銘柄は検索や表から選べます。</p>
  {d.finance&&<p>「全米財務」では上場候補全体を対象に、「指標セット」で散布図、平行座標、分布、一覧を一度に変更できます。X・Yや分布の指標名を押すと軸を個別に検索できます。欠損は空欄とし、両軸の数値がそろう銘柄だけを散布図に載せます。「旧調査」は仮説を含む100社の記録です。</p>}
  <h3>2　複数の図で同じ銘柄群を絞り込む</h3>
@@ -239,24 +242,20 @@ export function orderedStocks(rows:Row[],[k,dir]:StockOrder){
    return m==null?n==null?0:1:n==null?-1:m>n?dir:m<n?-dir:0
  })
 }
-export function StockTable({rows,u,active,pick,axes,expand,edit,sort,setSort,follow}:{rows:Row[],u:Universe,active:string,pick:(r:Row)=>void,axes:Axis[],expand:boolean,edit:()=>void,sort:StockOrder,setSort:(s:StockOrder)=>void,follow:boolean}){
+export function StockTable({rows:items,u,active,pick,axes,expand,edit,sort,setSort,follow,query:q,setQuery:Q}:{rows:Row[],query:string,setQuery:(s:string)=>void,u:Universe,active:string,pick:(r:Row)=>void,axes:Axis[],expand:boolean,edit:()=>void,sort:StockOrder,setSort:(s:StockOrder)=>void,follow:boolean}){
  const [page,P]=useState(0),size=expand?(follow?80:40):(follow?20:15)
- const [q,Q]=useState('')
  const [k,dir]=sort
- const items=useMemo(()=>q?rows.filter(r=>r.search.includes(q.toLowerCase().trim().normalize('NFKC'))):rows,[rows,q])
  const max=Math.max(0,Math.ceil(items.length/size)-1),p=Math.min(page,max)
  const wrap=useRef<HTMLDivElement>(null)
- useEffect(()=>{P(0)},[rows,size])
  useEffect(()=>{
-   if(!follow)return
    const index=items.findIndex(r=>r.id===active)
-   if(index>=0)P(Math.floor(index/size))
- },[active,follow])
+   P(index<0?0:Math.floor(index/size))
+ },[items,active,size])
  useEffect(()=>{
    const el=wrap.current
    if(!el)return
    const tr=el.querySelector<HTMLElement>('tr.selected')
-   if(!follow||!tr){el.scrollTop=0;return}
+   if(!tr){el.scrollTop=0;return}
    const b=el.getBoundingClientRect(),row=tr.getBoundingClientRect()
    const top=b.top+(el.querySelector('thead')?.offsetHeight??0)
    if(row.top<top)el.scrollTop+=row.top-top

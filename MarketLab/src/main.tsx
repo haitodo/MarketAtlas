@@ -13,26 +13,28 @@ import {customPCA} from './CustomPCA'
 import './style.css'
 import './finance.css'
 import Network from './Network'
-import Evidence,{initialReview,reviewMatch,type ReviewRule} from './Evidence'
+import Evidence,{compareReviews,type ReviewOrder,initialReview,reviewMatch,type ReviewRule} from './Evidence'
 import {FileSearch,ScanSearch} from 'lucide-react'
-import Benefits,{initialBenefits,benefitMatch,type BenefitRule} from './Benefits'
-import Company, {CompanyBrief} from './Company'
+import Benefits,{compareBenefits,type BenefitOrder,initialBenefits,benefitMatch,type BenefitRule} from './Benefits'
+import Company, {CompanyBrief,useCompanyView} from './Company'
 import {leadershipFilters} from './Leadership'
 import {Building2,UsersRound,ContactRound} from 'lucide-react'
-import Productivity,{screen,ruleText,productivityKeys,initialRule,type Rule} from './Productivity'
-import {Box} from 'lucide-react'
+import Productivity,{screen,sortedHits,type StaffOrder,ruleText,productivityKeys,initialRule,type Rule} from './Productivity'
+import {Box,Columns2,PanelLeft,PanelRight,Rows2,Square} from 'lucide-react'
 import {CompanyFilters,FullScreenButton,PanelDivider,useWideScreen} from './Workspace'
 import SpatialPlot,{type SpatialFilter} from './SpatialPlot'
-import Culture from './Culture'
+import Culture,{orderByCulture} from './Culture'
 import {category,cultureMatch,cultureText,emptyCulture,type CultureRule} from './cultureModel'
 import {Calculator,Orbit,SlidersVertical} from 'lucide-react'
 import PeerLab,{type PeerSettings} from './PeerLab'
-import ReverseDcf from './ReverseDcf'
+import ReverseDcf,{type DcfDraft} from './ReverseDcf'
 import {hasDcfBasis} from './dcf'
-import GrowthLab from './GrowthLab'
-import AiOutlook from './AiOutlook'
+import GrowthLab,{useGrowthEntries} from './GrowthLab'
+import AiOutlook,{useOutlook} from './AiOutlook'
+import {initialFilters,matches} from './outlookModel'
+import StockNavigator,{adjacent,searchRows,TickerStrip} from './StockNavigator'
 import {ListOrdered} from 'lucide-react'
-import {standardTerms,standardView,type Launch} from './growthModel'
+import {filterList,standardTerms,standardView,type Launch} from './growthModel'
 import {useSales} from './SalesSources'
 import './workspace.css'
 const names:{[s in Scope]:string}={market:'米国上場株',sbi:'SBI掲載',finance:'全米財務',seed:'旧調査'}
@@ -84,7 +86,7 @@ function App({d:source}:{d:Dataset}){
   {(seed||finance)&&<div className="source-stamp">{seed?'旧調査の価格基準日':'財務データ基準日'}　{stamp?.slice(0,10)||'不明'}</div>}
   {!seed&&controls}
  </div>
- <Desk key={scope} wide={wide} d={d} u={u} universes={universes} transfer={transfer} tab={tab} changeTab={T} changeScope={pickScope} remember={remember} target={target} requested={requested} modal={M}/>
+ <Desk key={finance?'market':scope} wide={wide} d={d} u={u} universes={universes} transfer={transfer} tab={tab} changeTab={T} changeScope={pickScope} remember={remember} target={target} requested={requested} modal={M}/>
  <footer><span>Market Atlas　/　個人研究用</span><span>記号照合は暫定 · 新規買付可否は未判定 · 外部配布不可</span></footer>
  </main>
  {modal&&<Modal title={modal==='info'?'データ情報と指標辞書':'市場探索の使い方'} close={()=>M(null)}>{modal==='info'?<DataNotes d={d}/>:<Guide d={d} u={u}/>}</Modal>}
@@ -100,6 +102,8 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [groups,GS]=useState<string[]>([])
  const [subset,keep]=useState(transfer)
  const [query,Q]=useState('')
+ const [tableQuery,searchTable]=useState('')
+ const [savedQuery,searchSaved]=useState('')
  const [brushes,B]=useState<Brush>({})
  const [pinsOnly,PO]=useState(false)
  const [core,CO]=useState(false)
@@ -130,7 +134,12 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [hover,V]=useState<string|null>(null)
  const all=u.rows
  const initial=all.find(r=>(target?r.id===target:r.ticker===(seed?'ISRG':'AAPL'))&&(!subset||subset.ids.has(r.id)))||all.find(r=>subset?.ids.has(r.id))||all[0]
- const [active,A]=useState(initial.id)
+ const [marketActive,selectMarket]=useState(initial.id)
+ const [savedActive,selectSaved]=useState('')
+ const active=tab==='saved'?savedActive:marketActive
+ const preferred=useRef('')
+ const chooseMarket=useCallback((id:string)=>{preferred.current=id;selectMarket(id)},[])
+ const A=tab==='saved'?selectSaved:chooseMarket
  const barRef=useRef<HTMLDivElement>(null)
  const asideRef=useRef<HTMLDivElement>(null)
  const saved=useSaved(s=>s.ids)
@@ -148,15 +157,23 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    (finance||u.scope==='market')&&location.hash==='#ai-outlook'?'outlook':null)
  const [growthView,setGrowthView]=useState(standardView)
  const [growthTerms,setGrowthTerms]=useState(standardTerms)
+ const drafts=useRef(new Map<string,DcfDraft>())
  const [launch,sendScenario]=useState<Launch|null>(null)
- const [growthSet,limitGrowth]=useState<Set<string>|null>(null)
+ const [growthFilter,limitGrowth]=useState(false)
+ const [outlookFilter,setOutlookFilter]=useState(initialFilters)
+ const [outlookOnly,limitOutlook]=useState(lab==='outlook')
  const salesSource=useSales(d.finance?.estimates)
  const peerSettings=useRef<PeerSettings|null>(null)
  const [peerSet,setPeerSet]=useState<{ids:Set<string>,ticker:string}|null>(null)
  const labActive=lab!==null&&tab==='analysis'
  const [fixed,setFixed]=useState<string[]>([])
  const cultureActive=cultureOpen&&tab==='analysis'&&!!culture
+ useEffect(()=>{
+   if(!wide&&(labActive||cultureActive))window.scrollTo(0,0)
+ },[lab,labActive,cultureActive,wide])
  const cultureFilter=cultureText(cultureRule)
+ const outlookActive=labActive&&lab==='outlook'
+ const growthActive=labActive&&lab==='growth'
  const [netSet,setNet]=useState<Set<string>|null>(null)
  const [coverage,setCoverage]=useState(0)
  const [dcfOnly,setDcfOnly]=useState(false)
@@ -176,6 +193,9 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  },[d,finance,u.scope])
  const [rule,filterStaff]=useState<Rule|null>(null)
  const [editor,showEditor]=useState(false)
+ const [staffOrder,sortStaff]=useState<StaffOrder>('cap')
+ const [benefitOrder,sortBenefit]=useState<BenefitOrder>('kind')
+ const [reviewOrder,sortReview]=useState<ReviewOrder>(['impact',-1])
  const [comparison,compare]=useState<Rule|null>(null)
  const reviews=(finance||u.scope==='market')?d.finance?.reviews:undefined
  const benefits=reviews?d.finance?.benefits:undefined
@@ -197,7 +217,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const clearReview=()=>{reviewFilter(null);reveal(false);V(null)}
  const graph=d.finance?.network
  const shown=tab==='saved'
- const focus=(shown?pinRows.find(r=>r.id===active)||pinRows[0]:u.lookup.get(active))||initial
+ const focus=(shown?pinRows.find(r=>r.id===active)||pinRows.find(r=>r.id===marketActive)||pinRows[0]:u.lookup.get(active))||initial
  const focusFinance=useMemo(()=>focus.market?universes.finance.rows.find(x=>x.market===focus.market)?.finance:undefined,[universes,focus.market])
  const profile={r:focus,p:focusFinance?d.finance?.profiles?.[focus.ticker]:undefined,fin:focusFinance,data:d.finance}
  const expandProfile=(person:string|null=null)=>{
@@ -205,7 +225,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    showCulture(false)
    setPeople(person);showProfile(true);SA(false);V(null);window.scrollTo(0,0)
    if(asideRef.current)asideRef.current.scrollTop=0
-   if(person!==null&&!wide)requestAnimationFrame(()=>document.querySelector('.cp.panel')?.scrollIntoView({block:'nearest'}))
+   if(!wide)requestAnimationFrame(()=>document.querySelector('.cp.panel')?.scrollIntoView({block:'start'}))
  }
  useEffect(()=>{remember(focus)},[focus,remember])
  const grouping=useMemo(()=>{
@@ -218,7 +238,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const toggleGroup=(g:Group)=>{GS([]);G(g);if(barRef.current)barRef.current.scrollTop=0}
  const normalQuery=query.normalize('NFKC').toLowerCase().trim()
  const pool=useMemo(()=>shown?pinRows:all.filter(r=>
-    !omitted.has(r.id)&&(!peerSet||peerSet.ids.has(r.id))&&(!growthSet||growthSet.has(r.id))&&cuts.every(c=>c.ids.has(r.id)!==c.exclude)&&
+    !omitted.has(r.id)&&(!peerSet||peerSet.ids.has(r.id))&&cuts.every(c=>c.ids.has(r.id)!==c.exclude)&&
     (!culture||!cultureFilter||cultureMatch(r,culture.rows[r.ticker],cultureRule))&&
     (!benefit||benefitMatch(benefits?.[r.ticker],benefit))&&
     (!review||reviewMatch(reviews?.[r.ticker],review))&&
@@ -228,17 +248,57 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     (!subset||subset.ids.has(r.id))&&(!netSet||netSet.has(r.ticker))&&
     (!region||region.ids.has(r.id))&&(!groups.length||groups.includes(r.groups[group]))&&(!pinsOnly||saved.has(r.id))&&(!core||r.market?.kind==='普通株等')&&(!idx||r.market?.sp500)&&
     (!normalQuery||r.search.includes(normalQuery)||r.sbi?.description?.toLowerCase().includes(normalQuery))&&within(r,brushes)
- ),[all,shown,pinRows,groups,group,brushes,normalQuery,pinsOnly,core,idx,saved,region,subset,netSet,peerSet,growthSet,coverage,coverageByTicker,dcfOnly,dcfReady,leadFilter,review,reviews,benefit,benefits,omitted,cuts,culture,cultureRule,cultureFilter])
+ ),[all,shown,pinRows,groups,group,brushes,normalQuery,pinsOnly,core,idx,saved,region,subset,netSet,peerSet,coverage,coverageByTicker,dcfOnly,dcfReady,leadFilter,review,reviews,benefit,benefits,omitted,cuts,culture,cultureRule,cultureFilter])
  const result=useMemo(()=>!shown&&rule&&d.finance?screen(pool,d.finance,rule):null,[pool,rule,d.finance,shown])
- const list=useMemo(()=>result?result.hits.map(x=>x.r):pool,[pool,result])
+ const tableSearch=shown?savedQuery:tableQuery
+ const base=useMemo(()=>searchRows(result?result.hits.map(x=>x.r):pool,tableSearch),[pool,result,tableSearch])
+ // Each screen sees the other filters, never its own previous result.
+ const entries=useGrowthEntries(universes.finance.rows,growthActive||growthFilter?d.finance:undefined,growthView,growthTerms,salesSource)
+ const growthSet=useMemo(()=>growthFilter&&!shown?new Set(filterList(entries,growthView).sorted.map(e=>e.id)):null,[growthFilter,shown,entries,growthView])
+ const eligible=useMemo(()=>new Set(base.filter(r=>!growthSet||growthSet.has(r.id)).map(r=>r.id)),[base,growthSet])
+ const outlook=useOutlook(universes.finance.rows,outlookOnly&&!shown?d.finance:undefined,eligible,outlookFilter)
+ const growthInput=useMemo(()=>{
+   if(!growthActive)return new Set<string>()
+   const ids=new Set(base.map(r=>r.id))
+   return !outlookOnly?ids:new Set(outlook.ranked.filter(c=>ids.has(c.row.id)&&matches(c,outlookFilter)).map(c=>c.row.id))
+ },[growthActive,base,outlookOnly,outlook.ranked,outlookFilter])
+ const list=useMemo(()=>outlookOnly&&!shown?outlook.list.map(c=>u.lookup.get(c.row.id)!):
+   growthSet?base.filter(r=>growthSet.has(r.id)):base,[outlookOnly,shown,outlook.list,u,growthSet,base])
  const selected=useMemo(()=>new Set(list.map(r=>r.id)),[list])
- const [order,setOrder]=useState<StockOrder>([seed?'market_cap_usd_m':'cap',-1])
- const ordered=useMemo(()=>orderedStocks(list,order),[list,order])
- // When narrowing the pool follow the first surviving stock. A manual pick
- // outside it is still possible until the next filter change.
+ const matchingStaff=useMemo(()=>result?{...result,hits:result.hits.filter(h=>selected.has(h.r.id))}:null,[result,selected])
+ const defaultSort:StockOrder=[seed?'market_cap_usd_m':'cap',-1]
+ const [marketOrder,sortMarket]=useState<StockOrder>(transfer?['source',1]:defaultSort)
+ const [savedOrder,sortSaved]=useState<StockOrder>(defaultSort)
+ const order=shown?savedOrder:marketOrder
+ const setOrder=shown?sortSaved:sortMarket
+ const ordered=useMemo(()=>{
+   const [key,dir]=order
+   if(key.startsWith('culture:'))return orderByCulture(list,key.slice(8),dir>0,cultureRule)
+   if(key==='benefit'&&benefit&&benefits)return [...list].sort((a,b)=>compareBenefits(benefits[a.ticker],benefits[b.ticker],benefitOrder))
+   if(key==='review'&&review&&reviews)return [...list].sort((a,b)=>compareReviews(reviews[a.ticker],reviews[b.ticker],...reviewOrder))
+   if(key==='staff'&&matchingStaff)return sortedHits(matchingStaff.hits,staffOrder).map(x=>x.r)
+   if(key==='source'){
+     const ids=growthSet??peerSet?.ids??subset?.ids
+     if(ids&&!shown)return Array.from(ids).filter(id=>selected.has(id)).map(id=>u.lookup.get(id)!)
+   }
+   if(['outlook','source','review','benefit','staff'].includes(key))return outlookOnly&&!shown?list:orderedStocks(list,defaultSort)
+   return orderedStocks(list,order)
+ },[order,list,cultureRule,growthSet,peerSet,subset,shown,selected,u,outlookOnly,matchingStaff,staffOrder,benefit,benefits,benefitOrder,review,reviews,reviewOrder])
+ // Keep the last explicit choice through temporary exclusions. A global
+ // lookup outside the list remains possible until the filters change.
+ const savedFallback=shown?marketActive:''
  useEffect(()=>{
-   if((wide||cultureActive)&&!shown&&!labActive&&ordered.length)A(id=>selected.has(id)?id:ordered[0].id)
- },[ordered,selected,wide,shown,cultureActive,labActive])
+   if(!ordered.length)return
+   if(shown)selectSaved(id=>selected.has(id)?id:selected.has(savedFallback)?savedFallback:ordered[0].id)
+   else {
+     const choice=preferred.current
+     selectMarket(id=>selected.has(choice)?choice:selected.has(id)?id:ordered[0].id)
+   }
+ },[ordered,selected,shown,savedFallback])
+ const navigate=useCallback((r:Row)=>{
+   A(r.id);V(null);SA(false)
+   if(asideRef.current)asideRef.current.scrollTop=0
+ },[A])
  const excludeFocus=()=>{
    const i=ordered.indexOf(focus)
    if(i<0)return
@@ -250,20 +310,18 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    if(last){A(last.id);omit(old=>old.slice(0,-1))}
  }
  useEffect(()=>{
-   if(!wide||!profileOpen||zoom||!ordered.length||cultureActive||labActive)return
+   if(zoom||!ordered.length)return
    function cycle(e:KeyboardEvent){
-     if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||
+     if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||document.querySelector('dialog[open]')||
         (e.target as HTMLElement).closest('input,select,textarea,dialog,[contenteditable]'))return
      if(e.key!=='j'&&e.key!=='k')return
-     const i=ordered.indexOf(focus)
-     A(ordered[i<0?0:(i+ordered.length+(e.key==='j'?1:-1))%ordered.length].id)
-     V(null)
+     navigate(adjacent(ordered,focus,e.key==='j'?1:-1))
    }
    window.addEventListener('keydown',cycle)
    return ()=>window.removeEventListener('keydown',cycle)
- },[wide,profileOpen,zoom,ordered,focus,cultureActive,labActive])
+ },[zoom,ordered,focus,navigate])
  const clearRule=()=>{filterStaff(null);showEditor(false);V(null)}
- const toggleRule=()=>{if(!rule)filterStaff(initialRule);showEditor(!editor)}
+ const toggleRule=()=>{if(!rule)filterStaff(initialRule);if(!editor)sortMarket(['staff',1]);showEditor(!editor)}
  const openComparison=(r:Row)=>{
    A(r.id);SA(false);V(null);compare({...rule!});setPeople(null);showProfile(true)
    requestAnimationFrame(()=>document.querySelector('.cp.panel')?.scrollIntoView({block:'nearest'}))
@@ -273,23 +331,30 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
   for(const r of list){const g=r.groups[group];m.set(g,(m.get(g)??0)+1)}
   return m
  },[list,group])
- const isFiltered=dcfOnly||!!growthSet||!!peerSet||!!cultureFilter||!!excluded.length||!!cuts.length||groups.length>0||!!query||pinsOnly||core||idx||!!Object.keys(brushes).length||!!region||!!subset||!!netSet||!!rule||!!coverage||!!leadFilter||!!review||!!benefit
+ const isFiltered=outlookOnly||!!tableQuery||dcfOnly||!!growthSet||!!peerSet||!!cultureFilter||!!excluded.length||!!cuts.length||groups.length>0||!!query||pinsOnly||core||idx||!!Object.keys(brushes).length||!!region||!!subset||!!netSet||!!rule||!!coverage||!!leadFilter||!!review||!!benefit
  const transfers=useMemo(()=>{
-   if(!isFiltered||!list.length||shown)return []
+   if(!isFiltered||!ordered.length||shown)return []
    return (Object.keys(universes) as Scope[]).filter(s=>s!==u.scope&&universes[s].rows.length>0).map(scope=>{
-     const matched=new Set(list.map(r=>recordOf(r,scope)).filter(x=>!!x))
-     const ids=new Set(universes[scope].rows.filter(r=>{
-       const entry=recordOf(r,scope)
-       return !!entry&&matched.has(entry)
-     }).map(r=>r.id))
+     const target=universes[scope]
+     const byRecord=new Map(target.rows.map(r=>[recordOf(r,scope),r.id]))
+     const ids=new Set<string>()
+     for(const row of ordered){
+       const record=recordOf(row,scope)
+       const id=record&&byRecord.get(record)
+       if(id)ids.add(id)
+     }
      return {scope,ids}
    })
- },[isFiltered,list,shown,universes,u])
- const reset=useCallback(()=>{GS([]);Q('');B({});PO(false);CO(false);I(false);V(null);mark(null);setCuts([]);omit([]);keep(null);setNet(null);setPeerSet(null);limitGrowth(null);setCoverage(0);setDcfOnly(false);setLeadFilter(0);setBenefit(null);showBenefit(false);reviewFilter(null);reveal(false);filterStaff(null);showEditor(false);setCultureRule(emptyCulture)},[])
+ },[isFiltered,ordered,shown,universes,u])
+ const reset=()=>{
+   searchTable('');setOutlookFilter(initialFilters);limitOutlook(outlookActive);sortMarket(outlookActive?['outlook',1]:defaultSort)
+   setGrowthView(standardView);limitGrowth(false)
+   GS([]);Q('');B({});PO(false);CO(false);I(false);V(null);mark(null);setCuts([]);omit([]);keep(null);setNet(null);setPeerSet(null);setCoverage(0);setDcfOnly(false);setLeadFilter(0);setBenefit(null);showBenefit(false);reviewFilter(null);reveal(false);filterStaff(null);showEditor(false);setCultureRule(emptyCulture)
+ }
  const pick=useCallback((r:Row)=>{
    A(r.id);V(null);SA(!profileOpen)
    if(asideRef.current)asideRef.current.scrollTop=0
- },[profileOpen])
+ },[profileOpen,A])
  const byID=useCallback((id:string)=>{const row=u.lookup.get(id);if(row)pick(row)},[u,pick])
  useEffect(()=>{
    if(requested&&u.lookup.has(requested.row.id)){
@@ -304,7 +369,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const spatial=chart==='space'
  const spatialAxes=useMemo(()=>(spaceKeys??['projection_x','projection_y','projection_z']).map(k=>u.map.get(k)!),[spaceKeys,u])
  const spatialRows=spaceKeys?all:adjusted?.rows??all
- const [xBase,yBase]=(chart==='pca'?['projection_x','projection_y']:xy).map(k=>u.map.get(k)!)
+ const [xBase,yBase]=(chart==='pca'?['projection_x','projection_y']:xy).map((k,i)=>u.map.get(k)??u.map.get(u.defaults[i])!)
  const [x0,y]=useMemo(()=>{
    if(!adjusted||chart!=='pca')return [xBase,yBase]
    const bx=Math.ceil(Math.max(...adjusted.rows.map(r=>Math.hypot(r.values.projection_x||0,r.values.projection_z||0)))*2)/2
@@ -334,16 +399,21 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const theta=angle*Math.PI/180
  const variance=pca?100*(pca.variance[1]+pca.variance[0]*Math.cos(theta)**2+pca.variance[2]*Math.sin(theta)**2):0
  const setChart=(c:Chart)=>{C(c);V(null);if(c==='map')L(false)}
+ const distributionFor=(keys:string[])=>keys[0]==='employees'?'employees':keys[2]??keys[0]
+ const presetName=chart==='scatter'?u.presets.find(({keys})=>
+   keys.length===axes.length&&keys.every((k,i)=>k===axes[i])&&xy.every((k,i)=>k===keys[i])&&hist===distributionFor(keys)
+ )?.name:undefined
  const selectPreset=(name:string)=>{
    const p=u.presets.find(x=>x.name===name)
    if(!p)return
    openLab(null)
    showCulture(false)
-   editAxes(p.keys);XY(p.keys.slice(0,2));H(p.keys[2]??p.keys[0]);setChart('scatter')
+   editAxes(p.keys);XY(p.keys.slice(0,2));H(distributionFor(p.keys));setChart('scatter')
+   if(tab==='analysis')requestAnimationFrame(()=>document.querySelector('.analysis-area')?.scrollIntoView({block:'start'}))
  }
  const applyProductivity=(options:Rule)=>{
    const keys=productivityKeys(options)
-   editAxes([...keys,finance?'peer_gap':'cap'].filter(k=>u.map.has(k)))
+   editAxes([...keys,'employees',finance?'peer_gap':'cap'].filter(k=>u.map.has(k)))
    XY(keys.slice(0,2));H(keys[2]);setChart('scatter');changeTab('analysis')
    requestAnimationFrame(()=>document.querySelector('.main-chart')?.scrollIntoView({block:'nearest'}))
  }
@@ -369,7 +439,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    editAxes(keys);XY(keys.slice(0,2));H('ai_gap');setChart('scatter');changeTab('analysis')
    requestAnimationFrame(()=>document.querySelector('.main-chart')?.scrollIntoView({block:'start'}))
  }
- const allowRank=finance||x.group===category||y.group===category||x.group==='AI恩恵・全米'||y.group==='AI恩恵・全米'||x.group==='AI検証75'||y.group==='AI検証75'||x.group==='従業員と業績'||y.group==='従業員と業績'
+ const allowRank=finance||[x,y].some(a=>a.key==='employees'||a.group===category||a.group==='AI恩恵・全米'||a.group==='AI検証75'||a.group==='従業員と業績')
  const rankButton=<button className={'secondary rank-plot '+(rankPlot?'active':'')} aria-pressed={rankPlot} onClick={()=>plotRank(!rankPlot)} title="順位で点を配置。目盛と範囲選択は元の単位です">順位配置</button>
  const market=chart==='map'
  const scale=seed?0:d.market.meta.scale
@@ -379,44 +449,84 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const barFocus=desc.groups[group]
  const modeLabel=spatial?(spaceKeys?'3軸比較':'3D 主成分'):chart==='pca'?(seed||finance?'財務構造':'市場構造'):chart==='map'?'市場マップ':finance?'財務比較':'銘柄分布'
  const max=barData[0]?.[1]||1
- const company=profileOpen&&(!shown||pinRows.length>0)&&<Company {...profile} comparison={comparison} universe={universes.finance.rows} list={wide?ordered:list} move={r=>{A(r.id);V(null);SA(false)}} close={()=>{showProfile(false);compare(null);setPeople(null)}}
-   people={people} setPeople={setPeople} choices={shown?pinRows:all}
+ const companyView=useCompanyView()
+ const company=profileOpen&&ordered.length>0&&<Company {...profile} settings={companyView} comparison={comparison} universe={universes.finance.rows} list={ordered} move={navigate} close={()=>{showProfile(false);compare(null);setPeople(null)}}
+   people={people} setPeople={setPeople} choices={ordered}
    tools={wide&&!shown&&<CompanyFilters r={focus} u={u} group={group} onlyGroup={()=>GS([focus.groups[group]])} inside={selected.has(focus.id)}
      exclude={excludeFocus} undo={undoExclusion} last={excluded.at(-1)?.ticker} period={focusFinance?.end} brushes={brushes} brush={brush}/>}/>
  const extraPanels=<>
  {!shown&&benefits&&benefit&&benefitOpen&&<Benefits data={benefits} list={list} focus={focus.ticker} rule={benefit}
-    change={setBenefit} reset={r=>{reset();setBenefit(r);showBenefit(true)}} hover={V}
+    order={benefitOrder} reorder={next=>{sortBenefit(next);sortMarket(['benefit',1])}}
+    change={setBenefit} reset={r=>{reset();setBenefit(r);showBenefit(true);sortMarket(['benefit',1])}} hover={V}
     pick={r=>{A(r.id);V(null);SA(false)}} plot={benefitPlot} collapse={()=>{showBenefit(false);V(null)}} close={endBenefits}
     detail={r=>{A(r.id);V(null);SA(false);compare(null);setPeople(null);showProfile(true)
      requestAnimationFrame(()=>document.querySelector('.cp.panel')?.scrollIntoView({block:'start'}))}}
     network={graph?r=>{A(r.id);V(null);SA(false);openNet(true);changeTab('analysis')
      requestAnimationFrame(()=>document.querySelector('.panel.ng')?.scrollIntoView({block:'start'}))}:undefined}/>}
  {!shown&&reviews&&review&&reviewOpen&&<Evidence data={reviews} list={list} focus={focus.ticker} hover={V} rule={review}
-    change={reviewFilter} reset={()=>{reset();reviewFilter(initialReview);reveal(true)}}
+    ordering={reviewOrder} reorder={next=>{sortReview(next);sortMarket(['review',1])}}
+    change={reviewFilter} reset={()=>{reset();reviewFilter(initialReview);reveal(true);sortMarket(['review',1])}}
     pick={r=>{A(r.id);V(null);SA(false)}} apply={reviewAxes} collapse={()=>{reveal(false);V(null)}} close={clearReview}
     detail={r=>{A(r.id);SA(false);V(null);compare({...initialRule,staff:'down',profit:'both',min:10});setPeople(null);showProfile(true)
         requestAnimationFrame(()=>document.querySelector('.cp.panel')?.scrollIntoView({block:'start'}))}}
     network={graph?r=>{A(r.id);SA(false);V(null);openNet(true);changeTab('analysis')
         requestAnimationFrame(()=>document.querySelector('.panel.ng')?.scrollIntoView({block:'start'}))}:undefined}/>}
- {editor&&rule&&result&&<Productivity result={result} total={pool.length} rule={rule} setRule={updateRule}
-    focus={hover||focus.id} pick={openComparison} hover={V} applyAxes={()=>applyProductivity(rule)}
+ {editor&&rule&&matchingStaff&&<Productivity sort={staffOrder} order={next=>{sortStaff(next);sortMarket(['staff',1])}} result={matchingStaff} total={pool.length} rule={rule} setRule={updateRule}
+    active={focus.id} focus={hover||focus.id} pick={openComparison} hover={V} applyAxes={()=>applyProductivity(rule)}
     collapse={()=>{showEditor(false);V(null)}} clear={clearRule}/>}
  {!wide&&company}
  {netOpen&&graph&&tab==='analysis'&&<Network data={graph} finance={d.finance!} all={all} selected={selected} focus={focus.ticker} pick={r=>{A(r.id);V(null);SA(false)}} hover={V} filtered={!!netSet} filter={setNet} preset={finance?()=>selectPreset('利益と織り込み'):undefined} close={()=>openNet(false)}/>}
  </>
+ // The two US scopes share IDs and filters, but their chart axes differ.
+ const [chartScope,setChartScope]=useState(u.scope)
+ if(chartScope!==u.scope){
+   setChartScope(u.scope)
+   C(finance?'scatter':'map');AS(u.defaults);XY(u.defaults.slice(0,2));H(finance?'fcf_yield_pct':'change')
+   setSpaceKeys(null);projection(false);turn(0);Z(false);V(null);AO(false)
+   openLab(null);showCulture(false)
+   if(Object.keys(brushes).some(k=>!u.map.has(k))){
+     const matches=universes[chartScope].rows.filter(r=>(!subset||subset.ids.has(r.id))&&within(r,brushes))
+     keep({from:chartScope,ids:new Set(matches.map(r=>r.id))});B({})
+   }
+ }
  const pcaControls=<><button className="text-action" onClick={()=>finance?explanation(true):modal('guide')}>軸の説明</button>{finance&&<button className={'secondary project-choice '+(adjusted?'active':'')} aria-pressed={!!adjusted} onClick={()=>reproject(!project)}>{project?'標準に戻す':'比較軸で再計算'}</button>}{computed&&'error' in computed&&<small className="warn" role="status">{computed.error} 標準の投影を表示中です。</small>}</>
+ const globalView=labActive||cultureActive
+ const navigator=<StockNavigator rows={ordered} focus={focus} pick={navigate} dcf={dcfReady} filtered={shown||isFiltered}/>
+ const tickerStrip=<TickerStrip rows={ordered} focus={focus} pick={navigate}/>
+ const noResults=<section className="panel empty-library" role="status"><ListFilter size={26}/><h2>条件に一致する銘柄がありません</h2>
+   <p>上の条件を外すか、検索語を変更してください。</p>
+   <button className="secondary" onClick={shown?()=>searchSaved(''):reset}>{shown?'保存銘柄の検索を解除':'絞り込みをすべて解除'}</button>
+ </section>
+ const analyzeSaved=()=>{
+   reset();PO(true);searchTable(savedQuery);sortMarket(savedOrder);chooseMarket(focus.id)
+   changeTab('analysis');SA(false);V(null);Z(false)
+ }
+ const hasLabs=(u.scope==='market'||finance)&&!!d.finance?.network
+ const returnToPanels=()=>{showCulture(false);openLab(null)}
+ const openLeft=(selector:string)=>{
+   returnToPanels()
+   SA(false)
+   requestAnimationFrame(()=>document.querySelector(selector)?.scrollIntoView({block:'start'}))
+ }
  return <div className="desk">
- {tab!=='saved'&&<div className="summary">
+ {tab!=='saved'&&<div className="summary screen-tools">
    <div className="inline"><span className="summary-counter"><strong>{num(selected.size)}</strong> / {num(all.length)} 銘柄</span>
-    <div className="thin-track"><i style={{width:(selected.size/all.length*100)+'%'}}/></div>
-    <span className="hint">{seed?'選定済み10テーマ · 財務32指標':finance?'全米財務 '+u.financeAxes.length+' 指標 · 欠損を含む':u.scope==='sbi'?'普通株式・ADR等 · 掲載行単位':'ETF等を除く米国上場株の候補'}</span></div>
-   <div className="toolbar" onClickCapture={e=>{if((e.target as HTMLElement).closest('.company-toggle,.leadership-toggle,.pr-toggle,.ab-open,.ev-open,.graph-toggle')){showCulture(false);openLab(null)}}}>
-    {(u.scope==='market'||finance)&&d.finance?.network&&([
+    {navigator}
+    <button aria-expanded={filtersOpen} className={'secondary '+(filtersOpen?'active':'')} onClick={()=>FO(!filtersOpen)}><ListFilter size={15}/>絞り込み</button>
+    <button className="clear" onClick={reset} disabled={!isFiltered}><RotateCcw size={13}/>リセット</button>
+   </div>
+   {(hasLabs||culture)&&<div className="toolbar view-group whole" role="group" aria-label="画面全体の切り替え">
+    <span className="target-label"><Square/>画面全体</span>
+    <button className="secondary" aria-pressed={!globalView} onClick={returnToPanels}>{wide?<Columns2/>:<Rows2/>}{wide?'分割表示':'通常表示'}</button>
+    {globalView&&<button className="secondary company-link" disabled={!ordered.length} onClick={()=>{compare(null);expandProfile()}}><Building2/>企業・決算</button>}
+    {hasLabs&&([
       ['outlook','AI恩恵・1年',ListOrdered,'ao-toggle'],
       ['dcf','逆DCF',Calculator,'dc-toggle'],['growth','織り込み比較',ChartScatter,'gx-toggle'],['peers','多軸比較',SlidersVertical,'mx-toggle']
     ] as const).map(([key,label,Icon,cls])=>{
       const active=labActive&&lab===key
       return <button key={key} className={'secondary '+cls+(active?' active':'')} aria-pressed={active} onClick={()=>{
+        if(key==='outlook'&&!active){limitOutlook(true);sortMarket(['outlook',1])}
+        if(key==='growth'&&!active&&growthFilter)sortMarket(['source',1])
         sendScenario(null);openLab(active?null:key);showCulture(false);changeTab('analysis');SA(false);V(null);Z(false)
         if(!active){showBenefit(false);reveal(false);showEditor(false);openNet(false)}
       }}><Icon size={15}/>{label}</button>
@@ -425,22 +535,18 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
        openLab(null);showCulture(!cultureActive);changeTab('analysis');SA(false);V(null);Z(false)
        if(!cultureActive){showBenefit(false);reveal(false);showEditor(false);openNet(false)}
     }}><Orbit size={15}/>{category}</button>}
-    <button className={'secondary company-toggle '+(!labActive&&!cultureActive&&profileOpen&&people===null?'active':'')} onClick={()=>{if(labActive||cultureActive||people!==null)expandProfile();else{compare(null);profileOpen?showProfile(false):expandProfile()}}} aria-pressed={!labActive&&!cultureActive&&profileOpen&&people===null}><Building2 size={15}/>企業・決算</button>
-    {d.finance?.leadership&&<button className={'secondary leadership-toggle '+(!labActive&&!cultureActive&&people!==null?'active':'')} aria-pressed={!labActive&&!cultureActive&&people!==null} onClick={()=>expandProfile(labActive||cultureActive||people===null?'':null)}><ContactRound size={15}/>創業者・CEO</button>}
-    {(u.scope==='market'||finance)&&u.map.has('staff_growth_1y')&&<button className={'secondary pr-toggle '+(rule?'active':'')} aria-pressed={!!rule} aria-expanded={editor} title="従業員数の増減と業績で抽出" onClick={toggleRule}><UsersRound size={15}/>人員と業績</button>}
-    {benefits&&<button className={'secondary ab-open '+(benefit?'active':'')} aria-expanded={benefitOpen} aria-pressed={!!benefit}
-      onClick={()=>{clearReview();setBenefit(benefit||initialBenefits);showBenefit(!benefitOpen);SA(false)}}><ScanSearch size={15}/>全米AI恩恵</button>}
-    {reviews&&<button className={'secondary ev-open '+(review?'active':'')} aria-pressed={!!review} aria-expanded={reviewOpen}
-     onClick={()=>{endBenefits();reviewFilter(review||initialReview);reveal(!reviewOpen);V(null);SA(false)}}><FileSearch size={15}/>AI検証 75</button>}
-    {graph&&(u.scope==='market'||finance)&&tab==='analysis'&&<button title="選択中の銘柄から取引経路と決算・株価を比較" className={'secondary graph-toggle '+(netOpen?'active':'')} aria-pressed={netOpen} onClick={()=>openNet(!netOpen)}><GitFork size={15}/>AI多層グラフ</button>}
-    {finance&&u.presets.length>0&&<select className="preset-switch" aria-label="指標セット" title="散布図・平行座標・分布・一覧をまとめて変更" value="" onChange={e=>selectPreset(e.target.value)}>
-      <option value="" disabled>指標セット</option>{u.presets.map(p=><option key={p.name} value={p.name}>{p.name}</option>)}
-    </select>}
-    <button className={'secondary '+(filtersOpen?'active':'')} onClick={()=>FO(!filtersOpen)}><ListFilter size={15}/>絞り込み</button>
-    <button className="clear" onClick={reset} disabled={!isFiltered}><RotateCcw size={13}/>リセット</button>
+   </div>}
+ </div>}
+ {shown&&<div className="summary screen-tools">
+   <div className="inline"><span className="hint">保存銘柄　{num(ordered.length)} / {num(pinRows.length)}件</span>{navigator}</div>
+   <div className="toolbar view-group whole">
+     <button className="secondary" disabled={!ordered.length} onClick={()=>{analyzeSaved();returnToPanels()}}><ChartScatter/>グラフで比較</button>
+     <button className="secondary" disabled={!ordered.length} onClick={()=>{analyzeSaved();compare(null);expandProfile()}}><Building2/>企業・決算</button>
+     {hasLabs&&<button className="secondary" disabled={!ordered.length} onClick={()=>{analyzeSaved();showCulture(false);sendScenario(null);openLab('dcf')}}><Calculator/>逆DCF</button>}
+     {culture&&<button className="secondary" disabled={!ordered.length} onClick={()=>{analyzeSaved();openLab(null);showCulture(true)}}><Orbit/>{category}</button>}
    </div>
  </div>}
- {shown&&<div className="summary"><span className="hint">この対象の保存銘柄　{pinRows.length}件 · ブラウザ内に保存</span><button className="secondary" disabled={!pinRows.length} onClick={()=>{reset();PO(true);changeTab('analysis')}}><ChartScatter size={14}/> グラフで比較</button></div>}
+ {shown&&ordered.length>0&&<div className="chips">{tickerStrip}</div>}
  {filtersOpen&&!shown&&<div className="filter-box"><input value={query} onChange={e=>Q(e.target.value)} aria-label="条件検索" placeholder="銘柄・企業名・経営者名・事業説明"/>
  {d.finance?.leadership&&<label>創業者・CEO <select aria-label="人物情報の収録状況" value={leadFilter} onChange={e=>setLeadFilter(+e.target.value)}>
    <option value={0}>すべての銘柄</option>
@@ -455,8 +561,12 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  <label><input type="checkbox" checked={idx} onChange={()=>I(!idx)}/>S&amp;P 500</label>
  <button className="icon-action" aria-label="絞り込みを閉じる" onClick={()=>FO(false)}><X size={16}/></button></div>}
  {isFiltered&&!shown&&<div className="chips">
+  {tableQuery&&<button aria-label="一覧の検索を解除" onClick={()=>searchTable('')}>一覧検索 · {tableQuery}<X/></button>}
+  {outlookOnly&&<button aria-label="AI恩恵・1年の絞り込みを解除" onClick={()=>{
+     limitOutlook(false);setOutlookFilter(initialFilters);if(lab==='outlook')openLab(null)
+  }}>AI恩恵・1年{outlookFilter.effect&&' · '+outlookFilter.effect}{outlookFilter.sector&&' · '+outlookFilter.sector}{outlookFilter.query&&' · '+outlookFilter.query}<X/></button>}
   {dcfOnly&&<button onClick={()=>setDcfOnly(false)}>逆DCF基礎データあり<X/></button>}
-  {growthSet&&<button aria-label="織り込み比較の絞り込みを解除" onClick={()=>limitGrowth(null)}>織り込み比較 · {num(growthSet.size)}銘柄<X/></button>}
+  {growthSet&&<button aria-label="織り込み比較の絞り込みを解除" onClick={()=>{limitGrowth(false);setGrowthView(standardView)}}>織り込み比較 · {num(list.length)}銘柄<X/></button>}
   {peerSet&&<button aria-label="多軸比較の絞り込みを解除" onClick={()=>setPeerSet(null)}>多軸比較 · {peerSet.ticker} 基準 · {peerSet.ids.size}銘柄<X/></button>}
   {cultureFilter&&<button className="ct-chip" aria-label="風土条件を解除" onClick={()=>setCultureRule(emptyCulture)}>風土 · {cultureFilter}<X/></button>}
   {!!coverage&&<button onClick={()=>setCoverage(0)}>従業員数 · {coverageNames[coverage]}<X/></button>}
@@ -477,34 +587,65 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
      vals?.length&&v[0]<=vals[0]?fmt(a,v[1])+' 以下':v.map(n=>fmt(a,n)).join(' 〜 ')
     return <button key={k} onClick={()=>brush(k,null)}>{a?.label}　{bounds}<X/></button>
   })}
+  {tickerStrip}
   {transfers.length>0&&<div className="move-scope"><small>記号照合</small>{transfers.map(({scope,ids})=><button key={scope} title="選択中の銘柄と記号の一致した分を別の対象で開きます" disabled={!ids.size}
     onClick={()=>go(scope,ids)}>{names[scope]} {num(ids.size)}件 ↗</button>)}</div>}
  </div>}
- {labActive&&lab==='outlook'&&d.finance?<AiOutlook rows={universes.finance.rows} data={d.finance} selected={selected} focus={focus.id}
+ {!shown&&!globalView&&<div className={'summary pane-tools'+(profileOpen?' docked':'')}>
+   <div className="view-group comparison-tools" role="group" aria-label={wide?'左側の銘柄比較':'銘柄比較'} aria-controls={wide?'comparison-pane':undefined}>
+    <span className="target-label">{wide?<PanelLeft/>:<Rows2/>}{wide?'左側 · ':''}銘柄比較</span>
+    {u.presets.length>0&&<select className="preset-switch" aria-label="指標セット" title="散布図・平行座標・分布・一覧の指標を変更" value={presetName??''} onChange={e=>selectPreset(e.target.value)}>
+      <option value="" disabled>指標セット</option>{u.presets.map(p=><option key={p.name} value={p.name}>{p.name}</option>)}
+    </select>}
+    {hasLabs&&u.map.has('staff_growth_1y')&&<button className="secondary pr-toggle" aria-pressed={editor} aria-expanded={editor} title="従業員数の増減と業績で抽出"
+      onClick={()=>{openLeft('.prod');toggleRule()}}><UsersRound size={15}/>人員と業績</button>}
+    {benefits&&<button className="secondary ab-open" aria-expanded={benefitOpen} aria-pressed={benefitOpen}
+      onClick={()=>{openLeft('.ab');if(!benefitOpen)sortMarket(['benefit',1]);clearReview();setBenefit(benefit||initialBenefits);showBenefit(!benefitOpen)}}><ScanSearch size={15}/>全米AI恩恵</button>}
+    {reviews&&<button className="secondary ev-open" aria-pressed={reviewOpen} aria-expanded={reviewOpen}
+     onClick={()=>{openLeft('.ev');if(!reviewOpen)sortMarket(['review',1]);endBenefits();reviewFilter(review||initialReview);reveal(!reviewOpen);V(null)}}><FileSearch size={15}/>AI検証 75</button>}
+    {hasLabs&&tab==='analysis'&&<button title="選択中の銘柄から取引経路と決算・株価を比較" className="secondary graph-toggle" aria-pressed={netOpen} aria-expanded={netOpen}
+     onClick={()=>{openLeft('.ng');openNet(!netOpen)}}><GitFork size={15}/>AI多層グラフ</button>}
+   </div>
+   <div className="view-group company-tools" role="group" aria-label={wide?'右側の企業情報':'企業情報'} aria-controls={wide?'company-pane':undefined}>
+    <span className="target-label">{wide?<PanelRight/>:<Rows2/>}{wide?'右側 · ':''}{focus.ticker}</span>
+    <button className="secondary company-toggle" aria-pressed={profileOpen&&people===null} onClick={()=>{
+      if(profileOpen&&people===null){compare(null);showProfile(false)}else expandProfile()
+    }}><Building2 size={15}/>企業・決算</button>
+    {d.finance?.leadership&&<button className="secondary leadership-toggle" aria-pressed={profileOpen&&people!==null} onClick={()=>expandProfile(people===null?'':null)}><ContactRound size={15}/>創業者・CEO</button>}
+   </div>
+ </div>}
+ {labActive&&lab==='outlook'&&d.finance?<AiOutlook outlook={outlook} focus={focus.id}
+   set={next=>{setOutlookFilter(next);sortMarket(['outlook',1])}}
    pick={id=>A(id)} detail={id=>{A(id);compare(null);expandProfile()}} reset={reset} close={()=>openLab(null)}/>:
  labActive&&lab==='growth'&&d.finance&&universes.finance.lookup.has(focus.id)?<GrowthLab
-   all={universes.finance.rows} data={d.finance} selected={selected} focus={universes.finance.lookup.get(focus.id)!}
-   view={growthView} setView={setGrowthView} terms={growthTerms} setTerms={setGrowthTerms} source={salesSource}
+   all={universes.finance.rows} entries={entries} selected={growthInput} focus={universes.finance.lookup.get(focus.id)!}
+   view={growthView} setView={next=>{
+     setGrowthView(next)
+     if(next!==standardView&&next.linear!==growthView.linear)return
+     limitGrowth(next!==standardView)
+     if(next!==standardView)sortMarket(['source',1])
+   }} terms={growthTerms} setTerms={setGrowthTerms} source={salesSource}
    pick={r=>A(r.id)} close={()=>{openLab(null);SA(false)}}
-   detail={e=>{sendScenario({id:e.id,scenario:e.scenario,zeroDebt:e.assumed});A(e.id);openLab('dcf')}}
-   apply={ids=>{limitGrowth(ids);openLab(null);SA(false)}}/>:
+   detail={e=>{drafts.current.delete(e.id);sendScenario({id:e.id,scenario:e.scenario,zeroDebt:e.assumed});A(e.id);openLab('dcf')}}
+   apply={()=>{limitGrowth(true);sortMarket(['source',1]);openLab(null);SA(false)}}/>:
+ labActive&&!ordered.length?noResults:
  labActive&&lab==='dcf'&&d.finance&&universes.finance.lookup.has(focus.id)?<ReverseDcf
    key={focus.id} row={universes.finance.lookup.get(focus.id)!} data={d.finance}
-   launch={launch?.id===focus.id?launch:null}
+   drafts={drafts.current} launch={launch?.id===focus.id?launch:null}
    ready={ordered.filter(r=>dcfReady?.has(r.id))} pick={r=>A(r.id)}
    close={()=>{openLab(null);SA(false)}} detail={()=>{compare(null);expandProfile()}}/>:
  labActive&&lab==='peers'&&d.finance&&universes.finance.lookup.has(focus.id)?<PeerLab
    u={universes.finance} data={d.finance} selected={selected} base={universes.finance.lookup.get(focus.id)!} settings={peerSettings}
    pick={r=>A(r.id)} close={()=>{openLab(null);SA(false)}} detail={r=>{A(r.id);compare(null);expandProfile()}}
-   apply={ids=>{setPeerSet({ids,ticker:focus.ticker});openLab(null);SA(false)}}/>:
- cultureActive&&culture?<Culture data={culture} all={all} list={list} rule={cultureRule} change={setCultureRule}
+   apply={ids=>{setPeerSet({ids,ticker:focus.ticker});sortMarket(['source',1]);openLab(null);SA(false)}}/>:
+ cultureActive&&culture?<Culture data={culture} all={all} list={ordered} ordering={order} setOrdering={sortMarket} rule={cultureRule} change={setCultureRule}
    focus={focus} fixed={fixed} setFixed={setFixed} reset={reset} close={()=>showCulture(false)}
    pick={r=>{A(r.id);V(null);SA(false)}} detail={person=>{showCulture(false);expandProfile(person?'':null)}}
    plot={(a,b)=>{const keys=Array.from(new Set([a,b,'ct_tech','ct_dream','ct_ceo','ct_culture','ct_balance']));editAxes(keys);XY([a,b]);H('ct_ceo');setChart('scatter');showCulture(false)}}/>:<>
  {!wide&&extraPanels}
  {shown&&!pinRows.length?<section className="panel empty-library"><Bookmark size={32}/><h2>この対象には保存銘柄がありません</h2><p>気になる銘柄のブックマークを押して、後からまとめて比較できます。</p><button className="secondary" onClick={()=>changeTab('analysis')}>市場探索へ</button></section>:
  <div className={'columns '+(profileOpen?'docked':'')}>
- <div className="left-side">
+ <div className="left-side" id="comparison-pane">
  {wide&&extraPanels}
  <div className={'analysis-area '+(tab==='analysis'?'has-charts':'')}>
  {tab==='analysis'&&<div className={'visuals '+(wide&&largePlot?'large-plot':'')}>
@@ -572,13 +713,13 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  <div className="chart-foot"><span>棒で絞り込み</span><span>中央値 {fmt(aHist,u.stats.get(aHist.key)?.med)}</span></div>
  </section>
  </div>}
- <StockTable rows={ordered} sort={order} setSort={setOrder} follow={wide} u={u} pick={pick} active={focus.id} axes={selectedAxes} expand={tab!=='analysis'} edit={()=>AO(true)}/>
+ <StockTable rows={ordered} query={tableSearch} setQuery={shown?searchSaved:searchTable} sort={order} setSort={setOrder} follow={wide} u={u} pick={pick} active={focus.id} axes={selectedAxes} expand={tab!=='analysis'} edit={()=>AO(true)}/>
  </div>
  </div>
  {wide&&profileOpen&&<PanelDivider/>}
- <div className={'aside-shell '+(showAside?'mobile-open':'')} ref={asideRef}>
+ <div className={'aside-shell '+(showAside?'mobile-open':'')} ref={asideRef} id="company-pane">
  <button className="mobile-close icon-action" aria-label="詳細を閉じる" onClick={()=>SA(false)}><X size={18}/></button>
- <Detail brief={wide&&company?company:<CompanyBrief {...profile} open={()=>expandProfile()} openPeople={()=>expandProfile('')}/>} u={u} r={focus} axes={selectedAxes} peers={peers} pick={pick} inside={selected.has(focus.id)} goSeed={()=>go('seed')} goFinance={d.finance?.rows.length&&focus.market?()=>go('finance'):undefined} linked={link&&tab==='analysis'} toggleLink={()=>{if(market)setChart('scatter');if(tab!=='analysis')changeTab('analysis');L(!(link&&tab==='analysis'));SA(false);window.scrollTo(0,0)}}/>
+ {!ordered.length?noResults:<Detail brief={wide&&company?company:<CompanyBrief {...profile} open={()=>expandProfile()} openPeople={()=>expandProfile('')}/>} u={u} r={focus} axes={selectedAxes} peers={peers} pick={pick} inside={selected.has(focus.id)} goSeed={()=>go('seed')} goFinance={d.finance?.rows.length&&focus.market?()=>go('finance'):undefined} linked={link&&tab==='analysis'} toggleLink={()=>{if(market)setChart('scatter');if(tab!=='analysis')changeTab('analysis');L(!(link&&tab==='analysis'));SA(false);window.scrollTo(0,0)}}/>}
  </div>
  {showAside&&<div className="mobile-back" onClick={()=>SA(false)}/>}
  <button className="mobile-detail" onClick={()=>SA(true)}><PanelRightOpen size={16}/>{focus.ticker} 詳細</button>

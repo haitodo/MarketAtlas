@@ -5,7 +5,17 @@ import {Modal,Pin} from './Panels'
 import {axes,effects,initialFilters,matches,outlookCsv,period,rankOutlook,sectors,sortOutlook,weights,type Candidate} from './outlookModel'
 import './outlook.css'
 
-type Props={rows:Row[],data:Financials,selected:Set<string>,focus:string,pick:(id:string)=>void,detail:(id:string)=>void,close:()=>void,reset:()=>void}
+// Keep this projection alive when the detail pane replaces the ranking.
+export function useOutlook(rows:Row[],data:Financials|undefined,selected:Set<string>,filter:typeof initialFilters){
+  const ranked=useMemo(()=>data?rankOutlook(rows,data):[],[rows,data])
+  return useMemo(()=>{
+    const pool=ranked.filter(r=>selected.has(r.row.id))
+    const filtered=pool.filter(r=>matches(r,{...filter,effect:''}))
+    const list=filtered.filter(r=>!filter.effect||r.effects.includes(filter.effect)).sort((a,b)=>sortOutlook(a,b,filter.sort))
+    return {ranked,pool,filtered,list,filter,universe:rows.length}
+  },[ranked,selected,filter,rows.length])
+}
+type Props={outlook:ReturnType<typeof useOutlook>,set:(next:typeof initialFilters)=>void,focus:string,pick:(id:string)=>void,detail:(id:string)=>void,close:()=>void,reset:()=>void}
 function change(value:number|null,unit='%'){
   return value===null?'—':<span className={value>0?'pos':value<0?'neg':''}>{value>0?'+':''}{num(value,1)}{unit}</span>
 }
@@ -84,19 +94,15 @@ function Analysis({r,detail}:{r:Candidate,detail:Props['detail']}){
   </section>
 }
 
-export default function AiOutlook({rows,data,selected,focus,pick,detail,reset,close}:Props){
-  const [filter,set]=useState(initialFilters)
+export default function AiOutlook({outlook,set,focus,pick,detail,reset,close}:Props){
+  const {ranked,pool,filtered,list,filter,universe}=outlook
   const [method,show]=useState(false)
   const table=useRef<HTMLDivElement>(null)
-  const ranked=useMemo(()=>rankOutlook(rows,data),[rows,data])
-  const pool=ranked.filter(r=>selected.has(r.row.id))
-  const filtered=pool.filter(r=>matches(r,{...filter,effect:''}))
-  const list=filtered.filter(r=>!filter.effect||r.effects.includes(filter.effect)).sort((a,b)=>sortOutlook(a,b,filter.sort))
   const current=list.find(r=>r.row.id===focus)||list[0]
-  const update=(patch:Partial<typeof initialFilters>)=>set(old=>({...old,...patch}))
+  const update=(patch:Partial<typeof initialFilters>)=>set({...filter,...patch})
   function clear(){
     set(initialFilters)
-    if(selected.size<rows.length)reset()
+    if(pool.length<ranked.length)reset()
   }
   useEffect(()=>{
     if(current&&current.row.id!==focus)pick(current.row.id)
@@ -109,7 +115,7 @@ export default function AiOutlook({rows,data,selected,focus,pick,detail,reset,cl
     const top=box.top+(container.firstElementChild?.clientHeight??0)
     if(row.top<top)container.scrollTop+=row.top-top
     else if(row.bottom>box.bottom)container.scrollTop+=row.bottom-box.bottom
-  },[current,filter,selected])
+  },[current,list])
   return <div className="ao">
     <div className="ao-head">
       <h2><ListOrdered/>AI恩恵ランキング</h2>
@@ -164,6 +170,6 @@ export default function AiOutlook({rows,data,selected,focus,pick,detail,reset,cl
       </section>
       {current?<Analysis key={current.ticker} r={current} detail={detail}/>:<div className="ao-empty">候補を選ぶと実績、見通し、リスクと資料を表示します。</div>}
     </div>
-    {method&&<Method count={ranked.length} universe={rows.length} close={()=>show(false)}/>}
+    {method&&<Method count={ranked.length} universe={universe} close={()=>show(false)}/>}
   </div>
 }

@@ -8,7 +8,7 @@ import PeerHistory from './PeerHistory'
 import './peers.css'
 
 type Index=ReturnType<typeof peerIndex>
-export type PeerSettings={weights:Weight[],scope:PeerScope,k:number,metric:string,view:string}
+export type PeerSettings={weights:Weight[],scope:PeerScope,k:number,metric:string,view:string,sort:[string,number]}
 type Props={
   u:Universe,data:Financials,base:Row,selected:Set<string>,
   settings:RefObject<PeerSettings|null>,
@@ -96,9 +96,9 @@ export default function PeerLab({u,data,base,selected,pick,close,detail,apply,se
   const [pin,lock]=useState('')
   const [prev,back]=useState<Row|null>(null)
   const [view,switchView]=useState(()=>settings.current?.view??views[0])
-  useEffect(()=>{settings.current={weights,scope,k,metric,view}},[settings,weights,scope,k,metric,view])
+  const [sort,order]=useState<[string,number]>(()=>settings.current?.sort??['distance',1])
+  useEffect(()=>{settings.current={weights,scope,k,metric,view,sort}},[settings,weights,scope,k,metric,view,sort])
   const [method,explain]=useState(false)
-  const [sort,order]=useState<[string,number]>(['distance',1])
   const index=useMemo(()=>peerIndex(u.rows),[u])
   const pool=useMemo(()=>index.candidates(base,selected),[base,selected,index])
   const {groups,active,missing}=useMemo(()=>matchPeers(index,pool,base,weights),[index,pool,base,weights])
@@ -227,7 +227,7 @@ export default function PeerLab({u,data,base,selected,pick,close,detail,apply,se
         <span>候補 {num(groups[scope].length)} 社から選出　·　行を選ぶと推移と順位が連動</span>
         <div className="spacer"/>
         <button className="secondary" disabled={!matches.length} onClick={save}><Download size={14}/>比較CSV</button>
-        <button className="primary" disabled={!matches.length} onClick={()=>apply(new Set([base.id,...matches.map(m=>m.row.id)]))}>
+        <button className="primary" disabled={!matches.length} onClick={()=>apply(new Set([base.id,...sorted.map(m=>m.row.id)]))}>
           <ChartScatter size={15}/>この組で絞り込む</button>
       </div>
       <div className="mx-table">

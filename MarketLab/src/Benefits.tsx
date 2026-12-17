@@ -80,7 +80,7 @@ function saveCsv(rows:Benefit[]){
  link.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
  link.download='MarketAtlas-AI-'+rows.length+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
-type Props={data:Record<string,Benefit>,list:Row[],focus:string,rule:BenefitRule,change:(v:BenefitRule)=>void,reset:(v:BenefitRule)=>void,
+type Props={order:BenefitOrder,reorder:(k:BenefitOrder)=>void,data:Record<string,Benefit>,list:Row[],focus:string,rule:BenefitRule,change:(v:BenefitRule)=>void,reset:(v:BenefitRule)=>void,
  pick:(r:Row)=>void,detail:(r:Row)=>void,network?:(r:Row)=>void,plot:(key:string)=>void,hover:(k:string|null)=>void,collapse:()=>void,close:()=>void}
 function Cite({x}:{x:Citation}){
  return <div className="ab-cite"><a target="_blank" rel="noreferrer" href={x.u}>{x.tag||'関連記載'}　{formLabel(x)} ↗</a>
@@ -100,8 +100,8 @@ function EvidenceCard({b:d}:{b:Benefit}){
  </div>
 }
 const columns={kind:'根拠の強さ',gap:'PSR乖離が低い順',latest_delta:'利益率の改善順',profit_per_head:'1人当たり営業増益順',excess_20d:'20日セクター差が低い順',cap_m:'時価総額順'}
-type Order=keyof typeof columns
-function sorted(a:Benefit,b:Benefit,k:Order){
+export type BenefitOrder=keyof typeof columns
+export function compareBenefits(a:Benefit,b:Benefit,k:BenefitOrder){
  if(k==='kind')return score(b)-score(a)||Number(b.candidate)-Number(a.candidate)||(a.caution_n??10)-(b.caution_n??10)||a.ticker.localeCompare(b.ticker)
  const v=a[k],w=b[k]
  if(v==null||w==null)return Number(v==null)-Number(w==null)||a.ticker.localeCompare(b.ticker)
@@ -110,13 +110,13 @@ function sorted(a:Benefit,b:Benefit,k:Order){
 const take=9
 export default function Benefits(p:Props){
  const {rule:r,data}=p
- const [order,reorder]=useState<Order>('kind')
+ const {order,reorder}=p
  const [axis,axisSelect]=useState('ai_latest_delta')
  const totals=useMemo(()=>{
    const a=Object.values(data)
    return [a.length,a.filter(x=>x.primary).length,a.filter(x=>x.reviewed).length,a.filter(x=>x.gap!=null).length,a.filter(x=>x.candidate).length]
  },[data])
- const rows=useMemo(()=>p.list.filter(x=>data[x.ticker]).sort((a,b)=>sorted(data[a.ticker],data[b.ticker],order)),[p.list,data,order])
+ const rows=useMemo(()=>p.list.filter(x=>data[x.ticker]).sort((a,b)=>compareBenefits(data[a.ticker],data[b.ticker],order)),[p.list,data,order])
  const found=rows.findIndex(x=>x.ticker===p.focus),i=Math.max(0,found),row=rows[i],b=row&&data[row.ticker]
  const idx=Math.floor(i/take),count=Math.ceil(rows.length/take)
  useEffect(()=>{if(row&&found<0)p.pick(row)},[row,found])
@@ -159,7 +159,7 @@ export default function Benefits(p:Props){
   <div className="ev-body">
    <div className="ev-left">
     <div className="ev-count"><b>{num(rows.length)} 銘柄</b> · {num(new Set(rows.map(v=>data[v.ticker].cik||v.ticker)).size)} 発行体相当
-     <select aria-label="AI恩恵の並び順" value={order} onChange={e=>{const k=e.target.value as Order;reorder(k);if(rows.length)p.pick([...rows].sort((a,b)=>sorted(data[a.ticker],data[b.ticker],k))[0])}}>
+     <select aria-label="AI恩恵の並び順" value={order} onChange={e=>{const k=e.target.value as BenefitOrder;reorder(k);if(rows.length)p.pick([...rows].sort((a,b)=>compareBenefits(data[a.ticker],data[b.ticker],k))[0])}}>
       {Object.entries(columns).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
     </div>
     <div className="ab-grid ab-cols"><span>銘柄</span><span>根拠</span><span>利益率差</span><span>PSR乖離</span></div>

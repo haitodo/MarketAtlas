@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react'
+import {useEffect,useMemo,useState} from 'react'
 import {ArrowUpRight,ChartScatter,ChevronDown,ChevronLeft,ChevronRight,ChevronUp,Download,UsersRound,X} from 'lucide-react'
 import {num,type Financials,type Row} from './model'
 import './productivity.css'
@@ -48,7 +48,7 @@ export function screen(pool:Row[],data:Financials,rule:Rule){
 }
 type Result=ReturnType<typeof screen>
 type Hit=Result['hits'][number]
-type Sort='staff'|'rev'|'earn'|'sph'|'oph'|'cap'
+export type StaffOrder='staff'|'rev'|'earn'|'sph'|'oph'|'cap'
 function save(rows:Hit[],years:number){
  const header='ticker,years,period_start,period_end,currency,staff_start,staff_end,sales_start,sales_end,op_start,op_end,sales_tag_changed,staff_pct,sales_pct,op_pct,sales_per_head_pct,op_per_head_pct'
  const lines=rows.map(({r,pair,staff,rev,earn,sph,oph})=>[r.ticker,years,formatDay(pair[0]),formatDay(pair[1]),...pair.slice(2),staff,rev,earn,sph,oph].join(','))
@@ -65,22 +65,28 @@ function change(before:N,after:N,currency:string){
  if(before==null||after==null)return '比較値なし'
  return num(before/1e6,3)+' → '+num(after/1e6,3)+' 百万 '+currency
 }
-type Props={
- result:Result,total:number,rule:Rule,setRule:(rule:Rule)=>void,focus:string,
- pick:(row:Row)=>void,hover:(id:string|null)=>void,applyAxes:()=>void,collapse:()=>void,clear:()=>void
-}
-export default function Productivity({result,total,rule,setRule,focus,pick,hover,applyAxes,collapse,clear}:Props){
- const {hits,dated,aligned,comparable}=result
- const [sort,order]=useState<Sort>('cap')
- const [page,next]=useState(0)
- const [details,more]=useState(true)
- const size=5
- const rows=useMemo(()=>[...hits].sort((a,b)=>{
+export function sortedHits(hits:Hit[],sort:StaffOrder){
+ return [...hits].sort((a,b)=>{
    const x=a[sort],y=b[sort]
    if(x==null||y==null)return Number(x==null)-Number(y==null)
    return (sort==='staff'?x-y:y-x)||a.r.ticker.localeCompare(b.r.ticker)
- }),[hits,sort])
+ })
+}
+type Props={
+ sort:StaffOrder,order:(k:StaffOrder)=>void,result:Result,total:number,rule:Rule,setRule:(rule:Rule)=>void,focus:string,active:string,
+ pick:(row:Row)=>void,hover:(id:string|null)=>void,applyAxes:()=>void,collapse:()=>void,clear:()=>void
+}
+export default function Productivity({sort,order,result,total,rule,setRule,focus,active,pick,hover,applyAxes,collapse,clear}:Props){
+ const {hits,dated,aligned,comparable}=result
+ const [page,next]=useState(0)
+ const [details,more]=useState(true)
+ const size=5
+ const rows=useMemo(()=>sortedHits(hits,sort),[hits,sort])
  const last=Math.max(0,Math.ceil(rows.length/size)-1),now=Math.min(page,last)
+ useEffect(()=>{
+   const i=rows.findIndex(h=>h.r.id===active)
+   next(i<0?0:Math.floor(i/size))
+ },[active,rows])
  function edit(changes:Partial<Rule>){
    const updated={...rule,...changes}
    if(updated.min>0||updated.profit==='sales')updated.recovery=false
@@ -138,7 +144,7 @@ export default function Productivity({result,total,rule,setRule,focus,pick,hover
    <div className="pr-bottom">
     <small>銘柄を選ぶと推移を重ねて表示。人員急変時は買収・売却や集計範囲を要確認。</small>
     <div className="spacer"/>
-    <select aria-label="候補の並べ替え" value={sort} onChange={e=>{next(0);order(e.target.value as Sort)}}>
+    <select aria-label="候補の並べ替え" value={sort} onChange={e=>{next(0);order(e.target.value as StaffOrder)}}>
      {Object.entries({cap:'時価総額順',staff:'人員減少率順',rev:'増収率順',earn:'営業増益率順',sph:'1人当たり増収率順',oph:'1人当たり営業増益率順'}).map(([k,v])=><option key={k} value={k}>{v}</option>)}
     </select>
     <button aria-label="前の候補ページ" disabled={!now} onClick={()=>next(now-1)}><ChevronLeft size={16}/></button>
