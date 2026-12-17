@@ -1,4 +1,4 @@
-import type {Axis, PCA, Row} from './model'
+import {MAX_COMPARISON_AXES, type Axis, type PCA, type Row} from './model.ts'
 
 type Result = {pca: PCA, rows: Row[]} | {error: string}
 
@@ -23,7 +23,7 @@ function standardizedRanks(values: number[]): Float64Array | null {
   return ranks
 }
 
-// Symmetric Jacobi rotations on a correlation matrix of size at most 7.
+// Symmetric Jacobi rotations on the selected axes' correlation matrix.
 // The columns of v accumulate its orthonormal eigenvectors.
 function diagonalize(a: number[][]) {
   const d = a.length
@@ -73,8 +73,8 @@ function diagonalize(a: number[][]) {
 
 export function customPCA(rows: Row[], axes: Axis[]): Result {
   const features = axes.map(a => a.key)
-  if (axes.length < 3 || axes.length > 7 || new Set(features).size !== axes.length) {
-    return {error: 'PCAには異なる3〜7指標が必要です。「軸を編集」で指標を選んでください。'}
+  if (axes.length < 3 || axes.length > MAX_COMPARISON_AXES || new Set(features).size !== axes.length) {
+    return {error: `PCAには異なる3〜${MAX_COMPARISON_AXES}指標が必要です。「軸を編集」で指標を選んでください。`}
   }
   const complete: number[] = []
   rows.forEach((row, i) => {

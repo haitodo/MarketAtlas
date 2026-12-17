@@ -12,10 +12,13 @@
 .ml-parallel-inner {
   position: relative;
   height: 100%;
+  font-size: var(--small, 12px);
   font-variant-numeric: tabular-nums;
   user-select: none;
   -webkit-user-select: none;
 }
+.visuals .parallel.fullscreen { height: auto; }
+.parallel .panel-bar { flex-wrap: wrap; }
 .ml-parallel-inner > canvas,
 .ml-parallel-inner > svg {
   position: absolute;
@@ -72,6 +75,14 @@
   width: 100%;
 }
 .ml-parallel-upper { top: 18px; }
+.ml-parallel-inner.wrap-labels .ml-parallel-heading {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ml-parallel-inner.wrap-labels .ml-parallel-upper { top: 38px; }
 .ml-parallel-lower { bottom: 1px; }
 .ml-parallel-value,
 .ml-parallel-tip {

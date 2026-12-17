@@ -39,6 +39,7 @@ uv run --python 3.14 python tools/standalone.py $snapshot ../MarketAtlas.html
 uv run --python 3.14 python -m unittest server.test_statements server.test_server server.test_quotes
 pnpm run test:statements
 pnpm run test:workspace
+pnpm run test:comparison
 ```
 
 ## 株主還元と関連機能

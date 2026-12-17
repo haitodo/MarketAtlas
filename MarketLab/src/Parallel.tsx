@@ -38,9 +38,10 @@ function percentileScale(values: number[], top: number, bottom: number) {
 
 // Every axis uses the fixed reference population, never just the selected rows.
 function geometry(axes: Axis[], rows: Row[], width: number, height: number, rankScale = false) {
-  const top = 40
-  const bottom = Math.max(top + 1, height - 23)
   const margin = Math.min(Math.max(65,width*.058), width / (2 * Math.max(axes.length, 1)))
+  const wrapLabels = height >= 185 && axes.some(a => a.label.length * 14 > 2 * margin - 4)
+  const top = wrapLabels ? 58 : 40
+  const bottom = Math.max(top + 1, height - 23)
   const step = (width - 2 * margin) / Math.max(axes.length - 1, 1)
   const cols = axes.map((axis, i) => {
     let lo = Infinity, hi = -Infinity, count = 0
@@ -71,7 +72,7 @@ function geometry(axes: Axis[], rows: Row[], width: number, height: number, rank
       ys[j * cols.length + k] = valid(val, col.log) ? col.scale(val) : NaN
     })
   })
-  return { top, bottom, margin, step, cols, indices, ys }
+  return { top, bottom, margin, step, cols, indices, ys, wrapLabels }
 }
 type Layout = ReturnType<typeof geometry>
 type Drag = { key: string; pointer: number; start: number; end: number }
@@ -241,7 +242,7 @@ export default function Parallel({ axes, rows, selected, focused, brushes, rankS
   })
   const activeKey = drag?.key
   return <div className="ml-parallel">
-    <div className="ml-parallel-inner" ref={root} style={{ minWidth: axes.length * 98 }}>
+    <div className={'ml-parallel-inner'+(g.wrapLabels?' wrap-labels':'')} ref={root} style={{ minWidth: `${axes.length * 7.25}em` }}>
       <canvas ref={canvas} aria-hidden="true"/>
       <svg width="100%" height="100%" role="group"
         aria-label={`平行座標、${rankScale ? '各軸の有効値内の順位、同値は平均順位' : '実数値'}。軸を上下にドラッグして範囲選択、軸をクリックして解除。矢印キーで上限と下限を調整、Escで解除。`}

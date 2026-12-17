@@ -77,8 +77,12 @@ export function financialAxis(a:FAxis):Axis{
  return {...a,format,log:['market_cap_usd_m','close_usd','employees','shares_outstanding'].includes(a.key)}
 }
 export type Preset={name:string,keys:string[]}
+export const MAX_COMPARISON_AXES=32
+const annualAmounts=['revenue','operating_income']
+const earningsPreset='業績と株価'
 const financialPresets:Record<string,string[]>={
- '基本比較':['revenue_yoy_pct','operating_margin_pct','fcf_margin_pct_derived','roe_pct','psr_derived','net_margin_pct_derived','fcf_yield_pct','revenue_ttm_usd_m','market_cap_usd_m'],
+ '基本比較':['revenue_yoy_pct','operating_margin_pct','fcf_margin_pct_derived','roe_pct','psr_derived','net_margin_pct_derived',...annualAmounts],
+ [earningsPreset]:[...annualAmounts,'net_income_ttm_usd_m','revenue_yoy_pct','operating_margin_pct','fcf_ttm_usd_m','employees','cap','price','pe_trailing','psr_derived','change'],
  'PER × PSR':['pe_trailing','psr_derived','revenue_ttm_usd_m','net_income_ttm_usd_m','market_cap_usd_m','net_margin_pct_derived'],
  '株主還元':payoutKeys,
  '3年の持続性':[...trendKeys,'psr_derived','pe_trailing'],
@@ -101,9 +105,10 @@ const financialPresets:Record<string,string[]>={
 }
 function getPresets(axes:Axis[]):Preset[]{
  const available=new Set(axes.filter(a=>a.count!==0).map(a=>a.key))
- return Object.entries(financialPresets).map(([name,choices])=>({
-   name, keys:choices.filter(k=>available.has(k)).slice(0,6),
- })).filter(p=>p.keys.length>=2)
+ return Object.entries(financialPresets)
+   .filter(([name])=>name!==earningsPreset||annualAmounts.every(k=>available.has(k)))
+   .map(([name,choices])=>({name,keys:choices.filter(k=>available.has(k)).slice(0,MAX_COMPARISON_AXES)}))
+   .filter(p=>p.keys.length>=2)
 }
 export const financeDataCount=(row:FinanceRow|undefined,axes:Axis[])=>row?
  axes.reduce((sum,a)=>sum+Number(value(row.values[a.key])!==null),0):0
@@ -113,15 +118,19 @@ export function scalar(rows:Row[],a:Axis){
  return {v,med:quantileSorted(v,.5),rank:(n:number)=>v.length? (bisectLeft(v,n)+bisectRight(v,n))/(2*v.length):.5}
 }
 export const performanceKeys=['revenue_yoy_pct','operating_margin_pct','fcf_margin_pct_derived','roe_pct','q_yoy','q_op_margin']
-const marketFinancial=(a:FAxis)=>a.group==='従業員と業績'||a.group==='創業者・CEO'||performanceKeys.includes(a.key)||
- ['employees','revenue_per_employee_usd_derived','operating_income_per_employee_usd_derived',
-  'pe_trailing','psr_derived','revenue_ttm_usd_m','net_income_ttm_usd_m','rd_intensity'].includes(a.key)
-function extract(data:Dataset,scope:Scope){
+const sbiFinancialKeys=new Set([...annualAmounts,'employees','net_income_ttm_usd_m','operating_margin_pct','revenue_yoy_pct','fcf_ttm_usd_m'])
+function includeFinancial(scope:Scope,a:FAxis){
+ if(scope==='sbi')return sbiFinancialKeys.has(a.key)
+ if(scope!=='market')return scope==='finance'
+ return ['損益とCF','財務比率','従業員と業績','創業者・CEO'].includes(a.group)||
+   sbiFinancialKeys.has(a.key)||performanceKeys.includes(a.key)||['pe_trailing','psr_derived','rd_intensity'].includes(a.key)
+}
+function extract(data:Dataset,scope:Scope,financial:FAxis[]){
  const stocks=data.sbi.filter(r=>r.category!=='ETF欄')
  const sbiMap=new Map(stocks.map(r=>[r.ticker,r])),seedMap=new Map(data.seed.map(r=>[r.ticker,r]))
  const pub=new Map(data.market.rows.map(r=>[r.ticker,r]))
  const issuers=new Map(data.finance?.rows.map(r=>[r.ticker,r.cik]))
- const headcounts=scope==='sbi'?new Map(data.finance?.rows.map(r=>[r.ticker,r.values.employees])):undefined
+ const sbiValues=scope==='sbi'?new Map(data.finance?.rows.map(r=>[r.ticker,r.values])):undefined
  const counts=new Map<string,number>()
  data.market.rows.forEach(r=>counts.set(r.ticker,(counts.get(r.ticker)||0)+1))
  const finance=scope==='finance',universe=scope==='market'||finance
@@ -146,12 +155,10 @@ function extract(data:Dataset,scope:Scope){
      for(const k of ['cap','price','volume','change','projection_x','projection_y','projection_z']) v[k]=value(m?.[k])
      v.turnover=v.volume!=null&&v.price!=null?v.volume*v.price:null
      v.rotation=v.cap!=null&&v.cap>0&&v.turnover!=null?100*v.turnover/v.cap:null
-     if(headcounts)v.employees=m?headcounts.get(t)??null:null
-     if(scope==='market'&&fin)for(const a of data.finance!.axes){
-       if(marketFinancial(a))v[a.key]=value(fin.values[a.key])
-     }
+     // Only unambiguous SBI/market ticker matches have a market record.
+     const values=fin?.values??(m?sbiValues?.get(t):undefined)
+     for(const a of financial)v[a.key]=value(values?.[a.key])
      if(finance){
-       for(const a of data.finance!.axes)v[a.key]=value(fin?.values[a.key])
        for(const k of ['projection_x','projection_y','projection_z'] as const)v[k]=value(fin?.[k])
      }
    }
@@ -200,14 +207,14 @@ const benefitAxes=[
  ['caution_n','構造要因の記載','種','売却、外注、人員再編、買収、集計範囲のうち検出した種類数。未取得は欠損。']
 ] as const
 export function prepare(data:Dataset,scope:Scope){
- const rows=extract(data,scope)
- const financeAxes=scope==='finance'?(data.finance?.axes??[]).map(financialAxis):[]
+ const financial=(data.finance?.axes??[]).filter(a=>includeFinancial(scope,a))
+ const rows=extract(data,scope,financial)
+ const financeAxes=scope==='finance'?financial.map(financialAxis):[]
  const axes:Axis[]=scope==='seed'?seedAxes(data):scope==='finance'?
    [...financeAxes,...marketAxes.filter(a=>!financeAxes.some(f=>f.key===a.key)).map(a=>({...a,group:'市況'}))]:
-   [...marketAxes,...(data.finance?.axes||[]).filter(a=>scope==='market'?marketFinancial(a):a.key==='employees').map(financialAxis)]
+   [...marketAxes,...financial.map(financialAxis)]
  if(scope==='sbi'){
-   const staff=axes.find(a=>a.key==='employees')
-   if(staff)staff.count=rows.filter(r=>r.values.employees!=null).length
+   for(const a of axes)if(a.count!=null)a.count=rows.filter(r=>r.values[a.key]!=null).length
  }
  if(data.finance?.network&&(scope==='market'||scope==='finance')){
    for(const a of [...trendAxes(),...payoutAxes()]){
@@ -240,7 +247,7 @@ export function prepare(data:Dataset,scope:Scope){
  if(rows.some(r=>r.market?.sector))groups.splice(scope==='seed'?1:0,0,'sector')
  const presets=scope==='sbi'?[]:getPresets(axes)
  const defaults=scope==='seed'?['revenue_yoy_pct','operating_margin_pct','fcf_margin_pct_derived','roic_pct','psr_derived','net_debt_market_cap_pct_derived']:
-   (scope==='finance'?presets[0]?.keys:undefined)??axes.filter(a=>a.count!==0).slice(0,6).map(a=>a.key)
+   (scope==='finance'?presets[0]?.keys:undefined)??['cap','change','volume','price',...annualAmounts,'turnover','rotation'].filter(k=>map.has(k)&&map.get(k)?.count!==0)
  const stats=new Map(axes.map(a=>[a.key,scalar(rows,a)]))
  const peers=scope==='seed'?data.pca?.features??[]:scope==='finance'?
    (data.finance?.pca?.features??defaults).filter(k=>map.has(k)):marketAxes.map(a=>a.key).filter(k=>!['turnover','rotation'].includes(k))

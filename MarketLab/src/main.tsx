@@ -3,7 +3,9 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowLeftRight,Bookmark,ChartColumnIncreasing,ChartScatter,CircleHelp,Database,GitFork,LayoutDashboard,ListFilter,Maximize2,Minimize2,MousePointer2,PanelRightOpen,RotateCcw,SlidersHorizontal,Table2,X} from 'lucide-react'
 import {available,fmt,groupNames,prepare,num,palette,similar,within,type Axis,type Brush,type Chart,type Dataset,type Group,type Row,type Scope,type Universe} from './model'
-import {DataNotes,Detail,Find,Guide,Modal,StockTable,orderedStocks,useSaved,type StockOrder} from './Panels'
+import {DataNotes,Detail,Find,Guide,Modal,orderedStocks,persist,storedMetrics,useSaved,type StockOrder} from './Panels'
+import {MAX_COMPARISON_AXES} from './model'
+import {StockTable} from './StockTable'
 import {AxisEditor,AxisPicker} from './AxisTools'
 import {Histogram,Scatter} from './Charts'
 import Parallel from './Parallel'
@@ -103,6 +105,10 @@ function App({d:source}:{d:Dataset}){
 }
 
 type DeskProps={u:Universe,d:Dataset,universes:Record<Scope,Universe>,transfer:Transfer|null,tab:Tab,changeTab:(t:Tab)=>void,changeScope:(s:Scope,t?:string,subset?:Transfer)=>void,target:string,requested:Selection|null,modal:(m:'info'|'guide')=>void,remember:(r:Row)=>void}
+function restoredAxes(u:Universe){
+ const keys=storedMetrics(u,'comparisonAxes.'+u.scope).slice(0,MAX_COMPARISON_AXES)
+ return keys.length>=2?keys:u.defaults
+}
 function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requested,modal,remember}:DeskProps&{wide:boolean}){
  const seed=u.scope==='seed',finance=u.scope==='finance'
  const [chart,C]=useState<Chart>(seed||finance?'scatter':'map')
@@ -116,8 +122,9 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [pinsOnly,PO]=useState(false)
  const [core,CO]=useState(false)
  const [idx,I]=useState(false)
- const [axes,AS]=useState(u.defaults)
+ const [axes,AS]=useState(()=>restoredAxes(u))
  const [axesOpen,AO]=useState(false)
+ const openAxes=useCallback(()=>AO(true),[])
  const [rank,RS]=useState<boolean>(!seed)
  const [rankPlot,plotRank]=useState(true)
  const [angle,turn]=useState(0)
@@ -134,7 +141,12 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const pca=seed?d.pca:finance?adjusted?.pca??d.finance?.pca:d.market.pca
  const reproject=(enabled:boolean)=>{mark(null);setCuts(old=>old.filter(c=>!c.pca));turn(0);projection(enabled)}
  const editAxes=(next:string[])=>{if(project)reproject(false);AS(next)}
- const [zoom,Z]=useState(false)
+ // Temporary analysis overlays must not overwrite the user's comparison.
+ const saveAxes=(next:string[])=>{
+   persist('comparisonAxes.'+u.scope,next.join()===u.defaults.join()?null:next)
+   if(next.join()!==axes.join())editAxes(next)
+ }
+ const [zoom,Z]=useState<false|'chart'|'parallel'>(false)
  const [largePlot,enlarge]=useState(false)
  const [link,L]=useState(false)
  const [xy,XY]=useState([u.defaults[0],u.defaults[1]])
@@ -444,7 +456,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    if(!p)return
    openLab(null)
    showCulture(false)
-   editAxes(p.keys);XY(p.keys.slice(0,2));H(distributionFor(p.keys));setChart('scatter')
+   saveAxes(p.keys);XY(p.keys.slice(0,2));H(distributionFor(p.keys));setChart('scatter')
    if(tab==='analysis')requestAnimationFrame(()=>document.querySelector('.analysis-area')?.scrollIntoView({block:'start'}))
  }
  const applyProductivity=(options:Rule)=>{
@@ -517,7 +529,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [chartScope,setChartScope]=useState(u.scope)
  if(chartScope!==u.scope){
    setChartScope(u.scope)
-   C(finance?'scatter':'map');AS(u.defaults);XY(u.defaults.slice(0,2));H(finance?'fcf_yield_pct':'change')
+   C(finance?'scatter':'map');AS(restoredAxes(u));XY(u.defaults.slice(0,2));H(finance?'fcf_yield_pct':'change')
    setSpaceKeys(null);projection(false);turn(0);Z(false);V(null);AO(false)
    openLab(null);showCulture(false)
    if(Object.keys(brushes).some(k=>!u.map.has(k))){
@@ -635,7 +647,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  {!shown&&!globalView&&<div className={'summary pane-tools'+(profileOpen?' docked':'')}>
    <div className="view-group comparison-tools" role="group" aria-label={wide?'左側の銘柄比較':'銘柄比較'} aria-controls={wide?'comparison-pane':undefined}>
     <span className="target-label">{wide?<PanelLeft/>:<Rows2/>}{wide?'左側 · ':''}銘柄比較</span>
-    {u.presets.length>0&&<select className="preset-switch" aria-label="指標セット" title="散布図・平行座標・分布・一覧の指標を変更" value={presetName??''} onChange={e=>selectPreset(e.target.value)}>
+    {u.presets.length>0&&<select className="preset-switch" aria-label="指標セット" title="散布図・平行座標・分布と、連動中の一覧の指標を変更" value={presetName??''} onChange={e=>selectPreset(e.target.value)}>
       <option value="" disabled>指標セット</option>{u.presets.map(p=><option key={p.name} value={p.name}>{p.name}</option>)}
     </select>}
     {hasLabs&&u.map.has('staff_growth_1y')&&<button className="secondary pr-toggle" aria-pressed={editor} aria-expanded={editor} title="従業員数の増減と業績で抽出"
@@ -690,7 +702,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  {wide&&extraPanels}
  <div className={'analysis-area '+(tab==='analysis'?'has-charts':'')}>
  {tab==='analysis'&&<div className={'visuals '+(wide&&largePlot?'large-plot':'')}>
- <section className={'panel main-chart '+(zoom?'fullscreen':'')}>
+ <section className={'panel main-chart '+(zoom==='chart'?'fullscreen':'')}>
  <div className="panel-bar"><div className="inline"><h2>{modeLabel}</h2><small className="display-count">{num(displayCount)}{market?'区画':'点'}</small></div>
  <div className="toolbar"><div className="segments">
    <button onClick={()=>setChart('map')} className={market?'active':''}><LayoutDashboard/>面積図</button>
@@ -699,7 +711,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    {pca&&<button onClick={()=>setChart('space')} className={spatial?'active':''} aria-pressed={spatial}><Box/>3D</button>}
  </div>
  {wide&&!zoom&&<button className="secondary" aria-pressed={largePlot} onClick={()=>enlarge(!largePlot)}>{largePlot?'分割に戻す':'図を広げる'}</button>}
- <button title={zoom?'元に戻す':'拡大表示'} className="icon-action" onClick={()=>Z(!zoom)}>{zoom?<Minimize2 size={15}/>:<Maximize2 size={15}/>}</button></div></div>
+ <button title={zoom==='chart'?'元に戻す':'拡大表示'} className="icon-action" onClick={()=>Z(zoom?false:'chart')}>{zoom==='chart'?<Minimize2 size={15}/>:<Maximize2 size={15}/>}</button></div></div>
  <div className="chart-tools">{spatial?<><div className="segments">
    <button className={!spaceKeys?'active':''} onClick={()=>setSpaceKeys(null)}>主成分</button>
    <button className={spaceKeys?'active':''} onClick={()=>{if(!spaceKeys)setSpaceKeys([...new Set([...axes,...u.defaults])].slice(0,3))}}>指標を選ぶ</button>
@@ -740,9 +752,15 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     </button>})}
   </div>
  </section>
- <section className="panel parallel">
- <div className="panel-bar"><div className="inline"><h2>多次元比較</h2><small>平行座標</small></div>
- <div className="toolbar"><div className="segments"><button onClick={()=>RS(false)} className={!rank?'active':''}>実数</button><button onClick={()=>RS(true)} className={rank?'active':''}>順位</button></div><button className="secondary" onClick={()=>AO(true)}><SlidersHorizontal size={13}/>軸を編集</button></div></div>
+ <section className={'panel parallel '+(zoom==='parallel'?'fullscreen':'')}>
+ <div className="panel-bar"><div className="inline"><h2>多次元比較</h2><small>平行座標 · {selectedAxes.length}軸</small></div>
+ <div className="toolbar">
+   <div className="segments"><button onClick={()=>RS(false)} className={!rank?'active':''}>実数</button><button onClick={()=>RS(true)} className={rank?'active':''}>順位</button></div>
+   <button className="secondary" aria-haspopup="dialog" onClick={openAxes}><SlidersHorizontal size={13}/>軸を編集</button>
+   <button className="icon-action" title={zoom==='parallel'?'多次元比較を元に戻す':'多次元比較を拡大'} onClick={()=>Z(zoom?false:'parallel')}>
+     {zoom==='parallel'?<Minimize2 size={15}/>:<Maximize2 size={15}/>}
+   </button>
+ </div></div>
  <div className="parallel-slot">
  <Parallel rows={series} axes={selectedAxes} rankScale={rank} selected={selected} focused={hover||focus.id} brushes={brushes} onBrush={brush} onHover={V} onFocus={byID}/>
  </div>
@@ -754,7 +772,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  <div className="chart-foot"><span>棒で絞り込み</span><span>中央値 {fmt(aHist,u.stats.get(aHist.key)?.med)}</span></div>
  </section>
  </div>}
- <StockTable rows={ordered} query={tableSearch} setQuery={shown?searchSaved:searchTable} sort={order} setSort={setOrder} follow={wide} u={u} pick={pick} active={focus.id} axes={selectedAxes} expand={tab!=='analysis'} edit={()=>AO(true)}/>
+ <StockTable key={u.scope} rows={ordered} query={tableSearch} setQuery={shown?searchSaved:searchTable} sort={order} setSort={setOrder} follow={wide} u={u} pick={pick} active={focus.id} axes={selectedAxes} expand={tab!=='analysis'} edit={openAxes}/>
  </div>
  </div>
  {wide&&profileOpen&&<PanelDivider/>}
@@ -766,8 +784,8 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  <button className="mobile-detail" onClick={()=>SA(true)}><PanelRightOpen size={16}/>{focus.ticker} 詳細</button>
  </div>}
  </>}
- {axesOpen&&<AxisEditor u={u} axes={axes} change={editAxes} close={()=>AO(false)}/>}
- {explain&&d.finance&&<Modal title="主成分と軸の説明" close={()=>explanation(false)}><p>「比較軸で再計算」は平行座標で選んだ3〜7指標がそろう銘柄を使います。投影を切り替えるとPCA範囲だけ解除します。類似銘柄は標準の5指標を使います。</p><Guide d={{...d,finance:{...d.finance,pca:pca??null}}} u={u}/></Modal>}
+ {axesOpen&&<AxisEditor u={u} axes={axes} change={saveAxes} close={()=>AO(false)}/>}
+ {explain&&d.finance&&<Modal title="主成分と軸の説明" close={()=>explanation(false)}><p>「比較軸で再計算」は平行座標で選んだ全指標がそろう銘柄を使います。投影を切り替えるとPCA範囲だけ解除します。類似銘柄は標準の5指標を使います。</p><Guide d={{...d,finance:{...d.finance,pca:pca??null}}} u={u}/></Modal>}
  </div>
 }
 async function boot(){

@@ -33,7 +33,8 @@
 .workspace .analysis-area{display:grid;grid-template-rows:minmax(0,1fr);height:100%;gap:var(--gap)}
 .workspace .analysis-area.has-charts{grid-template-rows:minmax(535px,1fr) min(30%,calc(20 * (var(--small) * 1.5 + 5px) + 90px));min-height:710px}
 .workspace .visuals{min-height:0;grid-template-columns:minmax(0,1fr) clamp(246px,15vw,520px);grid-template-rows:minmax(330px,2fr) minmax(195px,1fr);gap:var(--gap);margin:0}
-.workspace .table-part{display:flex;flex-direction:column;container-type:inline-size}
+.table-part{container-type:inline-size}
+.workspace .table-part{display:flex;flex-direction:column}
 .workspace .table-part .table-wrap{flex:1}
 .workspace .table-part thead{position:sticky;top:0;z-index:1}
 .workspace .table-part .pagination{padding:0 8px;gap:6px}
@@ -44,9 +45,15 @@
 .workspace .table-part td{padding:2px 7px}
 .workspace .table-part td .pin{width:1.7em;height:1.7em}
 .workspace .table-part td .pin svg{height:1.1em;width:1.1em}
-.payout-col{display:none}
-@container (min-width:1160px){.payout-col.pc0,.payout-col.pc1{display:table-cell}}
-@container (min-width:1450px){.payout-col.pc2,.payout-col.pc3{display:table-cell}}
+.table-part .table-wrap{overscroll-behavior-x:contain}
+.table-part :is(th,td):nth-child(2){position:sticky;left:0;box-shadow:1px 0 var(--border)}
+.table-part td:nth-child(2){background:var(--panel)}
+.table-part tr:is(:hover,.selected) td:nth-child(2){background:#1a2a37}
+.table-part .panel-bar .toolbar{max-width:100%;flex-wrap:wrap}
+@container (max-width:1120px){
+ .table-part .table-wrap td:nth-child(3) div{width:clamp(115px,14cqw,155px)}
+ .table-part .table-wrap :is(th,td){padding-inline:5px}
+}
 .workspace .panel-bar{padding:calc(var(--gap) * .7) calc(var(--gap) * 1.3);min-height:0}
 .workspace .chart-tools,.workspace .chart-foot{padding:0 calc(var(--gap) * 1.3) calc(var(--gap) * .72)}
 .workspace .chart-foot{padding-top:calc(var(--gap) * .6)}

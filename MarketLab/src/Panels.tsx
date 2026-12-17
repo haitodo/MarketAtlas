@@ -1,12 +1,16 @@
 import {QuoteBasis} from './Quotes'
-import {payoutKeys} from './payoutModel'
 import React,{useState,useMemo,useEffect,useRef} from 'react'
-import {ArrowDown,ArrowUp,ArrowUpDown,Bookmark,ChevronRight,ChevronLeft,Download,ExternalLink,Search,SlidersHorizontal,X,Network,ArrowUpRight} from 'lucide-react'
+import {Bookmark,ChevronRight,ExternalLink,Search,X,Network,ArrowUpRight} from 'lucide-react'
 import {create} from 'zustand'
-import {num,pct,fmt,search,leaderMatch,download,available,financeDataCount,type Universe,type Dataset,type Row,type Axis,type Metric} from './model'
+import {MAX_COMPARISON_AXES,num,pct,fmt,search,leaderMatch,available,financeDataCount,type Universe,type Dataset,type Row,type Axis,type Metric} from './model'
 
 export function stored<T>(key:string,fallback:T):T{
  try{return JSON.parse(localStorage.getItem('atlas.v1.'+key)??'null')??fallback}catch{return fallback}
+}
+export function storedMetrics(u:Universe,key:string){
+ const saved=stored<unknown>(key,null)
+ if(!Array.isArray(saved))return []
+ return [...new Set(saved.filter((k):k is string=>typeof k==='string'&&u.stats.has(k)))]
 }
 export function persist(key:string,item:any){
  try{localStorage.setItem('atlas.v1.'+key,JSON.stringify(item))}catch{console.warn('ブラウザの保存領域が無効です')}
@@ -119,7 +123,8 @@ export function Guide({d,u}:{d:Dataset,u:Universe}){
  <p>「銘柄一覧」の検索は分析対象も絞り込みます。条件を外すには上部の × を押します。「保存銘柄」から分析を開くと、対象はその保存一覧に切り替わります。</p>
  <h3>1　全体の分布を眺める</h3>
  <p>「米国上場株」「SBI掲載」「全米財務」「旧調査」を切り替えます。面積図では時価総額が面積、騰落率が色です。市況の株価と騰落率は上部の期間に連動します。財務指標の日足は固定です。旧調査ではグループ別の色を使います。面積が小さな銘柄は検索や表から選べます。</p>
- {d.finance&&<p>「米国上場株」「全米財務」では「指標セット」で散布図、平行座標、分布、一覧を一度に変更できます。全米財務の軸名を押すと指標を個別に検索できます。両軸の数値がそろう銘柄だけを散布図に載せます。「旧調査」は仮説を含む100社の記録です。</p>}
+ <p>多次元比較の「軸を編集」で最大{MAX_COMPARISON_AXES}軸を並べられます。「銘柄一覧」は初期状態では比較軸に連動します。「列を編集」で表だけに指標を追加したり、表示順を変えたりできます。設定は分析対象ごとにこのブラウザーに保存します。「比較軸に連動する」で元に戻せます。</p>
+ {d.finance&&<p>「米国上場株」「全米財務」では「指標セット」で散布図、平行座標、分布を一度に変更できます。「業績と株価」で通期の売上高、営業利益、純利益などを比較できます。全米財務の軸名を押すと指標を個別に検索できます。両軸の数値がそろう銘柄だけを散布図に載せます。「旧調査」は仮説を含む100社の記録です。</p>}
  {d.finance?.profiles&&<p>「絞り込み」の「決算」で、通期・半期・四半期の収録状況を確認できます。「通期売上が過去のみ」は最新の通期に売上高がなく、それ以前に収録値のある銘柄です。売上がゼロと確認できた期も収録に含みます。</p>}
  <h3>2　複数の図で同じ銘柄群を絞り込む</h3>
  <p>「米国上場株」の「画面全体」から<strong>AI恩恵・1年</strong>を開けます。「間接」を押すと、顧客のAI活用で需要が増える可能性のある企業を支出先別に絞り込めます。</p>
@@ -140,7 +145,7 @@ export function Guide({d,u}:{d:Dataset,u:Universe}){
  <p>分類の横棒をクリックして複数選択。散布図で範囲を囲むと上下・左右の値で絞り込み、平行座標の縦軸上をドラッグすると別の条件を追加できます。分布の縦棒もクリックできます。条件は同じ軸なら上書き、別の軸なら両方を満たす銘柄が残ります。</p>
  <p>絞り込み時も軸の基準は固定します。散布図の破線は各軸の中央値。点の大きさは時価総額の目安です。桁差が大きい変数には対数または対称対数を使います。正の値だけが対数軸に載ります。上部の条件を個別に外すか「リセット」で戻します。</p>
  <p>全米財務の散布図は「順位配置」で開きます。平行座標の「順位」と同様、分析対象ごとに値の小さい順に並べ、同じ値に平均順位を付けます。数字と絞り込みは元の単位のままです。順位配置を外すと値の開きも比較できます。</p>
- <p>全米財務のPCAは「比較軸で再計算」を押すと、平行座標に指定した3〜7指標がそろう全銘柄で再計算します。外部環境は市場全体の金利・業種・AIの参考統計です。</p>
+ <p>全米財務のPCAは「比較軸で再計算」を押すと、平行座標に指定した3〜{MAX_COMPARISON_AXES}指標がそろう全銘柄で再計算します。外部環境は市場全体の金利・業種・AIの参考統計です。</p>
  <p>絞り込み後、「記号照合」にある件数を押すと、対象を切り替えて共通の銘柄だけを選択します。SBIで記号が重複する行は除外します。移動先では軸と条件が初期化されます。上部タブで直接切り替えると全件が対象です。</p>
  <h3>3　銘柄を固定し、似ている理由を調べる</h3>
  <p>点・線・タイル・表をクリックして詳細を確認。ブックマークで保存し、同じ対象内の保存銘柄を比較できます。保存はこのブラウザ内です。「類似」は全件の順位を基準に、共通指標の順位差の二乗平均平方根が小さい順です。商流や因果を示す線ではありません。</p>
@@ -249,42 +254,4 @@ export function orderedStocks(rows:Row[],[k,dir]:StockOrder){
    const m=value(a),n=value(b)
    return m==null?n==null?0:1:n==null?-1:m>n?dir:m<n?-dir:0
  })
-}
-export function StockTable({rows:items,u,active,pick,axes,expand,edit,sort,setSort,follow,query:q,setQuery:Q}:{rows:Row[],query:string,setQuery:(s:string)=>void,u:Universe,active:string,pick:(r:Row)=>void,axes:Axis[],expand:boolean,edit:()=>void,sort:StockOrder,setSort:(s:StockOrder)=>void,follow:boolean}){
- const [page,P]=useState(0),size=expand?(follow?80:40):(follow?20:15)
- const [k,dir]=sort
- const max=Math.max(0,Math.ceil(items.length/size)-1),p=Math.min(page,max)
- const wrap=useRef<HTMLDivElement>(null)
- useEffect(()=>{
-   const index=items.findIndex(r=>r.id===active)
-   P(index<0?0:Math.floor(index/size))
- },[items,active,size])
- useEffect(()=>{
-   const el=wrap.current
-   if(!el)return
-   const tr=el.querySelector<HTMLElement>('tr.selected')
-   if(!tr){el.scrollTop=0;return}
-   const b=el.getBoundingClientRect(),row=tr.getBoundingClientRect()
-   const top=b.top+(el.querySelector('thead')?.offsetHeight??0)
-   if(row.top<top)el.scrollTop+=row.top-top
-   else if(row.bottom>b.bottom)el.scrollTop+=row.bottom-b.bottom
- },[items,follow,p,active])
- const extra=follow?payoutKeys.slice(0,4).flatMap(key=>{
-   const a=u.map.get(key)
-   return a?.count&&!axes.some(axis=>axis.key===key)?[a]:[]
- }):[]
- const th=(key:string,text:string,cls?:string)=><th key={key} className={cls} title={u.map.get(key)?.method} aria-sort={k!==key?'none':dir<0?'descending':'ascending'}><button onClick={()=>{P(0);setSort([key,k===key?-dir:-1])}}>{text}{k===key?(dir<0?<ArrowDown/>:<ArrowUp/>):<ArrowUpDown/>}</button></th>
- const pages=<div className="pagination"><button aria-label="前ページ" disabled={p<=0} onClick={()=>P(p-1)}><ChevronLeft size={16}/></button>{p+1} / {max+1}<button aria-label="次ページ" disabled={p>=max} onClick={()=>P(p+1)}><ChevronRight size={16}/></button></div>
- return <section className="panel table-part">
- <div className="panel-bar"><h2>銘柄一覧 <small>{num(items.length)}</small></h2><div className="toolbar">{follow&&pages}<input aria-label="一覧を検索" className="table-search" value={q} placeholder="一覧内を検索" onChange={e=>{Q(e.target.value);P(0)}}/>
- {expand&&<button className="secondary" onClick={edit}><SlidersHorizontal size={13}/>軸を編集</button>}
- <button className="secondary" onClick={()=>download(items,u.axes,u.scope)} disabled={!items.length} title="絞り込んだ銘柄の全指標を元の単位で保存"><Download size={14}/>CSV</button></div></div>
- <div className="table-wrap" ref={wrap}><table><thead><tr><th></th>{th('ticker','コード')}{th('name','企業名')}{th('exchange','市場')}{axes.map(a=>th(a.key,a.label))}{extra.map((a,i)=>th(a.key,a.label,'payout-col pc'+i))}</tr></thead>
- <tbody>{items.slice(p*size,p*size+size).map(r=><tr key={r.id} className={r.id===active?'selected':''} onClick={()=>pick(r)}>
- <td><Pin id={r.id}/></td><td><button className="ticker">{r.ticker}</button></td><td title={r.name}><div className="truncate">{r.name}</div></td><td>{r.exchange}</td>
- {axes.map(a=><td key={a.key} className={a.key==='change'&&r.values.change!=null?(r.values.change>=0?'pos':'neg'):''}>{fmt(a,r.values[a.key])}</td>)}
- {extra.map((a,i)=><td key={a.key} className={'payout-col pc'+i}>{fmt(a,r.values[a.key])}</td>)}</tr>)}</tbody></table></div>
- {!items.length&&<div className="empty">条件に一致する銘柄がありません</div>}
- {!follow&&pages}
- </section>
 }
