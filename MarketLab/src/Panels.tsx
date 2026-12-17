@@ -116,7 +116,8 @@ export function Guide({d,u}:{d:Dataset,u:Universe}){
  <p>「銘柄一覧」の検索は分析対象も絞り込みます。条件を外すには上部の × を押します。「保存銘柄」から分析を開くと、対象はその保存一覧に切り替わります。</p>
  <h3>1　全体の分布を眺める</h3>
  <p>「米国上場株」「SBI掲載」「全米財務」「旧調査」を切り替えます。面積図では時価総額が面積、騰落率が色です。市況の株価と騰落率は上部の期間に連動します。財務指標の日足は固定です。旧調査ではグループ別の色を使います。面積が小さな銘柄は検索や表から選べます。</p>
- {d.finance&&<p>「全米財務」では上場候補全体を対象に、「指標セット」で散布図、平行座標、分布、一覧を一度に変更できます。X・Yや分布の指標名を押すと軸を個別に検索できます。欠損は空欄とし、両軸の数値がそろう銘柄だけを散布図に載せます。「旧調査」は仮説を含む100社の記録です。</p>}
+ {d.finance&&<p>「米国上場株」「全米財務」では「指標セット」で散布図、平行座標、分布、一覧を一度に変更できます。全米財務の軸名を押すと指標を個別に検索できます。両軸の数値がそろう銘柄だけを散布図に載せます。「旧調査」は仮説を含む100社の記録です。</p>}
+ {d.finance?.profiles&&<p>「絞り込み」の「決算」で、通期・半期・四半期の収録状況を確認できます。「通期売上が過去のみ」は最新の通期に売上高がなく、それ以前に収録値のある銘柄です。売上がゼロと確認できた期も収録に含みます。</p>}
  <h3>2　複数の図で同じ銘柄群を絞り込む</h3>
  {d.finance?.network&&<p><strong>織り込み比較</strong> は「米国上場株」と「全米財務」から開けます。必要な売上成長率が過去3年の実績やアナリスト予想をどれだけ上回るかを調べます。点を押すとランキングと詳細が連動し、ドラッグで範囲を絞れます。「未比較」で欠けている項目を確認し、「売上予想を補充」で予想を更新できます。</p>}
  {d.finance?.network&&<p><strong>逆DCF</strong> は「米国上場株」と「全米財務」から開けます。「絞り込み」で「逆DCF基礎データあり」を選び、銘柄を切り替えてください。成長率、営業利益率、割引率のうち1つを動かし、株価に届くほかの前提がどう変わるかを確認します。金色の逆算値や感応度表のマスを選ぶと前提に反映します。計算内容と入力単位は「計算方法」にあります。</p>}
@@ -127,6 +128,7 @@ export function Guide({d,u}:{d:Dataset,u:Universe}){
  <p>「創業者・CEO」で人物を選ぶと、経歴や在任期間、本人の発言や評価の根拠を読めます。上の検索欄では経営者名も使えます。全米財務の指標セットから年齢・在任年数などを比較できます。記録のない企業は対象外です。</p>
  <p>候補を J キーで次へ、K キーで前へ送れます。「候補から外す」で個別に除外し、直前の企業は「戻す」で復帰できます。一括解除は上の「個別除外」を押します。</p>
  {d.finance?.profiles&&<>
+  <p>「指標セット」の「従業員数と売上高」で、人数を横軸にした散布図と人数の分布を開けます。従業員数は収録した直近の人数です。決算期末と測定日が異なる場合があります。</p>
   <p><strong>人員と業績</strong> は「米国上場株」と「全米財務」で使えます。初期条件は直近通期の従業員数が前年から1%増までで、売上か営業利益が伸びた銘柄です。候補の行を選ぶと、同じ期間を重ねて表示します。「比較軸をグラフに反映」で人員増減・増収率・営業増益率・1人当たりの伸びを比較できます。</p>
   <p>両期末の人数と決算日が一致した銘柄を対象に、1年・3年・5年の累計変化を使います。各年の増減と買収などの影響は「企業・決算」で確認してください。従業員数の減少と業績の伸びだけでは、AIの寄与は特定できません。</p>
   <p>「重ね表示」で指標を複数選びます。指数は指定した基準期を100とし、基準値が欠ける場合や0以下の場合はその系列を描きません。赤字は「実額・人数」で確認できます。人数の右軸は金額の左軸と異なります。</p>
@@ -152,13 +154,15 @@ function FinancialRecord({r,u}:{r:Row,u:Universe}){
  const [query,Q]=useState('')
  const [missingOnly,missing]=useState(false)
  const data=r.finance,n=financeDataCount(data,u.financeAxes),total=u.financeAxes.length
- const href=data?.url&&/^https:\/\/(?:www\.|data\.)?sec\.gov\//i.test(data.url)?data.url:null
+ const overview=data?.url?.startsWith('https://stockanalysis.com/stocks/')?'Stock Analysis':
+   data?.url?.startsWith('https://finance.yahoo.com/quote/')?'Yahoo Finance':null
+ const href=data?.url&&(overview||/^https:\/\/(?:www\.|data\.)?sec\.gov\//i.test(data.url))?data.url:null
  const filing=<div className="filing">
    <div className="flexline"><h3>全米財務</h3><small>{n} / {total} 指標</small></div>
    <div className="flexline"><span>決算月</span><b>{data?.end??'—'}</b></div>
    <div className="flexline"><span>提出日</span><b>{data?.filed??'—'}</b></div>
    <div className="flexline"><span>{data?.form||'出典'}</span>
-    {href?<a target="_blank" rel="noreferrer" href={href}>SEC 開示 <ExternalLink size={13}/></a>:<b>{data?.cik?'CIK '+data.cik:'—'}</b>}</div>
+    {href?<a target="_blank" rel="noreferrer" href={href}>{overview||'SEC 開示'} <ExternalLink size={13}/></a>:<b>{data?.cik?'CIK '+data.cik:'—'}</b>}</div>
    {!data?<p>対応する財務データを確認できません。</p>:data.note&&<p>{data.note}</p>}
  </div>
  const q=query.trim().normalize('NFKC').toLowerCase()

@@ -18,6 +18,7 @@ from .company_finance import merge_filing, update_psr_ranks
 from .leadership import months
 from tools.build_leadership import ceo_role, person_key
 from tools.audit_company_sales import differences
+from tools.audit_statements import coverage, employee_coverage
 from tools.culture_scores import allocation_pair, peer_groups, scores, github_component
 from .dataset import (
     FEATURES, MARKET_FEATURES, ROOT, _market, add_descriptions, add_projection,
@@ -522,13 +523,14 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(sum(len(v['staff'])>1 for v in profiles.values()),covered)
         self.assertEqual(sum('employees' in v['values'] for v in f['rows']),employees)
         self.assertEqual(profiles['TSM']['y']['currency'],'TWD')
-        self.assertEqual(profiles['TSM']['y']['periods'][1][:6],
+        self.assertEqual(profiles['TSM']['y']['periods'][-3][:6],
                          [20231231,2161735.8,921465.6,292150.5,949816.8,851740.0])
         self.assertEqual(profiles['ASML']['y']['currency'],'EUR')
-        self.assertEqual(profiles['ASML']['y']['periods'][0][:6],
+        self.assertEqual(profiles['ASML']['y']['periods'][-4][:6],
                          [20221231,21173.4,6500.7,7205.0,1281.8,5624.2])
         for ticker in ('TSM','ASML'):
-            self.assertEqual([row[0] for row in profiles[ticker]['y']['periods']],
+            self.assertLess(profiles[ticker]['y']['periods'][0][0],20221231)
+            self.assertEqual([row[0] for row in profiles[ticker]['y']['periods'][-4:]],
                              [20221231,20231231,20241231,20251231])
         self.assertEqual(profiles['NVDA']['staff'][-1],[20260125,42000])
         for item in f['rows']:
@@ -542,6 +544,75 @@ class ServerTests(unittest.TestCase):
                 self.assertTrue(entry['staffURL'].startswith('https://stockanalysis.com/stocks/'))
                 for key,raw in [('operating_income_per_employee_usd_derived','operating_income'),('revenue_per_employee_usd_derived','revenue')]:
                     if raw in v:self.assertAlmostEqual(v[raw]/v['employees'],v[key])
+
+    def test_statement_coverage(self):
+        f = self.data['finance']
+        profiles, charts = f['profiles'], f['network']['h']
+        self.assertEqual(profiles['BHP']['s']['currency'],'USD')
+        self.assertEqual(len(profiles['BHP']['s']['periods']),10)
+        self.assertEqual(profiles['TSM']['q']['periods'][-1][:2],[20260930,1494243.284])
+        self.assertEqual(charts['ASBH']['y'][-1][1],345.019)
+        self.assertEqual(charts['MC']['y'][-1][:2],[20251231,1516.796])
+        self.assertEqual(charts['AMH']['y'][-1][1],1850.234)
+        self.assertEqual(charts['GERN']['y'][-1][1:3],[223.37,-68.585])
+        self.assertEqual(charts['AZR']['y'][-1][5],-7.977171)
+        self.assertEqual(charts['OGEN']['y'][-1][5],-9.842487)
+        self.assertEqual(profiles['AZR']['incomeFilings']['20251231'],'0001213900-26-024175')
+        self.assertEqual(charts['FFR']['y'][-1][5],-16.965875)
+        self.assertEqual(charts['CBAN']['y'][-1][1],132.181)
+        for t in ('CBAN','FCBC','MUX','WTRG'):
+            year = charts[t]['y'][-1]
+            quarters = [q for q in charts[t]['q'] if 20250101<=q[0]<=20251231]
+            self.assertEqual(len(quarters),4,t)
+            for i in (1,5):
+                self.assertAlmostEqual(sum(q[i] for q in quarters),year[i],places=3,msg=t)
+        self.assertEqual(profiles['WTRG']['pairs']['1'][7:9],[757668000,920951000])
+        self.assertEqual(charts['ASBH']['q'][-1][5],28.989)
+        self.assertAlmostEqual(charts['UPC']['y'][-1][1],17.858732)
+        self.assertEqual(profiles['FLSC']['initial'],['2026-08-07','2026-09-30',-112569])
+        self.assertFalse(charts['FLSC']['q'])
+        self.assertEqual(profiles['PWRL']['fundAssets'][-1][:2],['2026-03-31',13.14])
+        self.assertEqual(profiles['AVRX']['statementCik'],'0001661059')
+        self.assertEqual(profiles['AOMC']['statementCik'],'0000798528')
+        self.assertEqual(charts['KOD']['y'][-1][1],0)
+        self.assertIn('zeroSales',profiles['KOD'])
+        for t,p in profiles.items():
+            for key,source in p.get('statementSources',{}).items():
+                freq,unit = key[0],key[1:]
+                if unit=='USD' and freq!='s':
+                    periods = charts[t][freq]
+                else:
+                    self.assertEqual(p[freq]['currency'],unit)
+                    periods = p[freq]['periods']
+                rows = {r[0]:r for r in periods}
+                self.assertEqual(list(rows),sorted(set(r[0] for r in periods)))
+                self.assertEqual(len(rows),len(periods))
+                for when,groups in source.items():
+                    stamp = int(when)
+                    self.assertLessEqual(stamp,20261214)
+                    mask = 0
+                    for bits,origin,*earlier in groups:
+                        self.assertTrue(0<bits<=31 and not mask&bits)
+                        mask |= bits
+                        if origin=='overview':
+                            self.assertLessEqual(p['overview'][freq][1],f['asOf'])
+                        elif origin=='fdic':
+                            self.assertTrue(p['fdic'].startswith('https://api.fdic.gov/'))
+                        elif origin not in ('yahoo','operating'):
+                            for accession in [origin,*earlier]:
+                                self.assertRegex(accession,r'^\d{10}-\d{2}-\d{6}$')
+                    self.assertFalse(any(mask&(1<<i) and v is None for i,v in enumerate(rows[stamp][1:6])))
+        with (ROOT/'statement-coverage.csv').open(encoding='utf-8-sig',newline='') as stream:
+            published = list(csv.reader(stream))[1:]
+        self.assertEqual(len(published),5571)
+        for actual,row in zip(published,coverage(self.data),strict=True):
+            self.assertEqual(actual,['' if item is None else str(item) for item in row],row[0])
+        with (ROOT/'employee-coverage.csv').open(encoding='utf-8-sig',newline='') as stream:
+            employees = list(csv.reader(stream))[1:]
+        expected = sorted(employee_coverage(self.data),key=lambda row:(not row[0],row[1]))
+        self.assertEqual(sum(bool(row[0]) for row in employees),1171)
+        for actual,row in zip(employees,expected,strict=True):
+            self.assertEqual(actual,['' if item is None else str(item) for item in row],row[1])
 
     def test_annual_payouts(self):
         f = self.data['finance']
@@ -657,7 +728,9 @@ class ServerTests(unittest.TestCase):
         mfc = f['profiles']['MFC']
         self.assertEqual(mfc['y']['currency'], 'CAD')
         self.assertEqual(mfc['y']['periods'][-1][1], 60964)
-        self.assertEqual(sum(r[1] for r in mfc['q']['periods'][-4:]), 60964)
+        quarters = [r for r in mfc['q']['periods'] if r[0]//10000==2025]
+        self.assertEqual(len(quarters),4)
+        self.assertEqual(sum(r[1] for r in quarters),60964)
         for field in ('revenue', 'q_sales', 'psr_derived', 'pe_trailing'):
             self.assertNotIn(field, values['MFC'])
 
@@ -802,12 +875,9 @@ class ServerTests(unittest.TestCase):
         for ticker,p in f['profiles'].items():
             v=by_symbol[ticker]['values']
             staff=dict(p['staff'])
-            annual=f['network']['h'].get(ticker,{}).get('y',[])
-            if 'y' in p and (not annual or p['y']['periods'][-1][0]>annual[-1][0]):
-                annual=p['y']['periods']
-                currency=p['y']['currency']
-            else:
-                currency='USD'
+            annual={'USD':f['network']['h'].get(ticker,{}).get('y',[])}
+            if 'y' in p:
+                annual[p['y']['currency']]=p['y']['periods']
             if 'staffClass' in p:
                 sibling=p['staffClass']
                 self.assertTrue(by_symbol[ticker]['cik'])
@@ -822,9 +892,10 @@ class ServerTests(unittest.TestCase):
                     continue
                 start,end,unit,n0,n1,r0,r1,o0,o1,changed=pair
                 self.assertEqual((staff[start],staff[end]),(n0,n1))
-                self.assertEqual(end,annual[-1][0])
+                self.assertEqual(end,max(series[-1][0] for series in annual.values() if series),ticker)
                 self.assertGreaterEqual(end,20250614)
-                self.assertEqual(unit,currency)
+                self.assertIn(unit,annual)
+                self.assertTrue({start,end}.issubset(row[0] for row in annual[unit]),ticker)
                 duration=(datetime.strptime(str(end),'%Y%m%d')-datetime.strptime(str(start),'%Y%m%d')).days
                 self.assertLessEqual(abs(duration-365.2425*years),20)
                 self.assertAlmostEqual(v['staff_growth'+suffix],(n1/n0-1)*100,places=6)
@@ -839,8 +910,11 @@ class ServerTests(unittest.TestCase):
                     (not changed and r0 and r0>0 and r1 is not None and r1>r0) or
                     (o0 and o0>0 and o1 is not None and o1>o0)):
                     matched+=1
-        with closing(database(database_path())) as con:
-            self.assertEqual(matched,con.execute('select countif(default_hit) from company_staff_coverage').fetchone()[0])
+        # The supplement can add a more recent year, disqualifying an old pair,
+        # or supply an earlier comparison period absent in the base table.
+        self.assertEqual(matched,sum(v.get('staff_growth_1y',999)<=1 and
+                                    (v.get('matched_sales_1y',0)>0 or v.get('matched_op_1y',0)>0)
+                                    for v in (r['values'] for r in f['rows'])))
         self.assertEqual(f['profiles']['MSFT']['pairs']['1'][:5],[20250630,20260630,'USD',228000,223000])
         self.assertEqual(f['profiles']['TSM']['pairs']['1'][2],'TWD')
         self.assertGreater(matched,500)

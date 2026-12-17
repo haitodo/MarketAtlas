@@ -47,7 +47,7 @@ try{
   assert(!(await tickers()).includes('GOOGL'))
   const values=await p.locator('button.mx-group-row').allInnerTexts()
   assert.match(values[0],/7.83倍\s*\+4.6%/)
-  assert.match(values[1],/9.08倍\s*-9.8%/)
+  assert.match(values[1],/9\.72倍\s*-15\.7%/)
   assert.match(await el('.mx-groups [role=status]').innerText(),/逆転/)
   for(const [w,h] of [[3840,2560],[2560,1580],[1920,1160],[1536,900],[1366,780]]){
     await fit(w,h)

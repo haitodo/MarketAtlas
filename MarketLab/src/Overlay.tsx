@@ -11,7 +11,7 @@ type N=number|null
 type Mode='index'|'amount'|'margin'
 type Metric={label:string,color:string,unit:'money'|'people'|'per'|'pct'|'multiple',get:(row:Financial,people:N)=>N}
 type Props={
- rows:Financial[],staff:Map<number,number>,quarter:boolean,currency:string,
+ rows:Financial[],staff:Map<number,number>,quarter:boolean,half?:boolean,currency:string,
  active:number|null,onPoint:(d:number|null)=>void,lock:(d:number)=>void,reset:()=>void,
  comparison:Rule|null,multiples?:Map<number,Valuation>
 }
@@ -39,7 +39,7 @@ function extent(a:number[],zero:boolean){
  const extra=(max-min||Math.abs(max)||1)*.09
  return [zero&&min===0?0:min-extra,max+extra]
 }
-export default function Overlay({rows,staff,quarter,currency,active,onPoint,lock,reset,comparison,multiples}:Props){
+export default function Overlay({rows,staff,quarter,half,currency,active,onPoint,lock,reset,comparison,multiples}:Props){
  const container=useRef<HTMLDivElement>(null)
  const wide=useWideScreen()
  const [width,resize]=useState(880)
@@ -61,7 +61,9 @@ export default function Overlay({rows,staff,quarter,currency,active,onPoint,lock
  },[comparison])
  const indexed=!multiples&&mode==='index'
  const measured=rows.filter(f=>staff.has(f[0]))
- const quarterlyCounts=quarter&&measured.some((f,j)=>j>0&&epoch(f[0])-epoch(measured[j-1][0])<132)
+ const interval=half?220:quarter?132:424
+ const quarterlyCounts=quarter&&measured.some((f,j)=>j>0&&epoch(f[0])-epoch(measured[j-1][0])<interval)
+ const interim=half?'半期':'四半期'
  const countsAvailable=!quarter||quarterlyCounts
  const options:Metric[]=multiples?[
    {label:'PER',color:'#78baff',unit:'multiple',get:f=>multiples.get(f[0])?.per??null},
@@ -100,7 +102,7 @@ export default function Overlay({rows,staff,quarter,currency,active,onPoint,lock
  const reason=currency!=='USD'?'時価総額は米ドル建てです。'+currency+' 建ての決算では倍率を計算できません。':
    !rows.length?'この銘柄の決算履歴は未収録です。':
    !rows.some(r=>multiples?.get(r[0])?.quote)?'この期間は期末の株価と株数を照合できませんでした。':
-   quarter?'連続する4四半期の合計が必要です。通期も確認できます。':'正の通期純利益または売上高が必要です。'
+   quarter?'連続する'+(half?'2半期':'4四半期')+'の合計が必要です。通期も確認できます。':'正の通期純利益または売上高が必要です。'
  const tight=width<560,scale=wide?Math.max(1,Math.min(1.6,width/730)):1
  const height=wide?Math.min(760,Math.max(252,width*.52)):tight?245:Math.min(365,Math.max(260,width*.31))
  const l=leftAxis?(multiples?72:tight?46:68)*scale:16,r=width-(dual?(tight?48:75)*scale:20),t=18*scale,b=height-34*scale
@@ -132,14 +134,14 @@ export default function Overlay({rows,staff,quarter,currency,active,onPoint,lock
     </select> = 100
    </label>}
    <div className="spacer"/>
-   <small>{multiples?(quarter?'直近4四半期の合計':'通期実績')+' · 単位は倍':indexed?'共通の基準期から比較':mode==='margin'?'対売上高（%）':(leftAxis?'左軸　'+money:'')+(dual?'　右軸　人':'')}</small>
+   <small>{multiples?(half?'直近2半期の合計':quarter?'直近4四半期の合計':'通期実績')+' · 単位は倍':indexed?'共通の基準期から比較':mode==='margin'?'対売上高（%）':(leftAxis?'左軸　'+money:'')+(dual?'　右軸　人':'')}</small>
   </div>
   <div className="ov-options" role="group" aria-label="重ねる指標">
    {series.map(m=>{
      const on=selection.includes(m.id)&&m.available
      return <button key={m.id} disabled={!m.available} aria-pressed={on}
        style={on?{color:m.color,borderColor:m.color+'66',backgroundColor:m.color+'10'}:{}}
-       title={m.available?m.label:(quarter&&(m.unit==='people'||m.unit==='per')?'連続した四半期末の人数が未収録':'この期間は未収録')}
+       title={m.available?m.label:(quarter&&(m.unit==='people'||m.unit==='per')?'連続した'+interim+'末の人数が未収録':'この期間は未収録')}
        onClick={()=>toggle(m.id)}><i/>{m.label}</button>
    })}
    {multiples&&main.length>0&&<button className="ov-log" aria-pressed={log} onClick={()=>setLog(!log)}
@@ -174,7 +176,7 @@ export default function Overlay({rows,staff,quarter,currency,active,onPoint,lock
      {ticks.map(k=><text key={k} x={x(k)} y={b+23*scale} textAnchor={k===rows.length-1&&rows.length>1?'end':k===0&&rows.length>1?'start':'middle'}>{day(rows[k][0]).slice(quarter?2:0,quarter?7:4).replace('-','/')}</text>)}
      <line x1={x(ix)} x2={x(ix)} y1={t-5} y2={b} stroke="#9db2c9" strokeDasharray="3 3"/>
      {lines.map(m=><g data-line={m.label} key={m.id} stroke={m.color}>
-      <path d={m.points.map((v,k)=>v==null?'':(k&&m.points[k-1]!=null&&dates[k]-dates[k-1]<(quarter?132:424)?'L':'M')+x(k)+','+y(v,m.right)).join(' ')}
+      <path d={m.points.map((v,k)=>v==null?'':(k&&m.points[k-1]!=null&&dates[k]-dates[k-1]<interval?'L':'M')+x(k)+','+y(v,m.right)).join(' ')}
        strokeWidth={2.45*scale} fill="none" strokeLinejoin="round" strokeDasharray={m.unit==='people'?'7 4':undefined}/>
       {m.points.map((v,k)=>v!=null&&<circle key={k} cx={x(k)} cy={y(v,m.right)} r={(k===ix?4.6:rows.length>25?2:3.1)*scale}
        strokeWidth={k===ix?2.2:1.6} fill={rows[k][6]===1?'#101b27':k===ix?'white':m.color}/>)}
@@ -184,6 +186,6 @@ export default function Overlay({rows,staff,quarter,currency,active,onPoint,lock
   </div>
   {multiples?<small className="ov-help">各期末の時価総額を、PERは純利益、PSRは売上高で割ります。分母がゼロ以下の期や欠損期は線を切ります。<br/>
     時価総額は期末までの直近終値と開示株数による概算です。分割・株式クラスの影響が残る場合があります。決算公表前の期末にさかのぼって表示します。</small>:
-   <small className="ov-help">{mode!=='margin'&&(countsAvailable?'破線は同日付の従業員数。':'連続した四半期末の人数は未収録です。')} 欠損期間は線をつなぎません。{indexed&&' 指数の下に実額を表示。'}</small>}
+   <small className="ov-help">{mode!=='margin'&&(countsAvailable?'破線は同日付の従業員数。':'連続した'+interim+'末の人数は未収録です。')} 欠損期間は線をつなぎません。{indexed&&' 指数の下に実額を表示。'}</small>}
  </div>
 }

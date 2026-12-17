@@ -31,6 +31,7 @@
     "test:leadership": "node tests/leadership.mjs",
     "test:workspace": "node tests/workspace.mjs",
     "test:navigation": "node tests/navigation.mjs",
-    "test:outlook": "node tests/outlook-model.mjs && node tests/outlook.mjs"
+    "test:outlook": "node tests/outlook-model.mjs && node tests/outlook.mjs",
+    "test:statements": "node tests/statements.mjs"
   }
 }

@@ -153,12 +153,12 @@ def replace_subtotal(values, freq, sales):
     del values[key]
 
 
-def complete_snapshot(ref, freq, row, series=()):
+def complete_snapshot(ref, freq, row, series=(), *, supplement=False):
     """Fill missing axes for the exact USD statement underlying this security's snapshot."""
     values = ref['values']
     cap = values.get('market_cap_usd_m')
     sales, op, fcf, _, net = row[1:6]
-    if len(row) > 7 and row[7] in TOTAL_REVENUE and sales is not None:
+    if not supplement and len(row) > 7 and row[7] in TOTAL_REVENUE and sales is not None:
         replace_subtotal(values, freq, sales)
         # Do not retain growth on a contract subtotal after switching to total revenue.
         growth, delta = ('q_yoy', 'q_margin_delta') if freq == 'q' else ('revenue_yoy_pct', 'op_delta')
@@ -183,8 +183,9 @@ def complete_snapshot(ref, freq, row, series=()):
         values['one_point_margin_gain_usd_m_derived'] = sales / 100
         if cap and cap > 0:
             values['one_point_gain_market_cap_pct_derived'] = sales / cap
-        method = SALES_NOTES[row[7]] if len(row) > 7 else '同じ期のSEC開示値'
-        ref['note'] += f' 通期売上は{method}で補足。'
+        if not supplement:
+            method = SALES_NOTES[row[7]] if len(row) > 7 else '同じ期のSEC開示値'
+            ref['note'] += f' 通期売上は{method}で補足。'
         if values.get('employees', 0) > 0:
             values['revenue_per_employee_usd_derived'] = values['revenue'] / values['employees']
         if sales > 0:
@@ -244,10 +245,30 @@ def add_reviewed_reports(path, refs, profiles, history, as_of):
                 # Reviewed cash figures use the same reporting currency and
                 # period as the income statement. Store capex as a positive outflow.
                 cash = report.get('annualCash', {}).get(str(stamp)) if freq == 'y' else None
-                if cash and row[3] is None and row[4] is None:
+                if cash and (report.get('overrideCash') or (row[3] is None and row[4] is None)):
                     cfo, capex = cash
                     row[3], row[4] = round(cfo - capex, 6), capex
-                sales_source(row, report.get('salesKind', 'report'))
+                if sales is not None:
+                    sales_source(row, report.get('salesKind', 'report'))
+                if freq=='y' and report.get('overrideValues') and op is not None:
+                    # Keep matched employee trends on the same reviewed operating
+                    # result. Do not create a pair or fill an unverified endpoint.
+                    for horizon,pair in profile.get('pairs',{}).items():
+                        if currency!=pair[2] or stamp not in pair[:2]:
+                            continue
+                        index = 7 + pair[:2].index(stamp)
+                        if pair[index] is None:
+                            continue
+                        pair[index] = round(op*1e6,3)
+                        a,b = pair[7:9]
+                        suffix = f'_{horizon}y'
+                        values = ref['values']
+                        if a is not None and a>0 and b is not None:
+                            values['matched_op'+suffix] = 100*(b/a-1)
+                            values['op_per_head'+suffix] = 100*((b/pair[4])/(a/pair[3])-1)
+                        else:
+                            values.pop('matched_op'+suffix,None)
+                            values.pop('op_per_head'+suffix,None)
             if freq == 'q' and 'nineMonths' in report:
                 # Use only the reviewed annual and corresponding nine-month
                 # totals. Never mix a previously selected subtotal into Q4.
@@ -326,6 +347,7 @@ def attach_company_finance(con, profiles, history, refs, path, digest, as_of):
     data = read_supplement(path, digest, as_of)
     frames = read_supplement(path.with_name('company-payouts.json.gz'), digest, as_of).get('rows', {})
     income = read_supplement(path.with_name('company-payout-income.json'), digest, as_of).get('rows', {})
+    proxies = read_supplement(path.with_name('company-proxy-income.json'), digest, as_of).get('rows', {})
     for ticker, ref in refs.items():
         if not ref['cik'] or ticker == 'UPC':
             continue
@@ -384,10 +406,10 @@ def attach_company_finance(con, profiles, history, refs, path, digest, as_of):
         # Only augment existing annual USD observations. Never add a fiscal
         # period or copy a USD amount into the issuer's local currency series.
         supplement = frames.get(str(int(cik)), {})
-        reviewed = income.get(str(int(cik)), {})
+        reviewed = {**proxies.get(str(int(cik)), {}), **income.get(str(int(cik)), {})}
         for row in chart['y']:
             stamp = str(row[0])
-            if stamp not in supplement or (ticker, 'y', row[0]) in replacements:
+            if (ticker, 'y', row[0]) in replacements:
                 continue
             # A proxy filing may restate compensation-table earnings in
             # thousands or millions while tagging them as individual dollars.
@@ -396,6 +418,8 @@ def attach_company_finance(con, profiles, history, refs, path, digest, as_of):
             if check and row[5] == check['previous'] and check['filed'] <= as_of:
                 row[5] = check['net']
                 profiles[ticker].setdefault('incomeFilings', {})[stamp] = check['filing']
+            if stamp not in supplement:
+                continue
             payouts = profiles[ticker].setdefault('payouts', {}).setdefault('USD', {})
             values = payouts.setdefault(stamp, [None] * 4)
             for i in (0, 1):
@@ -427,10 +451,10 @@ def update_catalog(rows, catalog):
         key = item['metric_id']
         if item['grain'] == 'security' and counts[key] != item['n']:
             item['n'] = counts[key]
-            item['source'] += ' / SEC XBRL Frames・提出書類の補足'
+            item['source'] += ' / SEC XBRL Frames・Company Facts・提出書類・Stock Analysis・Yahoo Finance・FDIC の補足'
             if key == 'psr_percentile_peer':
                 item['method'] = item['method'].replace('。。', '。') + ' 売上補足後のPSRで再集計。'
             else:
-                item['method'] += ' 同じ決算期の米ドル開示で補足。'
+                item['method'] += ' 金額は米ドル、比率は同一通貨の決算で補足。'
             if key in ('revenue', 'revenue_ttm_usd_m', 'psr_derived', 'q_sales', 'revenue_yoy_pct', 'q_yoy'):
                 item['method'] += ' 金融は利息費用控除後の収益や純金利収入＋非金利収入、公益は規制・非規制事業の合計を含む。'

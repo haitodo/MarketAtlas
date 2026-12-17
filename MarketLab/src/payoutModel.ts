@@ -50,7 +50,8 @@ export function payoutSnapshot(data:Financials,ref:FinanceRow){
  if(!profile?.payouts||!ref.end||ref.form==='10-Q')return
  const usd=data.network?.h[ref.ticker]?.y.at(-1)
  const local=profile.y?.periods.at(-1)
- const useLocal=local&&(!usd||local[0]>usd[0])
+ const useLocal=local&&(!usd||local[0]>usd[0]||(local[0]===usd[0]&&
+   profile.payouts[profile.y!.currency]?.[local[0]]&&!profile.payouts.USD?.[usd[0]]))
  const year=useLocal?local:usd
  if(!year)return
  const [y,m]=ref.end.split('-').map(Number)

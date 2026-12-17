@@ -97,5 +97,5 @@ for(const [i,ref] of finance.rows.entries()){
   eligible++
   if(ttm)trailing++
 }
-assert.deepEqual([eligible,trailing],[1217,1034])
+assert.deepEqual([eligible,trailing],[1319,1188])
 console.log(eligible,'eligible stocks,',trailing,'trailing windows,',checked,'verified solutions')

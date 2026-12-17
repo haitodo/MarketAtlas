@@ -54,9 +54,16 @@
 .cp-plot:focus-visible{outline:1px solid #559a91;border-radius:5px}
 .cp-plot text{font-size:11px;fill:#90a8c0}
 .cp-nodata{color:#8fa3bb;font-size:12px;margin:auto;text-align:center;padding:30px 10px}
+.cp-other-report{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.8em;padding:1.25em;background:#101d2b;color:#a9bed1;font-size:var(--small,12px);line-height:1.6}
+.cp-other-report h3,.cp-other-report strong{color:#e1ecf6;margin:0}
+.cp-other-report a{color:#92c9ff;display:inline-flex;align-items:center;gap:6px}
 .cp-card .cp-compare{margin:auto 0;padding:10px 0}
 .cp-foot{padding:9px 15px;gap:4px 12px;border-top:var(--cp-rule);color:#92abc1;min-height:38px}
 .cp-foot .secondary{font-size:11px;height:23px}
+.cp-sources{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;width:100%;font-size:var(--small,12px)}
+.cp-sources strong{color:#bfdbf5}
+.cp-sources span{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.cp-sources a{white-space:nowrap}
 .cp-table{overflow:auto;max-height:330px;border-top:var(--cp-rule)}
 .cp-table table{min-width:100%;font-size:12px;border-collapse:collapse;text-align:right;white-space:nowrap}
 .cp-table th,.cp-table td{border-bottom:1px solid #1f3042;padding:6px 14px}

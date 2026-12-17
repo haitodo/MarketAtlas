@@ -10,7 +10,7 @@ export const outcomes=['psr_derived','pe_trailing','pb_ratio','price_change_60d_
 export const presets:Record<string,string[]>={
   '事業構造':['revenue_ttm_usd_m','revenue_yoy_pct','operating_margin_pct','cfo_margin','asset_turnover','equity_ratio'],
   '3年の持続性':['sales_cagr_3y','sales_floor_3y','op_change_3y','fcf_margin_3y','operating_margin_pct'],
-  '投資と生産性':['rd_intensity','capex_sales','sales_per_head_1y','staff_growth_1y','fcf_margin_pct_derived'],
+  '投資と生産性':['rd_intensity','capex_sales','sales_per_head_1y','staff_growth_1y','fcf_margin_pct_derived','employees'],
   '金融・資本':['annual_assets','roe_pct','net_margin_pct_derived','equity_ratio'],
 }
 export const features=[...new Set([...Object.values(presets).flat(),'roic_pct','gross_margin','op_delta',

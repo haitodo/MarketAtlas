@@ -12,18 +12,23 @@ import type {Pair,Rule} from './Productivity'
 import './company.css'
 
 type CurrencyPeriods={currency:string,periods:Financial[]}
+type StatementSource=[number,string,string?]
 export type Profile={
  industry?:string,summary?:string,staff:[number,number][],staffURL?:string,staffClass?:string,pairs?:Record<number,Pair>,
- y?:CurrencyPeriods,q?:CurrencyPeriods,caps?:Capitalization[],report?:{form:string,url:string,note:string,continuity?:string},
+ y?:CurrencyPeriods,q?:CurrencyPeriods,s?:CurrencyPeriods,caps?:Capitalization[],report?:{form:string,url:string,note:string,continuity?:string},
+ overview?:Partial<Record<Period,[string,string]>>,statementSources?:Record<string,Record<number,StatementSource[]>>,zeroSales?:[number,string],
+ submission?:[form:string,filed:string,accession:string],statementCik?:string,fdic?:string,initial?:[start:string,end:string,net:number],
+ fundAssets?:[end:string,usd:number,accession:string][],
  shareClasses?:{note:string,urls:Record<number,string>},payouts?:PayoutData,incomeFilings?:Record<number,string>
 }
-type Period='y'|'q'
+const periods={y:'通期',s:'半期',q:'四半期'}
+type Period=keyof typeof periods
 const displays={grid:'4分割',overlay:'重ね表示',multiples:'PER・PSR',payouts:'株主還元'}
 type Display=keyof typeof displays
 const salesSources={bank:'利息費用控除後の収益',bankSum:'純金利収入＋非金利収入',utility:'規制・非規制事業の営業収益合計',tax:'税込の契約収益',gross:'売上総利益＋売上原価',filing:'提出書類の売上高',report:'個別の開示資料'}
 type Point={date:number,values:(number|null)[],source?:number}
 type CardProps={title:string,points:Point[],names:string[],colors:string[],mode:'money'|'pct'|'count'|'per'|'multiple',currency:string,
- active:number|null,onPoint:(d:number|null)=>void,lock:(d:number)=>void,quarter?:boolean,bars?:boolean,options?:ReactNode,empty?:ReactNode}
+ active:number|null,onPoint:(d:number|null)=>void,lock:(d:number)=>void,quarter?:boolean,half?:boolean,bars?:boolean,options?:ReactNode,empty?:ReactNode}
 const mint='#52d9be',blue='#71b6ff',gold='#f4bd78',violet='#bba5ff'
 const when=(d:number)=>String(d).replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3')
 const time=(d:number)=>Date.parse(when(d))/86400000
@@ -31,6 +36,46 @@ const month=(d:number)=>when(d).slice(0,7)
 const margin=(v:number|null,s:number|null)=>s!=null&&s>0&&v!=null?100*v/s:null
 const numbers=(xs:(number|null)[])=>xs.filter((v):v is number=>v!=null&&Number.isFinite(v))
 const workforce='https://companiesmarketcap.com/largest-companies-by-number-of-employees/'
+function preferLocal(usd:Financial[],local:CurrencyPeriods,fin?:FinanceRow){
+ const foreign=local.periods
+ const a=usd.at(-1),b=foreign.at(-1)
+ if(!a||!b)return !!b
+ if(Math.abs(time(a[0])-time(b[0]))>16)return b[0]>a[0]
+ const salesUSD=usd.findLast(r=>r[1]!=null),salesLocal=foreign.findLast(r=>r[1]!=null)
+ if(!salesUSD||!salesLocal){
+   if(!!salesLocal!==!!salesUSD)return !!salesLocal
+ }else if(salesLocal[0]!==salesUSD[0])return salesLocal[0]>salesUSD[0]
+ if(a[0]!==b[0])return b[0]>a[0]
+ return !!fin?.note.includes(local.currency+'建て')
+}
+const filingURL=(cik:string,id:string)=>'https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+id.replaceAll('-','')+'/'+id+'-index.htm'
+function OtherFiling({profile,cik}:{profile:Profile,cik:string}){
+ const report=profile.submission!
+ const initial=profile.initial,assets=profile.fundAssets
+ return <section className="cp-other-report">
+   <h3>{initial?'初回決算（変則期）':assets?'ファンドの開示':report[0].startsWith('424B')?'上場時の目論見書':'提出資料'}</h3>
+   {initial?<><strong>純利益　{num(initial[2])} USD</strong>
+     <span>{initial[0]} 〜 {initial[1]}。通常の四半期より短いため、期間比較から除いています。</span></>:
+    assets?<><strong>1株当たり純資産（NAV）</strong>
+     {assets.slice(-4).map(([day,value,id])=><a key={day} href={filingURL(cik,id)} target="_blank" rel="noreferrer">{day}　{num(value,4)} USD <ExternalLink size={12}/></a>)}
+     <span>売上高や利益の定期決算は未収録です。</span></>:
+    <span>比較できる通期・半期・四半期の数値は未収録です。</span>}
+   <a href={filingURL(cik,report[2])} target="_blank" rel="noreferrer">{report[0]}　{report[1]} 提出 <ExternalLink size={12}/></a>
+ </section>
+}
+function StatementLinks({sources,day,overview,cik,ticker,fdic}:{sources:StatementSource[],day:number,overview?:[string,string],cik?:string|null,ticker:string,fdic?:string}){
+ return <div className="cp-sources">
+   <strong>{when(day)} の補足資料</strong>
+   {sources.map(([mask,id,prior])=><span key={id+(prior??'')}>
+     {['売上高','営業利益','FCF','設備投資等','純利益'].filter((_,i)=>mask&(1<<i)).join('・')}
+     {id==='yahoo'||id==='operating'?<a href={'https://finance.yahoo.com/quote/'+ticker.replaceAll('.','-')+'/financials/'} target="_blank" rel="noreferrer">Yahoo Finance{id==='operating'?'（営業収益）':''} <ExternalLink size={11}/></a>:
+       id==='overview'&&overview?<a href={overview[0]} target="_blank" rel="noreferrer" title={'集計の更新日 '+overview[1]}>Stock Analysis <ExternalLink size={11}/></a>:
+       id==='fdic'?<a href={fdic} target="_blank" rel="noreferrer">FDIC 銀行報告書 <ExternalLink size={11}/></a>:
+       cik&&<><a href={filingURL(cik,id)} target="_blank" rel="noreferrer">SEC提出書類 <ExternalLink size={11}/></a>
+       {prior&&<>− <a href={filingURL(cik,prior)} target="_blank" rel="noreferrer">前期までの累計 <ExternalLink size={11}/></a></>}</>}
+   </span>)}
+ </div>
+}
 const country=(s:string)=>({'United States':'米国','Japan':'日本','Canada':'カナダ','China':'中国','Taiwan':'台湾','Netherlands':'オランダ','Germany':'ドイツ','United Kingdom':'英国','Ireland':'アイルランド','France':'フランス','Switzerland':'スイス','Brazil':'ブラジル','Israel':'イスラエル','Singapore':'シンガポール','India':'インド'} as Record<string,string>)[s]||s
 function description(r:Row,p?:Profile){
  return p?.summary||r.sbi?.description||r.seed?.scarce_asset||null
@@ -46,7 +91,7 @@ type Basic={r:Row,p?:Profile,fin?:FinanceRow,data?:Financials}
 export function CompanyBrief({r,p,fin,data,open,openPeople}:Basic&{open:()=>void,openPeople:()=>void}){
  const staff=fin?.values.employees
  const usdYears=r.market?data?.network?.h[r.ticker]?.y||[]:[]
- const annual=p?.y&&(!usdYears.length||p.y.periods.at(-1)![0]>usdYears.at(-1)![0])?p.y:{periods:usdYears,currency:'USD'}
+ const annual=p?.y&&preferLocal(usdYears,p.y,fin)?p.y:{periods:usdYears,currency:'USD'}
  const last=annual.periods.findLast(row=>row[1]!=null)
  const desc=description(r,p)
  return <div className="detail-part cp-brief">
@@ -65,7 +110,7 @@ function scaleUnit(n:number,mode:CardProps['mode'],currency:string){
  if(mode==='per')return {unit:currency,factor:1}
  return n>=1000?{unit:'億 '+currency,factor:100}:{unit:'百万 '+currency,factor:1}
 }
-function TrendCard({title,points,names,colors,mode,currency,active,onPoint,lock,quarter,bars,options,empty}:CardProps){
+function TrendCard({title,points,names,colors,mode,currency,active,onPoint,lock,quarter,half,bars,options,empty}:CardProps){
  const vals=numbers(points.flatMap(p=>p.values))
  const hasData=vals.length>0
  const {unit,factor}=scaleUnit(Math.max(...vals.map(Math.abs),0),mode,currency)
@@ -107,7 +152,7 @@ function TrendCard({title,points,names,colors,mode,currency,active,onPoint,lock,
      {!bars&&<path d={points.map(({values,date},i)=>{
        const v=values[k],p=points[i-1]
        if(v==null)return ''
-       const segment=p&&p.values[k]!=null&&time(date)-time(p.date)<(quarter?132:424)
+       const segment=p&&p.values[k]!=null&&time(date)-time(p.date)<(half?220:quarter?132:424)
        return (segment?'L':'M')+X(i)+','+Y(v)
      }).join(' ')} stroke={colors[k]} strokeWidth="2.4" strokeLinejoin="round" fill="none"/>}
      {points.map(({date,values,source},i)=>{
@@ -176,19 +221,23 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
      layer('overlay');setRange(-comparison.years);setPeriod('y');setMoney('auto');pin(null);point(null)
    }
  },[comparison])
- const has=(f:Period)=>!!(p?.[f]?.periods.length||db?.[f].length)
- const freq=payouts?'y':has(period)?period:has('y')?'y':has('q')?'q':'y'
- const quarter=freq==='q'
- const extra=p?.[freq],standard=db?.[freq]||[]
- const alt=extra&&(!standard.length||money==='local'||(money==='auto'&&extra.periods.at(-1)![0]>standard.at(-1)![0]))
+ const has=(f:Period)=>!!(p?.[f]?.periods.length||(f!=='s'&&db?.[f].length))
+ const order:Period[]=period==='y'?['y','q','s']:period==='q'?['q','s','y']:['s','q','y']
+ const freq=payouts?'y':order.find(has)??'y'
+ const quarter=freq!=='y',half=freq==='s'
+ const extra=p?.[freq],standard=freq==='s'?[]:db?.[freq]||[]
+ const matched=range<0&&!quarter?p?.pairs?.[-range]:undefined
+ const onlyPayoutCurrency=payouts&&p?.payouts&&Object.keys(p.payouts).length===1?Object.keys(p.payouts)[0]:undefined
+ const preferred=onlyPayoutCurrency??matched?.[2]
+ const alt=extra&&(!standard.length||money==='local'||
+   (money==='auto'&&(preferred?preferred===extra.currency:preferLocal(standard,extra,fin))))
  const currency=alt?extra.currency:'USD'
  const full=alt?extra.periods:standard
- const multiples=useMemo(()=>valuationHistory(full,quarter,currency,p?.caps),[full,quarter,currency,p?.caps])
+ const multiples=useMemo(()=>valuationHistory(full,quarter,currency,p?.caps,half),[full,quarter,currency,p?.caps,half])
  const tall=useWideScreen('(min-width: 1800px) and (min-height: 1080px)')
  const six=tall&&Array.from(multiples.values()).some(v=>v.per!=null||v.psr!=null)
  const showMultiples=valuation||(display==='grid'&&six)
- const matched=range<0&&!quarter?p?.pairs?.[-range]:undefined
- const n=range===0?Infinity:range<0?-range+1:quarter?range*2:range
+ const n=range===0?Infinity:range<0?-range+1:freq==='q'?range*2:range
  const view=matched&&currency===matched[2]?full.filter(f=>f[0]>=matched[0]&&f[0]<=matched[1]):full.slice(-n)
  const distributions=!quarter&&(payouts||display==='grid')?payoutHistory(view,currency,p?.payouts,p?.caps):[]
  const series=(...functions:((f:Financial)=>number|null)[]):Point[]=>view.map(f=>({date:f[0],source:f[6],values:functions.map(fn=>fn(f))}))
@@ -199,7 +248,8 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
  const staff=p?.staff||[],end=staff.at(-1)?.[0]
  const staffDates=annualCount(p)
  const current=staffKey==='people'
- const staffAnnual=alt&&!quarter?full:db?.y||[]
+ const staffAnnual=quarter?(p?.y&&preferLocal(db?.y||[],p.y,fin)?p.y.periods:db?.y||[]):full
+ const staffCurrency=staffAnnual===p?.y?.periods?p.y.currency:'USD'
  const staffSlice=matched?staff.filter(([d])=>d>=matched[0]&&d<=matched[1]):staff.slice(-(range<0?n:range||Infinity))
  const staffPoints:Point[]=current?staffSlice.map(([date,val])=>({date,values:[val]})):
    staffAnnual.slice(-(range<0?n:range||Infinity)).map(f=>{
@@ -209,17 +259,21 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
  const group=useMemo(()=>cohort(r,fin,universe),[r,fin,universe])
  const reset=()=>{pin(null);point(null)}
  const lock=(d:number)=>{pin(last=>last===d?null:d);point(null)}
- const common={active,onPoint:point,lock,quarter,currency}
- const hasStaff=staff.length>1
+ const common={active,onPoint:point,lock,quarter,half,currency}
+ const hasStaff=staff.length>0
  const subannual=current&&new Set(staffSlice.map(([d])=>Math.floor(d/10000))).size<staffSlice.length
  const meta=r.market
  const localURL=fin?.url?.startsWith('https://www.sec.gov/')?fin.url:null
- const issuer=fin?.cik?'https://www.sec.gov/edgar/browse/?CIK='+fin.cik:null
+ const cik=fin?.cik||p?.statementCik
+ const issuer=cik?'https://www.sec.gov/edgar/browse/?CIK='+cik:null
  const opMode=cash==='margin'
  const rows=[...view].reverse()
  const salesKinds=[...new Set(view.flatMap(f=>f[7]?[salesSources[f[7]]]:[]))]
  const shareSource=p?.shareClasses?.urls[active??view.at(-1)?.[0]??0]
  const incomeSource=!quarter&&!alt&&p?.incomeFilings?.[active??view.at(-1)?.[0]??0]
+ const sourceDay=locked??view.at(-1)?.[0]
+ const sources=p?.statementSources?.[freq+currency]
+ const selectedSources=sourceDay&&sources?.[sourceDay]
  const shortName=(fin?.issuer||r.name).replace(/\s+-\s+.*$| Common Stock$/i,'')
  const changeDisplay=(next:Display)=>{
    layer(next)
@@ -241,11 +295,11 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
      onClick={()=>changeDisplay(key)}>{key==='grid'&&six?'6分割':displays[key]}</button>)}
    </div>
    {!payouts&&<div className="cp-switch" role="group" aria-label="決算の期間">
-    {(['y','q'] as const).map(f=><button key={f} aria-pressed={f===freq} disabled={!has(f)} onClick={()=>periodChange(f)}>{f==='y'?'通期':'四半期'}</button>)}
+    {(Object.keys(periods) as Period[]).filter(f=>f!=='s'||has(f)).map(f=><button key={f} aria-pressed={f===freq} disabled={!has(f)} onClick={()=>periodChange(f)}>{periods[f]}</button>)}
    </div>}
    <select aria-label="決算の表示期間" value={range} onChange={e=>{setRange(+e.target.value);reset()}}>
     {range<0&&<option value={range}>{matched?-range+'年比較':n+'期'}</option>}
-    <option value="5">{quarter?'10':'5'}期</option><option value="10">{quarter?'20':'10'}期</option><option value="0">全期間</option>
+    <option value="5">{freq==='q'?'10':'5'}期</option><option value="10">{freq==='q'?'20':'10'}期</option><option value="0">全期間</option>
    </select>
    {extra&&standard.length>0&&<select aria-label="決算の表示通貨" value={alt?'local':'usd'} onChange={e=>{setMoney(e.target.value);reset()}}>
      <option value="local">{extra.currency} 開示</option><option value="usd">USD 開示</option>
@@ -279,6 +333,7 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
     <div className="cp-links">
      {issuer&&<a href={issuer} target="_blank" rel="noreferrer">SEC提出一覧 <ExternalLink size={11}/></a>}
      {localURL&&<a href={localURL} target="_blank" rel="noreferrer">{fin?.form} {fin?.filed} <ExternalLink size={11}/></a>}
+     {cik&&p?.submission&&!localURL&&<a href={filingURL(cik,p.submission[2])} target="_blank" rel="noreferrer">{p.submission[0]} {p.submission[1]} <ExternalLink size={11}/></a>}
      {p?.report&&p.report.url!==localURL&&<a href={p.report.url} target="_blank" rel="noreferrer">{p.report.form} <ExternalLink size={11}/></a>}
      {p?.report?.continuity&&<a href={p.report.continuity} target="_blank" rel="noreferrer">再編の発表 <ExternalLink size={11}/></a>}
      {(showMultiples||payouts)&&shareSource&&<a href={shareSource} target="_blank" rel="noreferrer">換算株数の出典 <ExternalLink size={11}/></a>}
@@ -290,12 +345,13 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
      otherCurrency={Object.keys(p?.payouts??{}).find(c=>c!==currency)}/>:
     display!=='grid'?<Overlay {...common} comparison={comparison} rows={view} staff={staffDates} reset={reset}
       multiples={valuation?multiples:undefined}/>:<div className={'cp-charts'+(six?' cp-six':'')}>
+    {!full.length&&p?.submission&&cik?<OtherFiling profile={p} cik={cik}/>:<>
     <TrendCard {...common} title="売上高" points={series(f=>f[1])} names={['売上']} colors={[mint]} mode="money" bars
      empty={<div className="cp-nodata">{!full.length?'決算履歴は未収録です。':!view.some(f=>f[1]!=null)&&full.some(f=>f[1]!=null)?'この期間の売上高は未収録です。全期間を選ぶと、過去の値を確認できます。':'該当する売上高の開示値を確認できません。'}</div>}/>
     <TrendCard {...common} title="利益" points={series(f=>f[2],f=>f[5])} names={['営業利益','純利益']} colors={[blue,gold]} mode="money"/>
     {six&&(['per','psr'] as const).map(metric=><TrendCard {...common} key={metric} title={metric.toUpperCase()}
       points={series(f=>multiples.get(f[0])?.[metric]??null)} names={['期末概算']} colors={[metric==='per'?blue:mint]} mode="multiple"
-      options={<small>{quarter?'直近4四半期':'通期実績'}</small>}
+      options={<small>{half?'直近2半期':quarter?'直近4四半期':'通期実績'}</small>}
       empty={<div className="cp-nodata">期末時価総額と正の{metric==='per'?'純利益':'売上高'}がそろう期がありません。</div>}/>)}
     <TrendCard {...common} title="収益性・投資"
       options={<select aria-label="利益率・キャッシュフローの切替" value={cash} onChange={e=>setCash(e.target.value)}>
@@ -303,31 +359,39 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
       </select>}
       points={opMode?series(f=>margin(f[2],f[1]),f=>margin(f[5],f[1])):cash==='free'?series(f=>f[3]):series(f=>f[4])}
       names={opMode?['営業利益率','純利益率']:[cash==='free'?'FCF':'投資額']} colors={opMode?[blue,gold]:[mint]} mode={opMode?'pct':'money'} bars={!opMode}/>
-    <TrendCard {...common} title="従業員" quarter={subannual} currency={alt&&!quarter?currency:'USD'} points={hasStaff?staffPoints:[]}
+    </>}
+    <TrendCard {...common} title="従業員数" quarter={subannual} half={false} currency={staffCurrency} points={hasStaff?staffPoints:[]}
      names={[current?'人数':staffKey==='rev'?'1人当たり売上':'1人当たり営業利益']} colors={[violet]} mode={current?'count':'per'} bars
      empty={hasStaff?<div className="cp-nodata">決算日と測定日が一致するデータがありません。</div>:<><StaffComparison company={fin} group={group}/><small>人数は複数時点の記録がありません。</small></>}
      options={hasStaff?<select aria-label="従業員の表示指標" value={staffKey} onChange={e=>{setStaffKey(e.target.value);reset()}}>
        <option value="people">人数推移</option><option value="rev">売上 / 人</option><option value="op">営業利益 / 人</option></select>:undefined}/>
    </div>}
-   {display==='grid'&&!quarter&&<PayoutSummary rows={distributions} currency={currency} active={active} lock={lock} onPoint={point}
+   {display==='grid'&&!quarter&&full.length>0&&<PayoutSummary rows={distributions} currency={currency} active={active} lock={lock} onPoint={point}
      open={()=>changeDisplay('payouts')}/>}
   </div>
   {!payouts&&<div className="cp-foot">
     {locked!=null?<button className="secondary active" onClick={reset}>{when(locked)} 固定を解除 <X size={11}/></button>:<span>グラフを選ぶと同日の値を固定。矢印キーで移動できます。</span>}
-    <span>{!valuation&&'従業員は測定日別、1人当たりは期末日一致分。'}{quarter&&' * は通期と第1〜3四半期の差額。'} 欠損は空欄または「—」。</span>
+    <span>{!valuation&&'従業員は測定日別、1人当たりは期末日一致分。'}{freq==='q'&&' * は通期と第1〜3四半期の差額。'} 欠損は空欄または「—」。</span>
+    {half&&<span>半年ごとの実績。四半期への分割は行いません。</span>}
+    {!full.length&&p?.submission&&display!=='grid'&&<span className="warn">「4分割」で提出資料を確認できます。</span>}
+    {p?.statementCik&&<span className="warn">銘柄変更前の実績を含みます。現在の時価総額による倍率は保留しています。</span>}
+    {sources&&<span>数値表の † は補足のある期です。日付を固定すると資料が切り替わります。{p?.overview?.[freq]&&'Stock Analysis の純利益は普通株主帰属分です。'}</span>}
+    {p?.fdic&&<span>FDIC の収益は純金利収入と非金利収入の合計です。</span>}
+    {p?.zeroSales&&!quarter&&sourceDay===p.zeroSales[0]&&<span title={p.zeroSales[1]}>年次報告書に売上なしと明記された期は、売上高を0と表示しています。</span>}
+    {selectedSources&&<StatementLinks sources={selectedSources} day={sourceDay!} overview={p?.overview?.[freq]} cik={cik} ticker={r.ticker} fdic={p?.fdic}/>}
     {display==='grid'&&six&&<span>PER・PSRは期末の終値と開示株数による概算。「PER・PSR」で計算に使った数値を確認できます。</span>}
     {salesKinds.length>0&&<span>売上の補足に{salesKinds.join('、')}を使用。</span>}
     {p?.report&&<span>{p.report.note}</span>}
     {showMultiples&&p?.shareClasses&&<span>{p.shareClasses.note}</span>}
     {matched?.[9]&&<span className="warn">比較する2期の売上タグが異なるため、増収率は抽出に使っていません。</span>}
-    {alt&&<span>提出書類の比較期を使用。月末に丸めた期末日を含みます。</span>}
+    {alt&&<span>期末日には月末に丸められた日付を含みます。</span>}
     {active!=null&&display==='grid'&&<span>同日データのないグラフには直近値を表示します。</span>}
   </div>}
   {table&&!payouts&&<div className="cp-table"><table>
-    <caption>{quarter?'単独四半期':'通期'}決算　百万 {currency} ／ 従業員は同日測定分</caption>
+    <caption>{freq==='q'?'単独四半期':periods[freq]}決算　百万 {currency} ／ 従業員は同日測定分</caption>
     <thead><tr>{['期末日',...(showMultiples?['期末PER','期末PSR','時価総額（概算）']:[]),'売上高','営業利益','純利益','営業利益率','FCF','設備投資等','従業員数'].map(k=><th key={k}>{k}</th>)}</tr></thead>
     <tbody>{rows.map(f=><tr className={active===f[0]?'cp-focus':''} key={f[0]} onPointerEnter={()=>point(f[0])} onPointerLeave={()=>point(null)}>
-     <td><button onClick={()=>lock(f[0])}>{when(f[0])}{f[6]===1?' *':f[6]===2?' IFRS':''}</button></td>
+     <td><button onClick={()=>lock(f[0])}>{when(f[0])}{f[6]===1?' *':f[6]===2?' IFRS':''}{sources?.[f[0]]?' †':''}</button></td>
      {showMultiples&&<><td>{multiple(multiples.get(f[0])?.per)}</td><td>{multiple(multiples.get(f[0])?.psr)}</td>
       <td>{multiples.get(f[0])?.quote?num(multiples.get(f[0])!.quote![1],3):'—'}</td></>}
      {[f[1],f[2],f[5],margin(f[2],f[1]),f[3],f[4],staffDates.get(f[0])].map((n,i)=><td key={i}>{n!=null?num(n,3)+(i===3?'%':''):'—'}</td>)}</tr>)}</tbody>

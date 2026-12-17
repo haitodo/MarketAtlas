@@ -10,6 +10,7 @@ from pathlib import Path
 import duckdb
 import numpy as np
 from .company_finance import attach_company_finance, update_catalog, update_psr_ranks
+from .statements import attach_statements
 from .dcf import attach_dcf
 from .estimates import read_store
 from .leadership import attach_leadership
@@ -137,7 +138,7 @@ def add_descriptions(sbi: list[dict], path: Path):
 
 FINANCE_FEATURES = ('revenue_yoy_pct','net_margin_pct_derived','asset_turnover','equity_ratio','cfo_margin')
 
-def financial_data(con, market, metrics, path):
+def financial_data(con, market, metrics, path, *, with_statements=True):
     if not market['rows'] or not con.execute("select count(*) from information_schema.tables where table_name='finance_build'").fetchone()[0]:
         return {}
     asof,digest=con.execute("select snapshot_date,market_sha256 from finance_build").fetchone()
@@ -158,7 +159,7 @@ def financial_data(con, market, metrics, path):
     context={'metrics':{m['metric_id']:{k:m[k] for k in ('label','source','method','unit')} for m in catalog if m['grain']=='series'},
              'series':[list(r) for r in con.execute('select metric_id,observed::varchar,value,series from finance_context order by metric_id,observed,series').fetchall()]}
     notes=("全米財務の横断比較は収録した直近通期を使用。企業別の倍率グラフは各期末の株価と開示株数から概算し、四半期では連続する4期の合計を使用。"
-        "SEC開示をFigurewell、Company Facts、Framesおよび個別の提出書類から取得。非米ドルは同通貨での比率に限定。"
+        "SEC開示をFigurewell、Company Facts、Framesおよび個別の提出書類から取得。Stock Analysis と Yahoo Finance の決算集計でも補足。非米ドルは同通貨での比率に限定。"
         "年次データのない銘柄は、利用できる四半期の残高・単独四半期の指標や市況を表示します。"
         "時価総額はNasdaqの別時点の値です。日足は12月11日、分割・配当調整の仕様は未確認です。"
         "新規保有や保有集中度は対象標本に依存します。決算訂正や名簿の生存者バイアスがあり、過去の運用成績検証には使えません。")
@@ -184,13 +185,17 @@ def financial_data(con, market, metrics, path):
                 profiles[t].setdefault('pairs',{})[str(years)]=pair
         history=result.setdefault('network',{'h':{},'links':[]})['h']
         attach_company_finance(con,profiles,history,refs,ROOT/'data/company-charts.json.gz',digest,result['asOf'])
+        if with_statements:
+            attach_statements(ROOT/'data/company-statements.json.gz',digest,result['asOf'],refs,profiles,history)
         update_psr_ranks(rows,market['rows'])
         update_catalog(rows,catalog)
         result['profiles']=profiles
         attach_dcf(con,refs,market['rows'],result['asOf'],ROOT/'data/dcf-filings.json')
-    annual=sum(r['form'] in ('10-K','20-F','40-F','FWP','S-1','F-1','6-K','424B3','8-K') for r in rows)
-    q_only=sum(r['form']=='10-Q' for r in rows)
-    result['notes']=f"年次開示 {annual:,} 銘柄、四半期のみ {q_only:,} 銘柄。"+notes
+    if 'profiles' in result:
+        counts = {freq:sum(bool(history.get(t,{}).get(freq) or p.get(freq,{}).get('periods'))
+                           for t,p in profiles.items()) for freq in ('y','q','s')}
+        result['notes']=(f"企業別の決算履歴は通期 {counts['y']:,} 銘柄、四半期 {counts['q']:,} 銘柄、"
+                         f"半期 {counts['s']:,} 銘柄。"+notes)
     by_key={m['metric_id']:m for m in catalog}
     for m in metrics:
         entry=by_key[m['metric_id']]
@@ -221,7 +226,7 @@ def financial_data(con, market, metrics, path):
     return {'finance':result,'context':context}
 
 def build_dataset(db: Path | None = None, market_path: Path | None = None,
-                  descriptions_path: Path | None = None) -> dict:
+                  descriptions_path: Path | None = None, *, with_statements=True) -> dict:
     """SQLと公開範囲を固定し、非公開の原文・旧スコア等は配信しない。"""
     path=market_path or ROOT / 'data' / 'market.json'
     market=_market(path)
@@ -229,7 +234,7 @@ def build_dataset(db: Path | None = None, market_path: Path | None = None,
         seed = _rows(con, "SELECT * FROM market_explorer_seed ORDER BY seed_id")
         sbi = _rows(con, "SELECT * FROM sbi_symbol_review ORDER BY row_id")
         metrics = _rows(con, "SELECT * FROM metric_coverage ORDER BY metric_id")
-        finance=financial_data(con,market,metrics,path)
+        finance=financial_data(con,market,metrics,path,with_statements=with_statements)
     add_descriptions(sbi, descriptions_path or ROOT / "data" / "descriptions.json")
     return {
         "seed": seed,

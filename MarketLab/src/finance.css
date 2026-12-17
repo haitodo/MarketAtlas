@@ -3,7 +3,7 @@
 .finance-tab.active>svg{color:var(--teal)}
 .scope-line,.summary,.table-part .panel-bar{flex-wrap:wrap}
 .source-stamp{flex-shrink:0}
-.summary .preset-switch{color:#b8d8f8;border-color:#314d66;background:#142639}
+.summary .preset-switch{color:#b8d8f8;border-color:#314d66;background-color:#142639}
 .axis-picker{display:flex;align-items:center;gap:6px;min-width:0}
 .axis-picker .secondary{height:27px;min-width:0;max-width:100%;justify-content:space-between;color:#cddfee}
 .axis-picker svg{flex:none;color:#93aac1}

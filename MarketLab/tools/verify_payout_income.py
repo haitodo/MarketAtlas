@@ -29,11 +29,9 @@ def load_income(folder, cik, tag='NetIncomeLoss'):
         return json.load(stream)['units']['USD']
 
 
-def verify(folder):
-    with gzip.open(ROOT / 'data/company-payouts.json.gz') as stream:
-        payouts = json.load(stream)
+def proxy_candidates():
     with duckdb.connect(str(ROOT / 'data/market_lab.duckdb'), read_only=True) as db:
-        periods = db.execute("""
+        return db.execute("""
             select t.cik::int,t.begin_on,t.end_on,t.sales,t.net,t.op,x.accession
             from network_trends t join network_xbrl x using(cik,freq,begin_on,end_on)
             where t.freq='Y' and t.origin='US-GAAP' and x.tag=5
@@ -41,6 +39,11 @@ def verify(folder):
               and not exists (select 1 from network_xbrl z where z.accession=x.accession and z.tag<>5)
             order by 1,3
         """).fetchall()
+
+def verify(folder):
+    with gzip.open(ROOT / 'data/company-payouts.json.gz') as stream:
+        payouts = json.load(stream)
+    periods = proxy_candidates()
     candidates = defaultdict(dict)
     targets = defaultdict(set)
     for cik, start, end, sales, net, op, accession in periods:

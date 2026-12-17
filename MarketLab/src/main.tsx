@@ -39,6 +39,7 @@ import {useSales} from './SalesSources'
 import './workspace.css'
 const names:{[s in Scope]:string}={market:'米国上場株',sbi:'SBI掲載',finance:'全米財務',seed:'旧調査'}
 const coverageNames=['すべての銘柄','複数時点の人数あり','測定日が1日分','測定日不明','人数未収録']
+const statementNames=['すべての銘柄','通期実績あり','四半期実績あり','半期実績あり','通期売上あり','通期売上が全期未収録','定期決算が未収録','通期売上が過去のみ']
 type Tab='analysis'|'table'|'saved'
 type Transfer={from:Scope,ids:Set<string>}
 type Selection={row:Row,leader?:string}
@@ -176,6 +177,31 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const growthActive=labActive&&lab==='growth'
  const [netSet,setNet]=useState<Set<string>|null>(null)
  const [coverage,setCoverage]=useState(0)
+ const [statement,setStatement]=useState(0)
+ const statementSets=useMemo(()=>{
+   const fin=d.finance
+   if(!fin?.profiles||!fin.network||!(finance||u.scope==='market'))return
+   const sets=statementNames.map(()=>new Set<string>())
+   for(const {ticker} of fin.rows){
+     const history=fin.network.h[ticker],profile=fin.profiles[ticker]
+     const annual=!!(history?.y.length||profile?.y?.periods.length)
+     const quarter=!!(history?.q.length||profile?.q?.periods.length)
+     const half=!!profile?.s?.periods.length
+     const sales=history?.y.some(row=>row[1]!=null)||profile?.y?.periods.some(row=>row[1]!=null)
+     sets[0].add(ticker)
+     if(annual)sets[1].add(ticker)
+     if(quarter)sets[2].add(ticker)
+     if(half)sets[3].add(ticker)
+     sets[sales?4:5].add(ticker)
+     if(!annual&&!quarter&&!half)sets[6].add(ticker)
+     if(sales){
+       const ends=[history?.y.at(-1),profile?.y?.periods.at(-1)]
+       const latest=Math.max(...ends.map(r=>r?.[0]??0))
+       if(!ends.some(r=>r?.[0]===latest&&r[1]!=null))sets[7].add(ticker)
+     }
+   }
+   return sets
+ },[d.finance,finance,u.scope])
  const [dcfOnly,setDcfOnly]=useState(false)
  const dcfReady=useMemo(()=>{
    const data=d.finance
@@ -243,12 +269,13 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     (!benefit||benefitMatch(benefits?.[r.ticker],benefit))&&
     (!review||reviewMatch(reviews?.[r.ticker],review))&&
     (!coverage||coverageByTicker?.get(r.ticker)===coverage)&&
+    (!statement||statementSets?.[statement].has(r.ticker))&&
     (!dcfOnly||dcfReady?.has(r.id))&&
     (!leadFilter||r.leaders?.some(leadershipFilters[leadFilter-1][1]))&&
     (!subset||subset.ids.has(r.id))&&(!netSet||netSet.has(r.ticker))&&
     (!region||region.ids.has(r.id))&&(!groups.length||groups.includes(r.groups[group]))&&(!pinsOnly||saved.has(r.id))&&(!core||r.market?.kind==='普通株等')&&(!idx||r.market?.sp500)&&
     (!normalQuery||r.search.includes(normalQuery)||r.sbi?.description?.toLowerCase().includes(normalQuery))&&within(r,brushes)
- ),[all,shown,pinRows,groups,group,brushes,normalQuery,pinsOnly,core,idx,saved,region,subset,netSet,peerSet,coverage,coverageByTicker,dcfOnly,dcfReady,leadFilter,review,reviews,benefit,benefits,omitted,cuts,culture,cultureRule,cultureFilter])
+ ),[all,shown,pinRows,groups,group,brushes,normalQuery,pinsOnly,core,idx,saved,region,subset,netSet,peerSet,coverage,coverageByTicker,statement,statementSets,dcfOnly,dcfReady,leadFilter,review,reviews,benefit,benefits,omitted,cuts,culture,cultureRule,cultureFilter])
  const result=useMemo(()=>!shown&&rule&&d.finance?screen(pool,d.finance,rule):null,[pool,rule,d.finance,shown])
  const tableSearch=shown?savedQuery:tableQuery
  const base=useMemo(()=>searchRows(result?result.hits.map(x=>x.r):pool,tableSearch),[pool,result,tableSearch])
@@ -331,7 +358,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
   for(const r of list){const g=r.groups[group];m.set(g,(m.get(g)??0)+1)}
   return m
  },[list,group])
- const isFiltered=outlookOnly||!!tableQuery||dcfOnly||!!growthSet||!!peerSet||!!cultureFilter||!!excluded.length||!!cuts.length||groups.length>0||!!query||pinsOnly||core||idx||!!Object.keys(brushes).length||!!region||!!subset||!!netSet||!!rule||!!coverage||!!leadFilter||!!review||!!benefit
+ const isFiltered=outlookOnly||!!tableQuery||dcfOnly||!!statement||!!growthSet||!!peerSet||!!cultureFilter||!!excluded.length||!!cuts.length||groups.length>0||!!query||pinsOnly||core||idx||!!Object.keys(brushes).length||!!region||!!subset||!!netSet||!!rule||!!coverage||!!leadFilter||!!review||!!benefit
  const transfers=useMemo(()=>{
    if(!isFiltered||!ordered.length||shown)return []
    return (Object.keys(universes) as Scope[]).filter(s=>s!==u.scope&&universes[s].rows.length>0).map(scope=>{
@@ -349,7 +376,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const reset=()=>{
    searchTable('');setOutlookFilter(initialFilters);limitOutlook(outlookActive);sortMarket(outlookActive?['outlook',1]:defaultSort)
    setGrowthView(standardView);limitGrowth(false)
-   GS([]);Q('');B({});PO(false);CO(false);I(false);V(null);mark(null);setCuts([]);omit([]);keep(null);setNet(null);setPeerSet(null);setCoverage(0);setDcfOnly(false);setLeadFilter(0);setBenefit(null);showBenefit(false);reviewFilter(null);reveal(false);filterStaff(null);showEditor(false);setCultureRule(emptyCulture)
+   GS([]);Q('');B({});PO(false);CO(false);I(false);V(null);mark(null);setCuts([]);omit([]);keep(null);setNet(null);setPeerSet(null);setCoverage(0);setStatement(0);setDcfOnly(false);setLeadFilter(0);setBenefit(null);showBenefit(false);reviewFilter(null);reveal(false);filterStaff(null);showEditor(false);setCultureRule(emptyCulture)
  }
  const pick=useCallback((r:Row)=>{
    A(r.id);V(null);SA(!profileOpen)
@@ -555,6 +582,9 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  {coverageByTicker&&<label>従業員数 <select aria-label="従業員数の収録状況" value={coverage} onChange={e=>setCoverage(+e.target.value)}>
    {coverageNames.map((title,i)=><option key={title} value={i}>{title}</option>)}
  </select></label>}
+ {statementSets&&<label>決算 <select aria-label="決算の収録状況" title="全銘柄の件数。通貨を問わず1期以上、売上ゼロも収録に含みます。" value={statement} onChange={e=>setStatement(+e.target.value)}>
+   {statementNames.map((title,i)=><option key={title} value={i}>{title}（{num(statementSets[i].size)}）</option>)}
+ </select></label>}
  <label><input type="checkbox" checked={pinsOnly} onChange={()=>PO(!pinsOnly)}/>保存銘柄のみ</label>
  {!seed&&<label><input type="checkbox" checked={core} onChange={()=>CO(!core)}/>普通株等のみ</label>}
  {dcfReady&&<label><input type="checkbox" checked={dcfOnly} onChange={()=>setDcfOnly(!dcfOnly)}/>逆DCF基礎データあり</label>}
@@ -564,12 +594,13 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
   {tableQuery&&<button aria-label="一覧の検索を解除" onClick={()=>searchTable('')}>一覧検索 · {tableQuery}<X/></button>}
   {outlookOnly&&<button aria-label="AI恩恵・1年の絞り込みを解除" onClick={()=>{
      limitOutlook(false);setOutlookFilter(initialFilters);if(lab==='outlook')openLab(null)
-  }}>AI恩恵・1年{outlookFilter.route&&' · '+outlookFilter.route}{outlookFilter.effect&&' · '+outlookFilter.effect}{outlookFilter.sector&&' · '+outlookFilter.sector}{outlookFilter.query&&' · '+outlookFilter.query}<X/></button>
+  }}>AI恩恵・1年{outlookFilter.route&&' · '+outlookFilter.route}{outlookFilter.effect&&' · '+outlookFilter.effect}{outlookFilter.sector&&' · '+outlookFilter.sector}{outlookFilter.query&&' · '+outlookFilter.query}<X/></button>}
   {dcfOnly&&<button onClick={()=>setDcfOnly(false)}>逆DCF基礎データあり<X/></button>}
   {growthSet&&<button aria-label="織り込み比較の絞り込みを解除" onClick={()=>{limitGrowth(false);setGrowthView(standardView)}}>織り込み比較 · {num(list.length)}銘柄<X/></button>}
   {peerSet&&<button aria-label="多軸比較の絞り込みを解除" onClick={()=>setPeerSet(null)}>多軸比較 · {peerSet.ticker} 基準 · {peerSet.ids.size}銘柄<X/></button>}
   {cultureFilter&&<button className="ct-chip" aria-label="風土条件を解除" onClick={()=>setCultureRule(emptyCulture)}>風土 · {cultureFilter}<X/></button>}
   {!!coverage&&<button onClick={()=>setCoverage(0)}>従業員数 · {coverageNames[coverage]}<X/></button>}
+  {!!statement&&<button onClick={()=>setStatement(0)}>決算 · {statementNames[statement]}<X/></button>}
   {!!leadFilter&&<button onClick={()=>setLeadFilter(0)}>創業者・CEO · {leadershipFilters[leadFilter-1][0]}<X/></button>}
   {benefit&&<button aria-label="全米AI恩恵を解除" onClick={endBenefits}>全米AI恩恵 · {benefit.proof} · {list.length}銘柄<X/></button>}
   {review&&<button aria-label="AI検証を解除" onClick={clearReview}>AI検証 75{Object.values(review).filter(Boolean).map(x=>' · '+x)}<X/></button>}
