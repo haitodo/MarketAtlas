@@ -1,0 +1,557 @@
+[
+  {
+    "ticker": "AMZN",
+    "highlight": "買い物支援AIの増収分を年換算約120億ドルと推計",
+    "name": "Amazon",
+    "industry": "通販・物流",
+    "effects": [
+      "増収",
+      "費用削減"
+    ],
+    "scores": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "fact": "買い物支援AIによる2025年の増分売上を年換算約120億ドルと会社が推計。2026年9月までの1年でAlexa for Shoppingの利用者は4億人超。倉庫内のロボット移動もAIで最適化。",
+    "partner": "Anthropicと学習・推論用のAWS供給を拡大。小売の成果とは別契約で、計算資源を提供する側でもある。",
+    "moat": "購買履歴から在庫、倉庫、配送、返品まで自社網でつなぎ、推薦から配達完了まで検証できる。",
+    "thesis": "比較・定期注文の自動化で購入率が上がり、倉庫の移動短縮が出荷当たりの原価を下げれば小売利益が伸びる。",
+    "risk": "外部AIが購買の窓口を握ると広告収入が圧迫される。主にAI設備投資が膨らみ、2026年9月までの12カ月のフリーキャッシュフローは424億ドルの赤字。",
+    "watch": "北米・海外の営業利益率、売上に対する出荷関連費、買い物AIの再利用率",
+    "sources": [
+      {
+        "date": "2026-10-29",
+        "title": "Amazon｜7〜9月期の利用状況",
+        "url": "https://ir.aboutamazon.com/files/doc_earnings/2026/q3/earnings-result/AMZN-Q3-2026-Earnings-Release.pdf#page=3"
+      },
+      {
+        "date": "2026-02-05",
+        "title": "Amazon｜Rufusの増分売上推計",
+        "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/"
+      },
+      {
+        "date": "2025-06-30",
+        "title": "Amazon｜DeepFleetの仕組み",
+        "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model"
+      },
+      {
+        "date": "2026-04-20",
+        "title": "Anthropic｜AWSとの計算基盤契約",
+        "url": "https://www.anthropic.com/news/anthropic-amazon-compute"
+      }
+    ]
+  },
+  {
+    "ticker": "TSM",
+    "highlight": "製造工程の制御と微細な欠陥の検出にAIを採用",
+    "name": "TSMC",
+    "industry": "半導体製造",
+    "effects": [
+      "費用削減",
+      "研究開発",
+      "増収"
+    ],
+    "scores": [
+      4,
+      5,
+      5,
+      4
+    ],
+    "fact": "工程制御と外観検査に機械学習を利用。NVIDIAは計算リソグラフィでCPU比20〜50%の費用効率または処理時間の改善を報告。GPU高速化を含む工程単位の比較。",
+    "partner": "NVIDIAの画像認識・計算技術を工場に採用し、同社の半導体の製造にも協力。技術供給が双方向に及ぶ。",
+    "moat": "先端工場、工程ごとの検査履歴、量産ノウハウと顧客認定を同時に再現するのは難しい。",
+    "thesis": "欠陥発見と工程条件の調整が早まれば、量産立ち上げ時の不良と再加工が減り、同じ設備で出荷できる良品が増える。",
+    "risk": "他社も同じ検査ツールを使える。2026年7〜9月の粗利率は主に2nmの立ち上げで前四半期比1.3ポイント低下。海外工場の初期費用や輸出規制も重い。",
+    "watch": "先端プロセス売上構成、粗利率、新工場の採算と量産立ち上げの進捗",
+    "sources": [
+      {
+        "date": "2026-05-31",
+        "title": "NVIDIA・TSMC｜工場での検査・工程制御",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-and-tsmc-bring-ai-into-fabs-to-advance-semiconductor-design-and-manufacturing"
+      },
+      {
+        "date": "2026-10-15",
+        "title": "TSMC｜2nmと粗利率",
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-10/f53a64fd40fc0b453f94e077e5aba8cad506f27b/3Q26%20ManagementReport.pdf#page=2"
+      },
+      {
+        "date": "2026-12-01",
+        "title": "NVIDIA｜米国製造網での連携",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers"
+      }
+    ]
+  },
+  {
+    "ticker": "ABNB",
+    "highlight": "全サポート案件の約40%を有人対応なしで解決",
+    "name": "Airbnb",
+    "industry": "宿泊仲介",
+    "effects": [
+      "費用削減",
+      "人員効率",
+      "研究開発"
+    ],
+    "scores": [
+      5,
+      4,
+      4,
+      5
+    ],
+    "fact": "2026年7〜9月は全サポート案件の約40%を無人解決し、前四半期の約3分の1から上昇。AI利用で有人対応が減り、同部門の専門・外部サービス費が前年同期比2,600万ドル減少。",
+    "partner": "OpenAIとの契約で開発チームのモデル利用を拡大。サポート自動化の全てが同社の技術によるとは確認できない。",
+    "moat": "物件ごとの予約条件、本人確認、レビュー、決済・返金処理を一体で運営し、問い合わせを解決まで進められる。",
+    "thesis": "予約が増えても定型の変更・照会を自動で処理できれば、繁忙期の追加採用や外部委託の伸びを抑えられる。",
+    "risk": "旅行検索の入口は汎用AIでも代替可能。同四半期は人件費や顧客補償費が増え、運営・サポート費全体は8%増加。",
+    "watch": "全案件の無人解決率、予約泊数当たりの運営・サポート費、再問い合わせ",
+    "sources": [
+      {
+        "date": "2026-11",
+        "title": "Airbnb・SEC｜運営・サポート費の内訳",
+        "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000032/abnb-20260930.htm"
+      },
+      {
+        "date": "2026-11-05",
+        "title": "Airbnb｜第3四半期の全件解決率",
+        "url": "https://news.airbnb.com/airbnb-q3-2026-financial-results"
+      },
+      {
+        "date": "2026-09-23",
+        "title": "Airbnb｜OpenAIとの開発支援契約",
+        "url": "https://news.airbnb.com/expanding-access-to-openai-frontier-models-including-gpt-6-astra"
+      }
+    ]
+  },
+  {
+    "ticker": "MELI",
+    "highlight": "財務部門で業務時間を約2割捻出",
+    "name": "Mercado Libre",
+    "industry": "中南米の通販・決済",
+    "effects": [
+      "費用削減",
+      "人員効率",
+      "研究開発"
+    ],
+    "scores": [
+      5,
+      5,
+      3,
+      5
+    ],
+    "fact": "2026年7〜9月期の株主書簡で財務部門の業務時間を約2割捻出し、技術部門の産出量が1年で倍増と報告。AI検索の増収効果は追加のモデル費用を上回ると説明。",
+    "partner": "自社の開発基盤VerdiでOpenAIのGPTを利用。問い合わせの仲裁などにも活用。",
+    "moat": "地域固有の配送網と店舗、決済・不正検知の実取引データを束ねられる。",
+    "thesis": "保守や一次審査の工数を新機能と取引拡大に振り向け、取引当たりの技術・サポート費を抑える。",
+    "risk": "他社もコード生成を導入できる。同四半期は全社営業利益が前年同期比6%減。物流投資や貸倒費用で効率化が相殺され得る。",
+    "watch": "取引件数に対する開発費・顧客対応費、貸倒引当、営業利益率",
+    "sources": [
+      {
+        "date": "2026-11-04",
+        "title": "Mercado Libre｜技術・財務部門と全社損益",
+        "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000027/meli-20260930xex991.htm"
+      },
+      {
+        "date": "2026-08-05",
+        "title": "Mercado Libre｜開発工程の自動化",
+        "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000021/meli-20260805xex991.htm"
+      },
+      {
+        "date": "2026-05-07",
+        "title": "SEC｜技術部門の生産性",
+        "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000014/0001099590-26-000014-index.htm"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "OpenAI｜Verdiの導入事例",
+        "url": "https://openai.com/index/mercado-libre/"
+      }
+    ]
+  },
+  {
+    "ticker": "NIQ",
+    "highlight": "開発やデータ運用の効率化でサービス原価が低下",
+    "name": "NielsenIQ",
+    "industry": "消費データ",
+    "effects": [
+      "費用削減",
+      "人員効率",
+      "増収"
+    ],
+    "scores": [
+      4,
+      5,
+      5,
+      4
+    ],
+    "fact": "2025年の通期発表で、開発・データ運用・営業・管理部門へのAI導入が生産性向上とサービス提供コスト低下に寄与したと説明。効果額は未分離。",
+    "partner": "The OpenAI Deployment Companyと協力し、NIQ Optiqの消費分析を顧客のAI環境で使えるよう拡張。",
+    "moat": "小売各社から収集して商品別に整備した実売データと継続的な利用許諾が必要。公開情報だけでは補えない。",
+    "thesis": "データの整備と定例分析を自動化し、顧客を増やしても人員の増加を抑える。既存契約へのAI分析機能の追加も見込む。",
+    "risk": "小売企業のデータ直販や顧客接点の移転が弱点。利益率改善にはGfK統合、人員再編、前年の上場に伴う株式報酬費用の反動も含まれる。",
+    "watch": "為替・買収影響を除く売上成長、データ費用率、再編費用と顧客更新",
+    "sources": [
+      {
+        "date": "2026-08-25",
+        "title": "NIQ｜データ連携の共同展開",
+        "url": "https://nielseniq.com/global/en/news-center/2026/niq-deployco-consumer-intelligence-enterprise-workflows/"
+      },
+      {
+        "date": "2026-02-27",
+        "title": "NIQ・SEC｜サービス提供コスト",
+        "url": "https://www.sec.gov/Archives/edgar/data/2054696/000162828026012571/niqpressrelease-q425.htm"
+      },
+      {
+        "date": "2026-11",
+        "title": "NIQ・SEC｜販管費減少の内訳",
+        "url": "https://www.sec.gov/Archives/edgar/data/2054696/000162828026073089/niq-20260930.htm"
+      },
+      {
+        "date": "2026-11-12",
+        "title": "NIQ｜第3四半期決算と再編",
+        "url": "https://investors.nielseniq.com/news/news-details/2026/NIQ-Announces-Third-Quarter-2026-Results/"
+      }
+    ]
+  },
+  {
+    "ticker": "DASH",
+    "highlight": "配達員の登録・初回準備の質問を約95%解決",
+    "name": "DoorDash",
+    "industry": "地域配送",
+    "effects": [
+      "費用削減",
+      "人員効率"
+    ],
+    "scores": [
+      5,
+      4,
+      3,
+      5
+    ],
+    "fact": "2026年9月時点でDashBuddyを20万人超が利用。配達員登録・初回配達準備中の質問の約95%を解決。全配達時のトラブルは対象外。",
+    "partner": "顧客対応や投稿審査にOpenAIのAPIを導入。DashBuddyに使うモデルの内訳は未確認。",
+    "moat": "商圏ごとの加盟店・配達員の密度、実際の配達所要時間と店舗ルールが障壁。",
+    "thesis": "登録案内の自動化で新規配達員の稼働を早め、地域を広げてもサポートの増員を抑える。",
+    "risk": "質問対応は模倣しやすい。解決率が高くても途中離脱や配達員への奨励金が減らなければ利益への寄与は小さい。",
+    "watch": "初回配達への移行率、注文当たりの直接費と貢献利益",
+    "sources": [
+      {
+        "date": "2026-09-30",
+        "title": "DoorDash｜DashBuddyの対象と解決率",
+        "url": "https://about.doordash.com/en-us/news/dashbuddy"
+      },
+      {
+        "date": "2025-08-18",
+        "title": "OpenAI｜サポート基盤への導入",
+        "url": "https://openai.com/index/doordash-mariana-garavaglia/"
+      }
+    ]
+  },
+  {
+    "ticker": "UBER",
+    "highlight": "運転者の習熟を支援、音声による配車にも活用",
+    "name": "Uber",
+    "industry": "配車・配送",
+    "effects": [
+      "増収",
+      "人員効率"
+    ],
+    "scores": [
+      4,
+      5,
+      3,
+      4
+    ],
+    "fact": "ドライバー向けAIは収入や地域需要を説明。経験者にも繰り返し利用され、新人の習熟が早まったと担当者が説明。金額の開示はない。",
+    "partner": "OpenAIのモデルを用途別に選択し、音声操作にはRealtime APIを利用。",
+    "moat": "地域ごとの許認可対応に加え、多数の運転者と利用者から実時間の需給データが集まる。",
+    "thesis": "新人が早く稼働し、需要に合わせた待機場所の選択が進めば、同じ稼働時間で完了できる配車が増える。",
+    "risk": "自動運転事業者や汎用AIによる直接配車で仲介手数料が圧迫され得る。運転者の効率化が自社の人件費減に直結するわけではない。",
+    "watch": "稼働運転者当たり配車件数、待ち時間、配車部門の取扱高当たり利益",
+    "sources": [
+      {
+        "date": "2026-05-06",
+        "title": "OpenAI・Uber｜運転者支援と音声予約",
+        "url": "https://openai.com/index/uber/"
+      }
+    ]
+  },
+  {
+    "ticker": "SHOP",
+    "highlight": "AI経由の注文が前年同期の3.3倍に",
+    "name": "Shopify",
+    "industry": "通販基盤",
+    "effects": [
+      "増収"
+    ],
+    "scores": [
+      4,
+      4,
+      5,
+      4
+    ],
+    "fact": "2026年11月の発表によると、直前の四半期にAI経由の店舗流入は前年同期の2.6倍、注文は3.3倍。全取引に占める比率は不明。",
+    "partner": "GoogleとAIによる商取引の共通仕様UCPを共同開発。ChatGPTやMicrosoft Copilotにも接続。",
+    "moat": "加盟店の商品台帳、在庫、決済、返品処理を一体で扱い、複数のAIにまとめて接続できる。",
+    "thesis": "従来の検索で見つけにくい商品への流入が増え、決済まで引き受ける取引が増えると手数料増につながる。",
+    "risk": "公開規格は他社にも使える。大手AIが直接決済を担い、既存の注文経路を置き換えるだけなら収益は伸びにくい。",
+    "watch": "流通総額、決済利用比率、AI経由注文の全体比と粗利額",
+    "sources": [
+      {
+        "date": "2026-11-13",
+        "title": "Shopify｜流入と注文数の変化",
+        "url": "https://www.shopify.com/news/a-stronger-network"
+      },
+      {
+        "date": "2026-01-11",
+        "title": "Shopify｜Googleとの規格開発",
+        "url": "https://www.shopify.com/news/ai-commerce-at-scale"
+      }
+    ]
+  },
+  {
+    "ticker": "SNPS",
+    "highlight": "半導体設計の特定の検証工程で最大50倍の高速化を実演",
+    "name": "Synopsys",
+    "industry": "半導体設計支援",
+    "effects": [
+      "増収",
+      "研究開発"
+    ],
+    "scores": [
+      3,
+      5,
+      5,
+      3
+    ],
+    "fact": "2026年7月に設計検証を自動化する技術を実演。特定の検証工程で最大50倍の高速化を示した。顧客の平均的な短縮率や売上への寄与は未確認。",
+    "partner": "OpenAIと専用モデルGPT-Synopsysの複数年の共同開発・収益分配・共同販売に合意。実演にはNVIDIA技術を活用。",
+    "moat": "設計検証ツール、半導体設計資産、製造プロセスへの対応履歴があり、誤りのコストが高く乗り換えに時間がかかる。",
+    "thesis": "検証の反復を短縮できれば、既存顧客が試験導入から追加契約に進む可能性。新モデルの本格収益は翌年以降にもずれ得る。",
+    "risk": "Cadenceも自動化を進め、AI側に収益を分配する必要がある。買収による売上増を分けて見る。",
+    "watch": "本番稼働顧客、検証製品の追加契約、買収影響を除く設計自動化部門の成長",
+    "sources": [
+      {
+        "date": "2026-09-30",
+        "title": "Synopsys｜OpenAIと収益分配契約",
+        "url": "https://news.synopsys.com/2026-09-30-OpenAI-and-Synopsys-Announce-GPT-Synopsys-Frontier-Intelligence-to-Revolutionize-Chip-Design"
+      },
+      {
+        "date": "2026-07-26",
+        "title": "Synopsys｜NVIDIAと設計検証を実演",
+        "url": "https://news.synopsys.com/2026-07-26-Synopsys-Showcases-Comprehensive-Autonomous-Engineering-Workflows-from-Silicon-to-Systems%2C-Developed-with-NVIDIA-Technology"
+      }
+    ]
+  },
+  {
+    "ticker": "CDNS",
+    "highlight": "顧客の設計検証の一部で負担が約10分の1に",
+    "name": "Cadence",
+    "industry": "半導体設計支援",
+    "effects": [
+      "増収",
+      "研究開発"
+    ],
+    "scores": [
+      4,
+      5,
+      4,
+      4
+    ],
+    "fact": "ChipStackをNVIDIA、Qualcommなどが初期導入。Alteraは一部の検証作業の負担が従来の約10分の1になったと説明。顧客側の事例。",
+    "partner": "NVIDIAのモデルと実行環境を設計自動化製品に統合。NVIDIA自身も初期の利用企業。",
+    "moat": "検証ツールの精度、顧客の設計環境への組み込み、過去の検証資産が乗り換えを難しくする。",
+    "thesis": "初期導入先が試験設計や不具合解析にも利用を広げれば、既存ライセンスへの追加販売が増える。",
+    "risk": "汎用の開発AIとSynopsysが競合。作業短縮がライセンス数の減少を招く恐れもある。",
+    "watch": "有料の本番導入社数、設計製品売上、受注残の増加と粗利率",
+    "sources": [
+      {
+        "date": "2026-02-10",
+        "title": "Cadence｜初期顧客とAlteraの検証事例",
+        "url": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-unleashes-chipstack-ai-super-agent-pioneering-a-new.html"
+      },
+      {
+        "date": "2026-06-01",
+        "title": "Cadence｜NVIDIA技術との統合",
+        "url": "https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-Unveils-Industrys-First-Fully-Autonomous-Virtual-Engineer-for-Chip-Design-06-01-2026/"
+      }
+    ]
+  },
+  {
+    "ticker": "MSFT",
+    "highlight": "Microsoft 365 Copilotの有料契約が3千万席超",
+    "name": "Microsoft",
+    "industry": "業務ソフト・クラウド",
+    "effects": [
+      "増収"
+    ],
+    "scores": [
+      4,
+      5,
+      5,
+      4
+    ],
+    "fact": "2026年6月期末にMicrosoft 365 Copilotの有料契約が3千万席を突破。利用頻度や契約当たりの純増益は未開示。",
+    "partner": "OpenAIの主要クラウドパートナー。2026年4月の契約改定で他クラウドでの提供余地も広がり、独占性には限界がある。",
+    "moat": "既存の法人契約、社内文書のアクセス権管理、業務アプリとクラウド運用を一体提供できる。",
+    "thesis": "文書作成や会議後の処理で時間短縮を確認した顧客が契約を他部署に広げれば、利用者当たり売上が伸びる。",
+    "risk": "AI企業の直接販売や既存契約への値引きで単価上昇が弱くなる。推論用設備の償却負担にも注意。",
+    "watch": "有料席数、法人向け単価、クラウド粗利率と設備投資",
+    "sources": [
+      {
+        "date": "2026-07-29",
+        "title": "Microsoft｜6月期決算説明会",
+        "url": "https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q4"
+      },
+      {
+        "date": "2026-04-27",
+        "title": "OpenAI｜契約の変更点",
+        "url": "https://openai.com/index/next-phase-of-microsoft-partnership/"
+      }
+    ]
+  },
+  {
+    "ticker": "CRM",
+    "highlight": "Agentforceの年間経常収益が15億ドル超",
+    "name": "Salesforce",
+    "industry": "顧客管理",
+    "effects": [
+      "増収",
+      "費用削減",
+      "人員効率"
+    ],
+    "scores": [
+      4,
+      4,
+      5,
+      4
+    ],
+    "fact": "2026年7月期のAgentforce年間経常収益は15億ドル超。Slackbotなどを集計に追加。自社の問い合わせ対応にもAIを導入。",
+    "partner": "OpenAIとの連携を拡大し、ChatGPTから顧客情報を使って業務を進める機能をベータ提供。",
+    "moat": "企業ごとの顧客台帳、商談履歴、権限、業務手順が蓄積されており、基幹データの移行負担が大きい。",
+    "thesis": "問い合わせの一次処理を自動化して自社対応費を抑え、顧客にも同じ用途で従量課金を広げる。",
+    "risk": "汎用AIがユーザーの操作窓口を握れば席数減や価格圧力が生じる。年間経常収益は当期の会計売上と異なる。",
+    "watch": "同一範囲でのAI契約額、実運用件数、既存の契約席数とサポート費",
+    "sources": [
+      {
+        "date": "2026-12-02",
+        "title": "OpenAI｜Salesforceとの連携拡大",
+        "url": "https://openai.com/index/expanding-our-salesforce-partnership/"
+      },
+      {
+        "date": "2026-08-26",
+        "title": "Salesforce・SEC｜収益集計の変更",
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/0001108524-26-000187-index.htm"
+      },
+      {
+        "date": "日付記載なし",
+        "title": "Salesforce｜自社のサポート運用",
+        "url": "https://www.salesforce.com/agentforce/use-cases/customer-zero/"
+      }
+    ]
+  },
+  {
+    "ticker": "GOOGL",
+    "highlight": "Geminiで四半期に15億件超の広告素材を作成",
+    "name": "Alphabet",
+    "industry": "検索・広告",
+    "effects": [
+      "増収"
+    ],
+    "scores": [
+      4,
+      5,
+      4,
+      4
+    ],
+    "fact": "2026年7〜9月にGeminiで作成した広告素材は15億件超。AI Maxを利用したTelstraでは注文1件当たりの獲得費が36%下がったと紹介。広告主1社の事例。",
+    "partner": "Anthropic、Broadcomと次世代TPUの提供で合意。2027年からの稼働予定で、広告の改善は自社モデルによる。",
+    "moat": "検索意図、広告入札と配信後の反応を結びつける規模が大きく、計算基盤も自社設計。",
+    "thesis": "多言語や長い検索文にも広告を合わせやすくなり、従来は広告を表示できなかった検索から収益を得られる。",
+    "risk": "外部の対話AIに検索が移り、自社の回答だけでも閲覧が完結する。推論費が増えれば検索当たりの利益が落ちる。",
+    "watch": "検索広告収入、トラフィック獲得費、サービス部門の営業利益率",
+    "sources": [
+      {
+        "date": "2026-10-28",
+        "title": "Alphabet｜第3四半期の広告事例",
+        "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx"
+      },
+      {
+        "date": "2026-04-06",
+        "title": "Anthropic｜Google・Broadcomとの契約",
+        "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
+      }
+    ]
+  },
+  {
+    "ticker": "META",
+    "highlight": "広告推薦の改善でFacebookのクリックが3.5%増",
+    "name": "Meta Platforms",
+    "industry": "SNS広告",
+    "effects": [
+      "増収"
+    ],
+    "scores": [
+      4,
+      5,
+      4,
+      4
+    ],
+    "fact": "2025年10〜12月の広告順位モデルなどの改善でFacebookの広告クリックが3.5%増加したと報告。2026年7〜9月は訴訟関連費用99億ドルを計上。",
+    "partner": "NVIDIAと複数年のインフラ連携。自社の広告推薦モデルの強化を外部の計算技術が支える。",
+    "moat": "投稿への反応、広告主の目的、配信後の行動を大規模に学習し、複数の自社アプリで実験できる。",
+    "thesis": "同じ閲覧時間で購買につながる広告をより多く出せれば、広告主が予算を増やし、表示単価が上がる。",
+    "risk": "動画推薦や素材生成は他社も改善中。個人情報規制や設備費が逆風。人員減少をAIの効果と断定できない。",
+    "watch": "広告単価と表示数、設備の減価償却費、訴訟費用を考慮した利益率",
+    "sources": [
+      {
+        "date": "2026-01-28",
+        "title": "Meta｜広告順位の改善",
+        "url": "https://about.fb.com/news/2026/01/2026-ai-drives-performance/"
+      },
+      {
+        "date": "2026-02-17",
+        "title": "NVIDIA｜インフラの提携",
+        "url": "https://nvidianews.nvidia.com/news/meta-builds-ai-infrastructure-with-nvidia"
+      },
+      {
+        "date": "2026-10-21",
+        "title": "Meta｜第3四半期の特殊費用",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/"
+      }
+    ]
+  },
+  {
+    "ticker": "RDDT",
+    "highlight": "初期試験で広告主の顧客獲得単価が17%低下",
+    "name": "Reddit",
+    "industry": "コミュニティ広告",
+    "effects": [
+      "増収"
+    ],
+    "scores": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "fact": "2026年9月に広告配信を自動化するMaxを全広告主に開放。初期テストで顧客獲得単価が17%低下し、成果件数は27%超増加。広告主側の数値。",
+    "partner": "OpenAIにデータAPIへのアクセスを提供し、Redditは同社のAIモデルを活用する提携を発表。Maxとの直接の関係は未確認。",
+    "moat": "専門分野別の会話履歴、独自の投票や管理の仕組み、更新を続ける参加者のネットワークがある。",
+    "thesis": "広告の対象選びと予算配分を自動化し、小規模な広告主の継続利用が進めば利用者当たりの広告収入が増える。",
+    "risk": "AIが回答を要約して原サイトへの訪問を減らす恐れ。類似の広告機能は競合の大手SNSでも使える。",
+    "watch": "利用者当たり売上、外部検索からの流入、継続広告主と契約更新",
+    "sources": [
+      {
+        "date": "2026-09-03",
+        "title": "Reddit｜Maxの配信テスト",
+        "url": "https://redditinc.com/news/performance-unlocked-reddit-max-campaigns-are-now-available-to-all-advertisers"
+      },
+      {
+        "date": "2024-05-16",
+        "title": "OpenAI｜Redditとの提携発表",
+        "url": "https://openai.com/index/openai-and-reddit-partnership/"
+      }
+    ]
+  }
+]

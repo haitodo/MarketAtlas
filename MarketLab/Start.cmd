@@ -3,6 +3,12 @@ setlocal
 cd /d "%~dp0"
 set "PYTHONDONTWRITEBYTECODE=1"
 set "OPENBLAS_NUM_THREADS=4"
+where.exe uv >nul 2>&1
+if errorlevel 1 if exist "..\MarketAtlas.html" (
+    echo uv unavailable. Opening the offline Market Atlas snapshot.
+    start "" "%~dp0..\MarketAtlas.html"
+    exit /b 0
+)
 if not exist "dist\index.html" (
     call pnpm install --frozen-lockfile || goto failed
     call pnpm run build || goto failed

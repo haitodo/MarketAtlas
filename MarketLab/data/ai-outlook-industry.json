@@ -1,0 +1,658 @@
+[
+  {
+    "ticker": "CHRW",
+    "highlight": "1人1日当たりの輸送取扱件数が65%改善",
+    "name": "C.H.ロビンソン",
+    "industry": "物流仲介",
+    "effects": [
+      "人員効率",
+      "費用削減",
+      "増収"
+    ],
+    "fact": "2026年11月、1人1日あたりの輸送取扱件数が65%改善したと報告。見積依頼の全件にAIを使った仕組みで回答している。",
+    "partner": "MicrosoftのAzure AIで見積・受注を自動化。Microsoftの物流も請け負い、AIを使って遅延を減らす。",
+    "moat": "荷主と運送会社をつなぐ取引網に、年間約3,700万件の輸送実務から得る運賃・配車データが重なる。",
+    "thesis": "見積回答を速めて受注漏れを減らし、増えた荷物を少ない追加要員で扱えば、1人あたりの粗利益が伸びる。",
+    "risk": "業務改善や人員再編も含む成果。2026年7〜9月は増収でも営業利益率が前年割れ。運賃比較の自動化が仲介手数料を圧迫し得る。",
+    "watch": "1人あたり取扱件数と粗利益、北米陸運部門の利益率",
+    "scores": [
+      5,
+      4,
+      5,
+      5
+    ],
+    "sources": [
+      {
+        "date": "2026-11-11",
+        "title": "C.H. Robinson｜輸送の自動化と生産性",
+        "url": "https://www.chrobinson.com/en-us/about-us/newsroom/news/2026/ai-at-scale-across-enterprise/"
+      },
+      {
+        "date": "2026-02-09",
+        "title": "C.H. Robinson｜Microsoft向け物流",
+        "url": "https://www.chrobinson.com/en-au/about-us/newsroom/news/2026/lean-ai-transformation-at-manifest-2026/"
+      },
+      {
+        "date": "2024-11-11",
+        "title": "Microsoft｜見積・受注の自動化",
+        "url": "https://www.microsoft.com/en/customers/story/19575-ch-robinson-azure-ai-studio"
+      }
+    ]
+  },
+  {
+    "ticker": "GE",
+    "highlight": "航空機エンジンのタービン翼検査時間を半減",
+    "name": "GEエアロスペース",
+    "industry": "航空機エンジン",
+    "effects": [
+      "人員効率",
+      "費用削減",
+      "増収"
+    ],
+    "fact": "GEnxのタービン翼検査でAIが確認画像を絞り、検査時間を半減。2026年12月には、別の自社AIが1日約12.5万回のエンジン飛行を監視すると公表。",
+    "partner": "2026年3月、Palantirと複数年の提携を拡大。部品の需要予測と調達、整備、新造エンジン生産を支援する。",
+    "moat": "航空安全の要件を満たす整備体制と、民間・軍用計約8万基の稼働基盤、長期のセンサー記録がある。",
+    "thesis": "検査と部品待ちの両方が短くなれば、熟練整備士の増員を抑えながら工場で受け入れられる整備件数が増える。",
+    "risk": "他社も画像検査を導入でき、部品不足なら整備は進まない。2026年7〜9月の自社工場での整備売上は前年同期比12%増だが、整備内容の増加も寄与し、民間エンジン・サービス部門の利益率は0.1ポイント低下。",
+    "watch": "工場整備件数、整備の所要日数、民間エンジン・サービス部門の利益率",
+    "scores": [
+      5,
+      5,
+      4,
+      5
+    ],
+    "sources": [
+      {
+        "date": "2026-12-08",
+        "title": "GE｜飛行中の異常検知",
+        "url": "https://www.geaerospace.com/news/articles/fleet-support-using-ai-transform-engine-maintenance"
+      },
+      {
+        "date": "2026-10-20",
+        "title": "GE｜整備サービスの第3四半期実績",
+        "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results"
+      },
+      {
+        "date": "2026-03-12",
+        "title": "GE｜Palantirとの提携拡大",
+        "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-and-palantir-expand-partnership-transform-military-aircraft-readiness"
+      },
+      {
+        "date": "2025-02-13",
+        "title": "GE｜タービン翼の検査時間",
+        "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-deploys-ai-driven-inspection-tool-maximize-narrowbody-engine-time-wing"
+      }
+    ]
+  },
+  {
+    "ticker": "UL",
+    "highlight": "美容・健康部門の処方試作が5〜6回から1〜2回に",
+    "name": "ユニリーバ",
+    "industry": "日用品・化粧品",
+    "effects": [
+      "研究開発",
+      "費用削減",
+      "増収"
+    ],
+    "fact": "2026年4月、美容・健康部門でAI活用により処方の試作が5〜6回から1〜2回に減少し、構想から研究指示まで数カ月から数日に短縮したと報告。",
+    "partner": "Google Cloudと5年間の提携を発表。自社のデータとAIを組み合わせ、商品開発や顧客への提案を支援する。",
+    "moat": "処方・微生物の研究データ、成分の特許出願、量産設備とDoveなどの販路を併せ持つ。",
+    "thesis": "処方候補を実験前に絞って試作費を削減し、季節や流行に合う改良品を早く店頭に並べれば販売機会も増える。",
+    "risk": "競合も同じモデルで流行を分析できる。試験や量産に時間がかかれば、開発初期の短縮は発売前倒しに結びつかない。",
+    "watch": "美容・健康部門の販売数量、新商品投入の間隔、部門利益率",
+    "scores": [
+      5,
+      4,
+      4,
+      5
+    ],
+    "sources": [
+      {
+        "date": "2026-04-27",
+        "title": "Unilever｜美容製品の処方開発",
+        "url": "https://www.unilever.com/news/news-search/2026/how-ai-is-transforming-innovation-in-unilever-beauty-wellbeing/"
+      },
+      {
+        "date": "2026-02-17",
+        "title": "Unilever｜Google Cloudとの5年提携",
+        "url": "https://www.unilever.com/news/press-and-media/press-releases/2026/google-cloud-partnership-pioneers-next-generation-of-consumer-goods-technologies/"
+      }
+    ]
+  },
+  {
+    "ticker": "PEP",
+    "highlight": "米国の工場・倉庫で初期導入時の処理量が20%増",
+    "name": "ペプシコ",
+    "industry": "食品・飲料",
+    "effects": [
+      "費用削減",
+      "人員効率"
+    ],
+    "fact": "2026年1月、米国の工場・倉庫を仮想空間に再現し、設備配置を事前検証。初期導入で処理量が20%増えたと公表した。",
+    "partner": "Siemens、NVIDIAと複数年の協業。実設備のデータと物理シミュレーション、画像認識を組み合わせる。",
+    "moat": "製造ラインと物流を一体運用する規模が大きく、実際の機械や搬送経路ごとに検証データを持つ。",
+    "thesis": "他の拠点でも配置の変更前に混雑を見つけられれば、工事の手戻りや停止時間を減らし、既存の人員と設備で生産量を増やせる。",
+    "risk": "効果は初期拠点の事例。ソフトは他社も利用でき、需要不足なら余力が利益に変わらない。設備投資削減と当期の経費削減は別。",
+    "watch": "対象拠点数、販売数量あたりの製造費、北米事業の営業利益率",
+    "scores": [
+      4,
+      4,
+      4,
+      5
+    ],
+    "sources": [
+      {
+        "date": "2026-01-06",
+        "title": "PepsiCo｜工場・倉庫の初期導入結果",
+        "url": "https://www.pepsico.com/newsroom/press-releases/2025/pepsico-announces-industry-first-ai-and-digital-twin-collaboration-with-siemens-and-nvidia"
+      }
+    ]
+  },
+  {
+    "ticker": "SLB",
+    "highlight": "顧客の掘削計画作成を192時間から31時間に短縮",
+    "name": "SLB",
+    "industry": "油田サービス",
+    "effects": [
+      "増収",
+      "人員効率"
+    ],
+    "fact": "2026年7〜9月の自動掘削は75万フィート超、前年同期比約50%増。アンゴラの顧客案件で計画時間が192時間から31時間に短縮。",
+    "partner": "NVIDIAとエネルギー向けAI環境を共同開発。自社の地下解析・操業ソフトに業界特化モデルを組み込む計画。",
+    "moat": "地下計測機器、掘削中の実測データ、現場で軌道を修正する技術と作業体制が一体になっている。",
+    "thesis": "計画と掘削の自動化を既存顧客の他の坑井にも広げれば、専門家1人で支援できる現場と有料サービスの利用量が増える。",
+    "risk": "時間短縮は顧客の個別実績。油価下落で掘削件数が減る場合や同業が値下げする場合、SLBの増収は限られる。",
+    "watch": "自動掘削距離、予測監視の導入率、デジタル事業の増収率",
+    "scores": [
+      4,
+      5,
+      5,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-10-23",
+        "title": "SLB｜自動掘削距離と稼働状況",
+        "url": "https://investorcenter.slb.com/static-files/ae8a0441-90e0-4ec8-ba78-fbc8c96fe99a#page=3"
+      },
+      {
+        "date": "2026-10-23",
+        "title": "SLB｜第3四半期の顧客事例",
+        "url": "https://investorcenter.slb.com/news-releases/news-release-details/slb-announces-third-quarter-2026-results"
+      },
+      {
+        "date": "2026-03-25",
+        "title": "SLB｜NVIDIAとの共同開発",
+        "url": "https://investorcenter.slb.com/news-releases/news-release-details/slb-industrializes-ai-energy-industry-nvidia"
+      }
+    ]
+  },
+  {
+    "ticker": "LBRT",
+    "highlight": "AIと機器更新で作業量当たりの保守費を約14%削減",
+    "name": "リバティ・エナジー",
+    "industry": "油田サービス",
+    "effects": [
+      "費用削減"
+    ],
+    "fact": "2025年に自社のAIで設備運用を最適化し、新型機器への移行と合わせて作業量あたりの保守費を約14%削減したと報告。",
+    "partner": "保守AIは自社開発。別事業では2026年10月、社名非開示のAI研究企業などとデータセンター向け1.2GWの電力開発契約を発表。",
+    "moat": "破砕設備の保守履歴と自社の制御ソフト、現場技術者を抱え、実機で改善を検証できる。",
+    "thesis": "新しい機器でも故障の兆候に応じて保守時期を選べれば、部品交換費や予定外の停止損失を減らせる。",
+    "risk": "14%は機器更新も含む。競合の設備更新や稼働率低下で優位が薄れる。別契約の送電開始は2027年10〜12月以降の予定で増収を見込まない。",
+    "watch": "作業量あたりの保守費、機器稼働率、油田サービスの利益率",
+    "scores": [
+      4,
+      4,
+      4,
+      5
+    ],
+    "sources": [
+      {
+        "date": "2026-10-21",
+        "title": "Liberty｜開発契約と供給計画",
+        "url": "https://investors.libertyenergy.com/news-and-events/press-releases/2026/10-21-2026-223015990"
+      },
+      {
+        "date": "2026-01-28",
+        "title": "Liberty｜2025年通期の保守費",
+        "url": "https://investors.libertyenergy.com/~/media/Files/L/Liberty-Oilfield-IR-V3/press-release/q4-2025-earnings-press-release.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "ticker": "DD",
+    "highlight": "材料候補の評価と実験計画で研究提携",
+    "name": "デュポン",
+    "industry": "機能性材料",
+    "effects": [
+      "研究開発",
+      "費用削減"
+    ],
+    "fact": "2026年4月に実験データ標準化でUncountableと提携。11月には材料候補の評価と実験の計画にAIを使う研究連携を発表。短縮実績は未公表。",
+    "partner": "NobleAIの科学モデルとMicrosoft Discoveryを組み合わせ、研究者が実験前に候補を比較できるようにする。",
+    "moat": "配合条件と性能試験を結び付けた非公開の実験記録や、顧客ごとの仕様を満たす量産技術が必要。",
+    "thesis": "見込みの低い配合を試作前に除ければ、材料費と反復試験の工数を減らし、顧客への試作品提出を早められる。",
+    "risk": "外部の研究基盤は競合も導入できる。データ整備や顧客の品質認定が長引けば、1年内の費用効果は小さい。",
+    "watch": "実験拠点への導入状況、試作回数、顧客評価に進んだ新材料数",
+    "scores": [
+      3,
+      4,
+      4,
+      2
+    ],
+    "sources": [
+      {
+        "date": "2026-11-12",
+        "title": "DuPont｜Microsoft・NobleAIとの連携",
+        "url": "https://www.dupont.com/news/dupont-announces-collaboration-with-microsoft-and-nobleai-to-accelerate-rd-innovation-with-ai.html"
+      },
+      {
+        "date": "2026-04-30",
+        "title": "DuPont｜研究データの標準化",
+        "url": "https://www.dupont.com/news/dupont-collaborates-with-uncountable-to-advance-ai-ready-labs-strategy.html"
+      }
+    ]
+  },
+  {
+    "ticker": "WMT",
+    "highlight": "米国の買い物支援AI利用が前年同期比129%増",
+    "name": "ウォルマート",
+    "industry": "総合小売",
+    "effects": [
+      "増収"
+    ],
+    "fact": "米国の買物支援AI「Sparky」の利用は2026年11月発表の四半期で前年同期比129%増。2月の決算説明では利用者の平均注文額が非利用者より約35%高かった。",
+    "partner": "Googleと提携し、Geminiから自社の商品を探して注文できる仕組みを開発。12月にはOpenAIとの協業継続も説明した。",
+    "moat": "店舗を出荷拠点に使えるため、AIが見つけた商品を近隣在庫から短時間で届けられる。購買履歴と返品対応も自社で持つ。",
+    "thesis": "献立や行事に必要な商品をまとめて提案し、買い忘れを防げれば、既存の配送1件あたり売上と粗利益が伸びる。",
+    "risk": "購入意欲が高い人ほどAIを使う可能性があり、35%は純増分ではない。外部AIが送客先を選べば価格競争も強まる。",
+    "watch": "米国のAI利用率、平均注文額、ECの利益率",
+    "scores": [
+      4,
+      5,
+      4,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-12-02",
+        "title": "Walmart｜外部AIとの連携状況",
+        "url": "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/events/2026-ubs-global-technology-and-ai-conference/2026_UBS_Global_Technology_and_AI_Conference.pdf#page=11"
+      },
+      {
+        "date": "2026-11-19",
+        "title": "Walmart｜米国での利用増",
+        "url": "https://corporate.walmart.com/news/2026/11/walmart-releases-q3-fy27-earnings"
+      },
+      {
+        "date": "2026-02-19",
+        "title": "Walmart｜利用者別の注文額",
+        "url": "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/2026/02/19/walmart-releases-q4-fy26-earnings/q4-fy26-earnings-call-transcript.pdf#page=10"
+      },
+      {
+        "date": "2026-01-11",
+        "title": "Walmart｜Googleとの購買連携",
+        "url": "https://corporate.walmart.com/news/2026/01/11/walmart-and-google-turn-ai-discovery-into-effortless-shopping-experiences"
+      }
+    ]
+  },
+  {
+    "ticker": "LOW",
+    "highlight": "住宅改修AIの利用者の購入率は非利用者の3倍",
+    "name": "ロウズ",
+    "industry": "住宅資材小売",
+    "effects": [
+      "増収",
+      "人員効率"
+    ],
+    "fact": "2026年11月、住宅改修AI「Mylow」が月100万件超に回答し、オンラインで利用者の購入率は非利用者の3倍と説明。従業員用も展開している。",
+    "partner": "OpenAIと共同開発。住宅改修の専門知識と自社商品情報を使い、工事手順や必要な資材を案内する。",
+    "moat": "大型商品の在庫・配送網と施工サービス、販売員が蓄積した住宅改修の実務知識を組み合わせられる。",
+    "thesis": "必要な資材を一括提案して注文漏れを防ぎ、新任の販売員でも専門的な質問に答えられれば接客に必要な時間も減る。",
+    "risk": "購入率の差には顧客の購入意欲も影響する。ホーム・デポも同種のAIを展開しており、機能だけで差をつけにくい。",
+    "watch": "オンライン購入率と注文額、既存店売上、販管費率",
+    "scores": [
+      4,
+      4,
+      5,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-11-18",
+        "title": "Lowe’s｜質問数とオンライン購入率",
+        "url": "https://corporate.lowes.com/sites/lowes-corp/files/q3-2026-final-transcript.pdf#page=17"
+      },
+      {
+        "date": "2026-02-25",
+        "title": "Lowe’s｜店員の接客支援",
+        "url": "https://corporate.lowes.com/sites/lowes-corp/files/2026-02/low-usq-transcript_2026-02-25.pdf#page=15"
+      },
+      {
+        "date": "2025-03-05",
+        "title": "Lowe’s｜OpenAIとの共同開発",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-launches-first-ai-powered-home-improvement-virtual-advisor-03-05-25"
+      }
+    ]
+  },
+  {
+    "ticker": "HD",
+    "highlight": "施工業者の資材リスト作成を自動化",
+    "name": "ホーム・デポ",
+    "industry": "住宅資材小売",
+    "effects": [
+      "増収",
+      "費用削減",
+      "人員効率"
+    ],
+    "fact": "2026年1月、電話・チャット・SMSの対話AIで問題解決状況が改善したと発表。施工業者向けには資材リストの自動作成機能を展開。",
+    "partner": "Google Cloudとの戦略提携を拡大。Geminiを問い合わせ対応と工事資材の提案、配送先の障害物予測に利用する。",
+    "moat": "工事ごとの部材情報、地域の店舗在庫、大型配送車の制約、施工業者との取引を組み合わせて注文を完了できる。",
+    "thesis": "資材の拾い漏れを減らして一括受注を増やし、配送の失敗や有人窓口への繰り返し連絡を減らせれば利益が残る。",
+    "risk": "ロウズも対話AIを導入済み。工事需要の低迷や資材の誤提案による返品・再配送費が効果を打ち消し得る。",
+    "watch": "施工業者向け売上、注文単価、再配送率と販管費率",
+    "scores": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-01-11",
+        "title": "Home Depot｜Googleとの提携拡大・各機能の導入状況",
+        "url": "https://corporate.homedepot.com/news/partnerships/home-depot-and-google-cloud-launch-agentic-ai-tools-help-customers-and-associates"
+      }
+    ]
+  },
+  {
+    "ticker": "TMUS",
+    "highlight": "音声AIで問い合わせを予防、無線網配分も試験",
+    "name": "TモバイルUS",
+    "industry": "通信",
+    "effects": [
+      "人員効率",
+      "費用削減",
+      "増収"
+    ],
+    "fact": "2025年10月、機種変更の75%がアプリ経由でAIも一部に寄与と説明。2026年10月には音声AIによる問い合わせの予防と、無線網の配分試験での改善を報告。",
+    "partner": "OpenAIと顧客の意図を読み取る「IntentCX」を共同開発し、初期機能を機種変更の手続きに導入。",
+    "moat": "免許を要する周波数、基地局、加入者ごとのプラン・端末・下取り履歴を使い、本人確認から契約変更まで扱える。",
+    "thesis": "契約条件の確認と機種変更を本人が完結できれば、店舗や電話対応の負担と手続き中の離脱を減らせる。",
+    "risk": "アプリ移行には画面の簡素化も寄与。他社も同様の対応が可能で、無線網の試験結果も全国での費用削減を保証しない。",
+    "watch": "契約あたりの問い合わせ件数、デジタル経由の契約率、後払い契約の解約率",
+    "scores": [
+      4,
+      5,
+      5,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-10-28",
+        "title": "T-Mobile｜音声AIと無線網の試験",
+        "url": "https://investor.t-mobile.com/static-files/9ee42a9f-378a-4bcd-8d79-784902301a20#page=16"
+      },
+      {
+        "date": "2025-10-23",
+        "title": "T-Mobile｜IntentCXと機種変更",
+        "url": "https://investor.t-mobile.com/static-files/ae20bb62-3e32-4fda-98a3-43222f9c5cd1#page=11"
+      }
+    ]
+  },
+  {
+    "ticker": "VZ",
+    "highlight": "電話とチャットで問い合わせの自動解決率が改善",
+    "name": "ベライゾン",
+    "industry": "通信",
+    "effects": [
+      "人員効率",
+      "費用削減"
+    ],
+    "fact": "2026年8月、Google CloudはVerizonで消費者からの電話・チャットの過半を同社の基盤が扱い、自動解決率が改善したと発表。全件の無人化率は未開示。",
+    "partner": "Google CloudとAI活用で戦略提携。Geminiを使った窓口を導入し、通信網の異常検知や対応にもAIを使う。",
+    "moat": "自社の無線・光回線網の状態、契約履歴、技術者の復旧手順を結び付けるには設備と現場データの両方が要る。",
+    "thesis": "回線の異常に早く対処し、定型の照会を自動解決できれば、再入電や訪問修理の工数を削減できる。",
+    "risk": "接客AIは他の通信会社も調達できる。組織再編による費用減やAI顧客向けの光回線売上は業務効率化の効果と区別する。",
+    "watch": "自動解決率、加入者あたりのサポート費、解約率",
+    "scores": [
+      4,
+      5,
+      4,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-10-26",
+        "title": "Verizon｜ネットワーク・顧客対応でのAI活用",
+        "url": "https://www.verizon.com/about/sites/default/files/2026-11/vz_3q26_transcript_2026-10-26rem_0.pdf#page=14"
+      },
+      {
+        "date": "2026-08-24",
+        "title": "Google Cloud｜顧客対応の実績と戦略提携",
+        "url": "https://www.googlecloudpresscorner.com/2026-08-24-Google-Cloud-Announces-Strategic-Partnership-with-Verizon-to-Scale-Enterprise-AI"
+      }
+    ]
+  },
+  {
+    "ticker": "LUV",
+    "highlight": "対象の顧客対応200万件超でAI単独解決率45%",
+    "name": "サウスウエスト航空",
+    "industry": "航空",
+    "effects": [
+      "人員効率",
+      "費用削減",
+      "増収"
+    ],
+    "fact": "2026年10月、Salesforceは対象の顧客対応200万件超でAI単独の解決率が45%と報告。年間600万ドルの削減は同社の予想。年次報告でも生成AIによる広告効率の改善に言及。",
+    "partner": "顧客対応にはSalesforceのAgentforceを導入。別途OpenAI・AWSと連携し、ChatGPTでの自社便検索を開始。",
+    "moat": "路線網、運航枠、予約と会員のデータを持つ。実際の欠航時に振替先を案内するには運航側との連携が必要。",
+    "thesis": "欠航時の振替案内などを自動化し、繁忙時の応援要員や残業を抑えられる。AI検索経由で新たな直販客も獲得し得る。",
+    "risk": "他社も同様のツールを使える。全問い合わせへの適用は未確認で、費用効果は運賃や燃料費の変動に比べ小さい。",
+    "watch": "自己解決率、再問い合わせ件数、直販比率と燃料除き座席マイルあたり費用",
+    "scores": [
+      5,
+      4,
+      4,
+      5
+    ],
+    "sources": [
+      {
+        "date": "2026-10-13",
+        "title": "Salesforce｜無人解決率と年間削減見込み",
+        "url": "https://www.salesforce.com/customer-stories/southwest-airlines/agentic-self-service/"
+      },
+      {
+        "date": "2026-10-06",
+        "title": "AWS｜OpenAIと連携した航空便検索",
+        "url": "https://press.aboutamazon.com/aws/2026/10/southwest-airlines-launches-first-of-its-kind-u-s-airline-plugin-in-chatgpt"
+      },
+      {
+        "date": "2026-02-05",
+        "title": "Southwest｜2025年10-K・広告文の検証",
+        "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238026000004/luv-20251231.htm"
+      }
+    ]
+  },
+  {
+    "ticker": "DAL",
+    "highlight": "変更・返金などのAI窓口を全マイル会員に拡大",
+    "name": "デルタ航空",
+    "industry": "航空",
+    "effects": [
+      "人員効率",
+      "費用削減"
+    ],
+    "fact": "2026年8月にAI窓口「Delta Concierge」を全SkyMiles会員へ拡大。対象便の取消手続きや返金申請、欠航時の振替案内、手荷物の確認に対応する。",
+    "partner": "AWSを基盤にAmazonとの長期提携を拡大し、旅程全体にAIを組み込む計画。窓口のモデル提供元は特定していない。",
+    "moat": "航空券の発券・払い戻し権限、運航情報、会員口座と手荷物データを自社アプリで連動させられる。",
+    "thesis": "遅延時に集中する照会と返金をアプリで処理できれば、追加の窓口要員や残業の必要性が下がる。",
+    "risk": "競合航空会社も導入中。複雑な旅程では結局有人対応になる。2028年開始予定の機内通信拡充は算入しない。",
+    "watch": "アプリ内の手続き完了率、旅客あたりの有人対応件数と人件費",
+    "scores": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-08-10",
+        "title": "Delta｜全会員への展開と対応範囲",
+        "url": "https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members"
+      },
+      {
+        "date": "2026-03-31",
+        "title": "Delta｜Amazonとの長期提携",
+        "url": "https://news.delta.com/delta-amazon-leo-sign-agreement-deliver-next-era-connected-travel-and-digital-experiences"
+      }
+    ]
+  },
+  {
+    "ticker": "FDX",
+    "highlight": "アジア太平洋の6地域で米国通関書類の作成を支援",
+    "name": "フェデックス",
+    "industry": "国際物流",
+    "effects": [
+      "人員効率",
+      "費用削減",
+      "増収"
+    ],
+    "fact": "2026年3月、出荷画面でAIが米国向けの関税分類と通関書類の作成を支援していると説明。アジア太平洋の6地域で導入が確認できる。",
+    "partner": "ServiceNowと共同でFedEx Dataworksの輸送データを顧客の調達業務に組み込み、遅延時の対応を自動化するサービスを開発。",
+    "moat": "世界の輸送網から毎日2ペタバイト超のデータが生まれる。税関対応と実際の配送を一体で引き受けられる。",
+    "thesis": "入力ミスによる通関の差し戻しを減らして再処理費を抑える。調達システムとの連携が定着すれば法人契約の維持に役立つ。",
+    "risk": "同業も通関AIを展開。誤分類でかえって対応費が増えるほか、顧客の効率化を有料契約につなげられるかは未確認。",
+    "watch": "通関の差し戻し率、国際貨物単価、1個あたり処理費",
+    "scores": [
+      4,
+      5,
+      5,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-05-05",
+        "title": "FedEx｜ServiceNowとの共同開発",
+        "url": "https://newsroom.fedex.com/newsroom/global/fedex-and-servicenow-expand-strategic-collaboration-with-new-ai-powered-supply-chain-solution"
+      },
+      {
+        "date": "2026-03-24",
+        "title": "FedEx｜関税分類と書類作成の支援",
+        "url": "https://newsroom.fedex.com/fedex-earns-recognition-on-fast-companys-most-innovative-companies-list"
+      },
+      {
+        "date": "2025-08-14",
+        "title": "FedEx｜導入地域と機能",
+        "url": "https://newsroom.fedex.com/newsroom/amea/fedex-launches-intelligent-ai-powered-customs-solutions-in-apac-to-streamline-global-trade"
+      }
+    ]
+  },
+  {
+    "ticker": "UPS",
+    "highlight": "AIで通関を支援、国際貨物の97%が到着初日に通関",
+    "name": "UPS",
+    "industry": "国際物流",
+    "effects": [
+      "費用削減",
+      "人員効率"
+    ],
+    "fact": "2026年6月、AIを使った追跡・通関・配送計画を拡大。国際貨物の97%が到着初日に通関すると説明した。導入前との差は未公表。",
+    "partner": "グループのUPS CapitalはGoogle CloudのVertex AIを導入し、配送先ごとの盗難や紛失リスクを評価する。",
+    "moat": "航空・陸送網、通関実務、配送先ごとの紛失履歴、荷物の追跡情報をまとめて扱える。",
+    "thesis": "通関書類の誤りを出荷前に防ぎ、配送先変更や遅延の照会を自動処理できれば、荷物1個あたりの事務費が下がる。",
+    "risk": "費用減には拠点再編や荷主構成の変化も影響する。競合も通関支援を提供し、値引きで効率化の利益を失う恐れがある。",
+    "watch": "通関日数、荷物1個あたり費用、国際部門の営業利益率",
+    "scores": [
+      4,
+      5,
+      3,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-06-18",
+        "title": "UPS｜通関・配送計画への導入",
+        "url": "https://about.ups.com/us/en/newsroom/press-releases/innovation-driven/proof-over-promises--ups-s-bold-ai-initiatives-enhance-products-.html"
+      },
+      {
+        "date": "2024-05-23",
+        "title": "Google Cloud｜UPS Capitalでの利用",
+        "url": "https://cloud.google.com/blog/products/data-analytics/ups-leverages-bigquery-and-striim-for-ai-secured-package-delivery"
+      }
+    ]
+  },
+  {
+    "ticker": "CAT",
+    "highlight": "工場の需要予測と生産計画にAIを導入",
+    "name": "キャタピラー",
+    "industry": "建設・鉱山機械",
+    "effects": [
+      "費用削減",
+      "増収"
+    ],
+    "fact": "2026年1月、製造の需要予測・日程作成にAIを導入し、工場を仮想空間に再現中と発表。部品や整備を案内するCat AI Assistantも公開した。",
+    "partner": "NVIDIAとの技術提携を拡大。音声案内にRiva、機上の推論にJetson Thor、工場の設計にOmniverseを使う。",
+    "moat": "自社の機械データと部品・整備情報を結び付け、実機と販売店網を通じて修理や交換まで対応できる。",
+    "thesis": "需要に合わせた生産で急な工程変更や在庫費を抑え、故障時に適合部品を案内できれば交換部品の販売も伸びる。",
+    "risk": "他社も同じAI基盤を採用できる。機上の機能は検証段階を含み、機械の販売増には資源市況やデータセンター需要も効く。",
+    "watch": "サービス・部品の売上、在庫回転日数、AI機能の搭載機種",
+    "scores": [
+      4,
+      5,
+      4,
+      3
+    ],
+    "sources": [
+      {
+        "date": "2026-01-07",
+        "title": "Caterpillar｜NVIDIAと工場・機械への展開",
+        "url": "https://www.caterpillar.com/en/news/corporate-press-releases/h/cat-nvidia-collab.html"
+      },
+      {
+        "date": "2026-01-06",
+        "title": "Caterpillar｜AI案内と機上検証の状況",
+        "url": "https://www.caterpillar.com/en/news/corporate-press-releases/h/cat-ai-assistant.html"
+      }
+    ]
+  },
+  {
+    "ticker": "DE",
+    "highlight": "画像認識で農家の対象除草剤の使用量を平均約半分に",
+    "name": "ディア",
+    "industry": "農業機械",
+    "effects": [
+      "増収"
+    ],
+    "fact": "2025年の作期に雑草を画像認識する「See & Spray」が500万エーカー超で使われ、農家の非残効性除草剤の使用量が平均約半分に。2026年5月に小麦・大麦などへの対応拡大を発表。",
+    "partner": "NVIDIAと技術協力し、同社のGPUを使って農機上で画像を処理。散布するノズルを自動で選ぶ。",
+    "moat": "作物別の画像データに加え、走行中にカメラと噴霧装置を同期させる制御技術、農機の既存顧客と整備網を持つ。",
+    "thesis": "対象作物が増える次の作期に、農家の除草剤節約が投資額を上回れば、対応機器の購入や既存機の改修につながる。",
+    "risk": "薬剤の節約は農家の利益。競合の後付け機器や農産物価格の下落が買い替えを抑える。2027年の圃場分析は追加料金なし。",
+    "watch": "対応面積、精密農業機器の装着率、大型農機の販売台数",
+    "scores": [
+      4,
+      5,
+      4,
+      4
+    ],
+    "sources": [
+      {
+        "date": "2026-05-11",
+        "title": "Deere｜対象作物と2027年の追加機能",
+        "url": "https://www.machinefinder.com/ww/en-US/articles/john-deere-enhances-see--spray-technology-13812"
+      },
+      {
+        "date": "2025-11-28",
+        "title": "Deere｜利用面積と散布実績",
+        "url": "https://www.machinefinder.com/ww/en-US/articles/advancing-weed-control-with-john-deeres-see--spray-technology-13794"
+      },
+      {
+        "date": "2024-09-25",
+        "title": "NVIDIA｜農機への実装と協力関係",
+        "url": "https://developer.nvidia.com/blog/how-ai-and-robotics-are-driving-agricultural-productivity-and-sustainability"
+      }
+    ]
+  }
+]

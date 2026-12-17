@@ -30,6 +30,8 @@ import PeerLab,{type PeerSettings} from './PeerLab'
 import ReverseDcf from './ReverseDcf'
 import {hasDcfBasis} from './dcf'
 import GrowthLab from './GrowthLab'
+import AiOutlook from './AiOutlook'
+import {ListOrdered} from 'lucide-react'
 import {standardTerms,standardView,type Launch} from './growthModel'
 import {useSales} from './SalesSources'
 import './workspace.css'
@@ -142,7 +144,8 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const culture=(finance||u.scope==='market')?d.finance?.culture:undefined
  const [cultureRule,setCultureRule]=useState<CultureRule>(emptyCulture)
  const [cultureOpen,showCulture]=useState(false)
- const [lab,openLab]=useState<'peers'|'dcf'|'growth'|null>(null)
+ const [lab,openLab]=useState<'peers'|'dcf'|'growth'|'outlook'|null>(
+   (finance||u.scope==='market')&&location.hash==='#ai-outlook'?'outlook':null)
  const [growthView,setGrowthView]=useState(standardView)
  const [growthTerms,setGrowthTerms]=useState(standardTerms)
  const [launch,sendScenario]=useState<Launch|null>(null)
@@ -292,6 +295,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    if(requested&&u.lookup.has(requested.row.id)){
      pick(requested.row);window.scrollTo(0,0)
      if(requested.leader)expandProfile(requested.leader)
+     else if(lab==='outlook'&&tab==='analysis')expandProfile()
    }
  },[requested])
  useEffect(()=>{function key(e:KeyboardEvent){if(e.key==='Escape'&&!document.querySelector('dialog[open]')){Z(false);SA(false);FO(false)}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
@@ -408,6 +412,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     <span className="hint">{seed?'選定済み10テーマ · 財務32指標':finance?'全米財務 '+u.financeAxes.length+' 指標 · 欠損を含む':u.scope==='sbi'?'普通株式・ADR等 · 掲載行単位':'ETF等を除く米国上場株の候補'}</span></div>
    <div className="toolbar" onClickCapture={e=>{if((e.target as HTMLElement).closest('.company-toggle,.leadership-toggle,.pr-toggle,.ab-open,.ev-open,.graph-toggle')){showCulture(false);openLab(null)}}}>
     {(u.scope==='market'||finance)&&d.finance?.network&&([
+      ['outlook','AI恩恵・1年',ListOrdered,'ao-toggle'],
       ['dcf','逆DCF',Calculator,'dc-toggle'],['growth','織り込み比較',ChartScatter,'gx-toggle'],['peers','多軸比較',SlidersVertical,'mx-toggle']
     ] as const).map(([key,label,Icon,cls])=>{
       const active=labActive&&lab===key
@@ -475,7 +480,9 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
   {transfers.length>0&&<div className="move-scope"><small>記号照合</small>{transfers.map(({scope,ids})=><button key={scope} title="選択中の銘柄と記号の一致した分を別の対象で開きます" disabled={!ids.size}
     onClick={()=>go(scope,ids)}>{names[scope]} {num(ids.size)}件 ↗</button>)}</div>}
  </div>}
- {labActive&&lab==='growth'&&d.finance&&universes.finance.lookup.has(focus.id)?<GrowthLab
+ {labActive&&lab==='outlook'&&d.finance?<AiOutlook rows={universes.finance.rows} data={d.finance} selected={selected} focus={focus.id}
+   pick={id=>A(id)} detail={id=>{A(id);compare(null);expandProfile()}} reset={reset} close={()=>openLab(null)}/>:
+ labActive&&lab==='growth'&&d.finance&&universes.finance.lookup.has(focus.id)?<GrowthLab
    all={universes.finance.rows} data={d.finance} selected={selected} focus={universes.finance.lookup.get(focus.id)!}
    view={growthView} setView={setGrowthView} terms={growthTerms} setTerms={setGrowthTerms} source={salesSource}
    pick={r=>A(r.id)} close={()=>{openLab(null);SA(false)}}
