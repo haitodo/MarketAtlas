@@ -7,6 +7,7 @@ import http.client
 import json
 import os
 import tempfile
+import time
 import webbrowser
 from pathlib import Path
 
@@ -43,20 +44,47 @@ def export(path: Path, *, with_statements=True):
     print(f"{path} ({len(content):,} bytes)")
 
 
-def running(port: int):
-    connection = http.client.HTTPConnection('127.0.0.1',port,timeout=5)
-    try:
-        connection.request('GET','/api/health')
-        response = connection.getresponse()
-        status = json.loads(response.read(16384))
-    except ConnectionRefusedError:
+def request_restart(connection, target):
+    """An update can start between the health check and the request."""
+    connection.request('POST', '/api/restart', body=json.dumps(target),
+                       headers={'X-MarketAtlas': 'restart', 'Content-Type': 'application/json'})
+    response = connection.getresponse()
+    result = json.loads(response.read(16384))
+    if response.status == 200 and result == {'restarting': True}:
+        return True
+    if response.status == 200 and result == {'busy': True}:
         return False
-    except (OSError,ValueError,http.client.HTTPException):
-        raise SystemExit(f'Port {port} is occupied or unresponsive. No process was stopped.')
-    finally:
-        connection.close()
-    check_server(status, port)
-    return True
+    raise SystemExit('サーバーを切り替えられませんでした。Start.cmd を開き直してください。')
+
+
+def running(port: int):
+    waiting = False
+    while True:
+        connection = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+        try:
+            connection.request('GET', '/api/health')
+            response = connection.getresponse()
+            if response.status != 200:
+                raise ValueError()
+            status = json.loads(response.read(16384))
+            target = check_server(status, port, allow_restart=True)
+            if target is None:
+                return True
+            if not isinstance(status.get('busy'), bool):
+                raise ValueError()
+            if not status['busy'] and request_restart(connection, target):
+                print('更新したコードで Market Atlas を再起動します。', flush=True)
+                return False
+        except ConnectionRefusedError:
+            return False
+        except (OSError, ValueError, http.client.HTTPException):
+            raise SystemExit(f'ポート {port} で Market Atlas の応答を確認できませんでした。')
+        finally:
+            connection.close()
+        if not waiting:
+            print('データ更新の完了後に自動で再起動します。このウィンドウは開いたままにしてください。', flush=True)
+            waiting = True
+        time.sleep(5)
 
 
 def browser_url(port: int):
@@ -78,6 +106,7 @@ def run(port: int, open_browser: bool, build_ui: bool):
         return
     import uvicorn
     from .api import create_app
+    from .maintenance import enable, exclusive
 
     class LocalServer(uvicorn.Server):
         async def startup(self, sockets=None):
@@ -85,13 +114,16 @@ def run(port: int, open_browser: bool, build_ui: bool):
             if self.started and open_browser:
                 asyncio.get_running_loop().run_in_executor(None, webbrowser.open, browser_url(port))
 
-    from .maintenance import enable,exclusive
-    with exclusive():
-        app=create_app()
+    def restart():
+        server.should_exit = True
+
+    with exclusive(wait=True):
+        app = create_app(on_restart=restart)
         enable(app)
-        LocalServer(uvicorn.Config(
+        server = LocalServer(uvicorn.Config(
             app, host="127.0.0.1", port=port, proxy_headers=False, access_log=False,
-        )).run()
+        ))
+        server.run()
 
 
 def main():

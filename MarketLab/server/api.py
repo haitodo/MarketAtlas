@@ -21,7 +21,8 @@ from .startup import server_identity
 from .valuation import reprice
 
 
-def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-updates.sqlite3") -> FastAPI:
+def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-updates.sqlite3",
+               on_restart=None) -> FastAPI:
     # Report the version loaded at startup even if a pull changes files on disk.
     identity = server_identity()
     db = database_path()
@@ -50,12 +51,28 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
         view = manager.view
         diagnostic=manager.diagnostics()
         return {**identity, **counts, "market": len(view.allowed), "finance": len(view.ids),
+                "canRestart": on_restart is not None, "busy": manager.active(),
                 "status": "degraded" if manager.error or issue or manager.config_error or
                       any(r.get('error') for r in manager.results.values()) else "ok",
                 "diagnostics":diagnostic,
                 "database": source, "financeIssue": issue, "updateIssue":manager.error or None}
 
     app.state.manager = manager
+
+    @app.post('/api/restart')
+    def restart(request: Request, target: dict):
+        # The launcher must know the new code on disk. Never accept a browser request
+        # or let a delayed request shut down the replacement server.
+        if (on_restart is None or request.headers.get('X-MarketAtlas') != 'restart'
+                or 'origin' in request.headers or target == identity or target != server_identity()):
+            raise HTTPException(403)
+        with manager.lock:
+            if manager.active():
+                return {'busy': True}
+            # Reserve the writer until Uvicorn has drained its outstanding requests.
+            manager.stage = 'restarting'
+            on_restart()
+            return {'restarting': True}
 
     def requested_view(request):
         view = manager.view

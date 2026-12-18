@@ -14,12 +14,13 @@ from .startup import check_server
 
 
 @contextmanager
-def exclusive():
+def exclusive(*, wait=False):
     import msvcrt
     with (ROOT/'data'/'maintenance.lock').open('a+b') as handle:
         handle.seek(0)
         try:
-            msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+            # A replacement launcher can arrive before the previous server exits.
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK if wait else msvcrt.LK_NBLCK, 1)
         except OSError as exc:
             raise SystemExit('同じフォルダーで更新または起動処理が進行中です。') from exc
         try:

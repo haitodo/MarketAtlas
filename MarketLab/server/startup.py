@@ -25,13 +25,17 @@ def server_identity():
     }
 
 
-def check_server(status, port):
+def check_server(status, port, *, allow_restart=False):
+    """Only an interactive launcher may ask a compatible old server to exit."""
     expected = server_identity()
     if not isinstance(status, dict) or any(status.get(k) != expected[k] for k in ('app', 'root')):
         raise SystemExit(f'ポート {port} は別のアプリまたは別のフォルダーのサーバーが使用中です。')
-    if status.get('serverVersion') != expected['serverVersion']:
-        raise SystemExit('起動中のサーバーとコードが異なります。更新処理の完了後、'
-                         '元のウィンドウで Ctrl+C を押して停止し、Start.cmd を開き直してください。')
+    if status.get('serverVersion') == expected['serverVersion']:
+        return
+    if allow_restart and status.get('canRestart') is True and status.get('serverVersion'):
+        return expected
+    raise SystemExit('起動中のサーバーとコードが異なります。データ更新の完了後、'
+                     '元のウィンドウで Ctrl+C を押して停止し、Start.cmd を開き直してください。')
 
 
 def prepare_ui():
