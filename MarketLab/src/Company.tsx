@@ -7,6 +7,7 @@ import Payouts,{PayoutSummary} from './Payouts'
 import {payoutHistory,type Payouts as PayoutData} from './payoutModel'
 import {multiple,valuationHistory,type Capitalization} from './Valuation'
 import {useWideScreen} from './Workspace'
+import {adjacent} from './StockNavigator'
 import Leadership from './Leadership'
 import type {Pair,Rule} from './Productivity'
 import './company.css'
@@ -241,8 +242,8 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
  const view=matched&&currency===matched[2]?full.filter(f=>f[0]>=matched[0]&&f[0]<=matched[1]):full.slice(-n)
  const distributions=!quarter&&(payouts||display==='grid')?payoutHistory(view,currency,p?.payouts,p?.caps):[]
  const series=(...functions:((f:Financial)=>number|null)[]):Point[]=>view.map(f=>({date:f[0],source:f[6],values:functions.map(fn=>fn(f))}))
- const index=list.findIndex(v=>v.id===r.id)
- function change(incr:number){if(list.length)move(list[index<0?0:(index+incr+list.length)%list.length])}
+ const index=list.indexOf(r)
+ function change(incr:number){if(list.length)move(adjacent(list,r,incr))}
  const worker=fin?.values.employees
  const active=locked??peek
  const staff=p?.staff||[],end=staff.at(-1)?.[0]

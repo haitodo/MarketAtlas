@@ -120,6 +120,7 @@ export function DataNotes({d}:{d:Dataset}){
 export function Guide({d,u}:{d:Dataset,u:Universe}){
  const seed=u.scope==='seed',finance=u.scope==='finance',pca=seed?d.pca:finance?d.finance?.pca:d.market.pca
  return <><h3>同じ一覧で企業を見比べる</h3>
+ <p>条件を絞って「分割表示」に戻ると、左下の銘柄一覧から右側の企業情報を切り替えられます。上部の「銘柄一覧」を押すと、一覧を広げられます。参入障壁では「銘柄一覧で見る」で全ページのうち照合できた買付候補を並び順ごと引き継げます。</p>
  <p>「絞り込み一覧」を押すと、今の条件と並び順を保ったまま銘柄を探せます。上部の銘柄コードや矢印、J（次）と K（前）で銘柄を切り替え、同じ企業の決算、逆DCF、企業風土を見比べられます。</p>
  <p>「銘柄一覧」の検索は分析対象も絞り込みます。条件を外すには上部の × を押します。「保存銘柄」から分析を開くと、対象はその保存一覧に切り替わります。</p>
  <h3>1　全体の分布を眺める</h3>

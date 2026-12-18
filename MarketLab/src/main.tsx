@@ -35,7 +35,7 @@ import {hasDcfBasis} from './dcf'
 import GrowthLab,{useGrowthEntries} from './GrowthLab'
 import AiOutlook,{useOutlook} from './AiOutlook'
 import EntryBarriers,{initialBarrierView} from './EntryBarriers'
-import {asOf as barrierDate} from './barrierModel'
+import {asOf as barrierDate,indexBarriers} from './barrierModel'
 import {initialFilters,matches} from './outlookModel'
 import StockNavigator,{adjacent,searchRows,TickerStrip} from './StockNavigator'
 import {ListOrdered,ShieldCheck} from 'lucide-react'
@@ -179,7 +179,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [showAside,SA]=useState(false)
  const [netOpen,openNet]=useState(false)
  const [profileChoice,showProfile]=useState<boolean|null>(null)
- const profileOpen=profileChoice??(wide&&tab==='analysis')
+ const profileOpen=profileChoice??wide
  const [people,setPeople]=useState<string|null>(null)
  const usStocks=finance||u.scope==='market'
  const culture=usStocks?d.finance?.culture:undefined
@@ -187,8 +187,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [cultureOpen,showCulture]=useState(false)
  const [lab,openLab]=useState<'peers'|'dcf'|'growth'|'outlook'|'barriers'|null>(
    usStocks&&location.hash==='#ai-outlook'?'outlook':!seed&&location.hash==='#entry-barriers'?'barriers':null)
- const [barrierView,setBarrierView]=useState(initialBarrierView)
- const [barrierSet,setBarrierSet]=useState<Set<string>|null>(null)
+ const [barrierView,setBarrierView]=useState(lab==='barriers'?initialBarrierView:null)
  const [growthView,setGrowthView]=useState(standardView)
  const [growthTerms,setGrowthTerms]=useState(standardTerms)
  const drafts=useRef(new Map<string,DcfDraft>())
@@ -207,7 +206,11 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  },[lab,labActive,cultureActive,wide])
  const cultureFilter=cultureText(cultureRule)
  const outlookActive=labActive&&lab==='outlook'
- const barrierActive=labActive&&lab==='barriers'
+ const barrierActive=labActive&&lab==='barriers'&&barrierView!==null
+ // While editing, the research screen receives only the other market filters.
+ // Elsewhere apply its full ranking before intersecting with those filters.
+ const barrierFilter=tab==='saved'||barrierActive?undefined:barrierView?.filter
+ const barrierSet=useMemo(()=>barrierFilter?indexBarriers(all).screen(barrierFilter).ids:null,[all,barrierFilter])
  const growthActive=labActive&&lab==='growth'
  const [netSet,setNet]=useState<Set<string>|null>(null)
  const [coverage,setCoverage]=useState(0)
@@ -309,7 +312,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     (!statement||statementSets?.[statement].has(r.ticker))&&
     (!dcfOnly||dcfReady?.has(r.id))&&
     (!leadFilter||r.leaders?.some(leadershipFilters[leadFilter-1][1]))&&
-    (!subset||subset.ids.has(r.id))&&(!netSet||netSet.has(r.ticker))&&
+    (!subset||subset.ids.has(r.id))&&(!netSet||netSet.has(r.id))&&
     (!region||region.ids.has(r.id))&&(!groups.length||groups.includes(r.groups[group]))&&(!pinsOnly||saved.has(r.id))&&(!core||r.market?.kind==='普通株等')&&(!idx||r.market?.sp500)&&
     (!normalQuery||r.search.includes(normalQuery)||r.sbi?.description?.toLowerCase().includes(normalQuery))&&within(r,brushes)
  ),[all,shown,pinRows,groups,group,brushes,normalQuery,pinsOnly,core,idx,saved,region,subset,netSet,peerSet,barrierSet,coverage,coverageByTicker,statement,statementSets,dcfOnly,dcfReady,leadFilter,review,reviews,benefit,benefits,omitted,cuts,culture,cultureRule,cultureFilter])
@@ -332,8 +335,10 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const selected=useMemo(()=>new Set(list.map(r=>r.id)),[list])
  const matchingStaff=useMemo(()=>result?{...result,hits:result.hits.filter(h=>selected.has(h.r.id))}:null,[result,selected])
  const defaultSort:StockOrder=[seed?'market_cap_usd_m':'cap',-1]
- const [marketOrder,sortMarket]=useState<StockOrder>(transfer?['source',1]:defaultSort)
+ const screenOrder:StockOrder=barrierActive?['barriers',1]:outlookActive?['outlook',1]:defaultSort
+ const [marketOrder,sortMarket]=useState<StockOrder>(transfer?['source',1]:screenOrder)
  const [savedOrder,sortSaved]=useState<StockOrder>(defaultSort)
+ const applyGrowth=()=>{limitGrowth(true);sortMarket(['growth',1])}
  const order=shown?savedOrder:marketOrder
  const setOrder=shown?sortSaved:sortMarket
  const ordered=useMemo(()=>{
@@ -342,13 +347,14 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    if(key==='benefit'&&benefit&&benefits)return [...list].sort((a,b)=>compareBenefits(benefits[a.ticker],benefits[b.ticker],benefitOrder))
    if(key==='review'&&review&&reviews)return [...list].sort((a,b)=>compareReviews(reviews[a.ticker],reviews[b.ticker],...reviewOrder))
    if(key==='staff'&&matchingStaff)return sortedHits(matchingStaff.hits,staffOrder).map(x=>x.r)
-   if(key==='source'||key==='barriers'){
-     const ids=key==='barriers'?barrierSet:growthSet??peerSet?.ids??subset?.ids
-     if(ids&&!shown)return Array.from(ids).filter(id=>selected.has(id)).map(id=>u.lookup.get(id)!)
+   const ranked:Record<string,Set<string>|null|undefined>={
+     barriers:barrierSet,growth:growthSet,peers:peerSet?.ids,network:netSet,source:subset?.ids
    }
-   if(['outlook','barriers','source','review','benefit','staff'].includes(key))return outlookOnly&&!shown?list:orderedStocks(list,defaultSort)
+   const ids=ranked[key]
+   if(ids&&!shown)return Array.from(ids).filter(id=>selected.has(id)).map(id=>u.lookup.get(id)!)
+   if(key in ranked||['outlook','review','benefit','staff'].includes(key))return outlookOnly&&!shown?list:orderedStocks(list,defaultSort)
    return orderedStocks(list,order)
- },[order,list,cultureRule,barrierSet,growthSet,peerSet,subset,shown,selected,u,outlookOnly,matchingStaff,staffOrder,benefit,benefits,benefitOrder,review,reviews,reviewOrder])
+ },[order,list,cultureRule,barrierSet,growthSet,peerSet,netSet,subset,shown,selected,u,outlookOnly,matchingStaff,staffOrder,benefit,benefits,benefitOrder,review,reviews,reviewOrder])
  // Keep the last explicit choice through temporary exclusions. A global
  // lookup outside the list remains possible until the filters change.
  const savedFallback=shown?marketActive:''
@@ -412,9 +418,8 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    })
  },[isFiltered,ordered,shown,universes,u])
  const reset=()=>{
-   setBarrierSet(null)
-   if(!barrierActive)setBarrierView(initialBarrierView)
-   searchTable('');setOutlookFilter(initialFilters);limitOutlook(outlookActive);sortMarket(outlookActive?['outlook',1]:defaultSort)
+   if(!barrierActive)setBarrierView(null)
+   searchTable('');setOutlookFilter(initialFilters);limitOutlook(outlookActive);sortMarket(screenOrder)
    setGrowthView(standardView);limitGrowth(false)
    GS([]);Q('');B({});PO(false);CO(false);I(false);V(null);mark(null);setCuts([]);omit([]);keep(null);setNet(null);setPeerSet(null);setCoverage(0);setStatement(0);setDcfOnly(false);setLeadFilter(0);setBenefit(null);showBenefit(false);reviewFilter(null);reveal(false);filterStaff(null);showEditor(false);setCultureRule(emptyCulture)
  }
@@ -542,15 +547,17 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
     active={focus.id} focus={hover||focus.id} pick={openComparison} hover={V} applyAxes={()=>applyProductivity(rule)}
     collapse={()=>{showEditor(false);V(null)}} clear={clearRule}/>}
  {!wide&&company}
- {netOpen&&graph&&tab==='analysis'&&<Network data={graph} finance={d.finance!} all={all} selected={selected} focus={focus.ticker} pick={r=>{A(r.id);V(null);SA(false)}} hover={V} filtered={!!netSet} filter={setNet} preset={finance?()=>selectPreset('利益と織り込み'):undefined} close={()=>openNet(false)}/>}
+ {netOpen&&graph&&tab==='analysis'&&<Network data={graph} finance={d.finance!} all={all} selected={selected} focus={focus.ticker} pick={r=>{A(r.id);V(null);SA(false)}} hover={V} filtered={!!netSet}
+   filter={ids=>{setNet(ids);if(ids)sortMarket(['network',1])}} preset={finance?()=>selectPreset('利益と織り込み'):undefined} close={()=>openNet(false)}/>}
  </>
  // The two US scopes share IDs and filters, but their chart axes differ.
+ const collapseEditors=()=>{showBenefit(false);reveal(false);showEditor(false);openNet(false)}
  const [chartScope,setChartScope]=useState(u.scope)
  if(chartScope!==u.scope){
    setChartScope(u.scope)
    C(finance?'scatter':'map');AS(restoredAxes(u));XY(u.defaults.slice(0,2));H(finance?'fcf_yield_pct':'change')
    setSpaceKeys(null);projection(false);turn(0);Z(false);V(null);AO(false)
-   openLab(null);showCulture(false)
+   openLab(null);showCulture(false);collapseEditors()
    if(Object.keys(brushes).some(k=>!u.map.has(k))){
      const matches=universes[chartScope].rows.filter(r=>(!subset||subset.ids.has(r.id))&&within(r,brushes))
      keep({from:chartScope,ids:new Set(matches.map(r=>r.id))});B({})
@@ -570,10 +577,23 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  }
  const hasLabs=usStocks&&!!d.finance?.network
  const returnToPanels=()=>{showCulture(false);openLab(null)}
+ const browseResults=()=>{
+   returnToPanels();collapseEditors();SA(false);V(null);Z(false)
+   showProfile(open=>open===false?null:open)
+   if(asideRef.current)asideRef.current.scrollTop=0
+ }
+ // The full table should start at the results, even when a filter editor was open.
+ useEffect(()=>{if(tab==='table')browseResults()},[tab])
+ const openScreen=(next:NonNullable<typeof lab>|'culture')=>{
+   sendScenario(null);openLab(next==='culture'?null:next);showCulture(next==='culture')
+   changeTab('analysis');SA(false);V(null);Z(false);collapseEditors()
+ }
  const openBarriers=(ticker?:string)=>{
-   if(ticker)setBarrierView({...initialBarrierView,ticker})
-   showCulture(false);openLab('barriers');changeTab('analysis');SA(false);V(null);Z(false)
-   showBenefit(false);reveal(false);showEditor(false);openNet(false)
+   const view=barrierView??initialBarrierView
+   const current=barrierView?focus.barrier?.ticker:undefined
+   setBarrierView({...view,ticker:ticker??current??view.ticker})
+   sortMarket(['barriers',1])
+   openScreen('barriers')
  }
  const openLeft=(selector:string)=>{
    returnToPanels()
@@ -590,9 +610,10 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    </div>}
    {!seed&&<div className="toolbar view-group whole" role="group" aria-label="画面全体の切り替え">
     <span className="target-label"><Square/>画面全体</span>
-    <button className="secondary" aria-pressed={!globalView} onClick={returnToPanels}>{wide?<Columns2/>:<Rows2/>}{wide?'分割表示':'通常表示'}</button>
+    <button className="secondary" aria-pressed={!globalView} onClick={browseResults}
+      title="絞り込んだ銘柄を一覧の順に表示">{wide?<Columns2/>:<Rows2/>}{wide?'分割表示':'通常表示'}</button>
     {globalView&&!barrierActive&&<button className="secondary company-link" disabled={!ordered.length} onClick={()=>{compare(null);expandProfile()}}><Building2/>企業・決算</button>}
-    <button className="secondary eb-toggle" aria-pressed={barrierActive} onClick={()=>barrierActive?returnToPanels():openBarriers()}><ShieldCheck/>参入障壁</button>
+    <button className="secondary eb-toggle" aria-pressed={barrierActive} onClick={()=>barrierActive?browseResults():openBarriers()}><ShieldCheck/>参入障壁</button>
     {usStocks&&([
       ['outlook','AI恩恵・1年',ListOrdered,'ao-toggle'],
       ['dcf','逆DCF',Calculator,'dc-toggle'],['growth','織り込み比較',ChartScatter,'gx-toggle'],['peers','多軸比較',SlidersVertical,'mx-toggle']
@@ -600,16 +621,14 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
       if(key!=='outlook'&&!hasLabs)return null
       const active=labActive&&lab===key
       return <button key={key} className={'secondary '+cls+(active?' active':'')} aria-pressed={active} onClick={()=>{
-        if(key==='outlook'&&!active){limitOutlook(true);sortMarket(['outlook',1])}
-        if(key==='growth'&&!active&&growthFilter)sortMarket(['source',1])
-        sendScenario(null);openLab(active?null:key);showCulture(false);changeTab('analysis');SA(false);V(null);Z(false)
-        if(!active){showBenefit(false);reveal(false);showEditor(false);openNet(false)}
+        if(active)return browseResults()
+        if(key==='outlook'){limitOutlook(true);sortMarket(['outlook',1])}
+        if(key==='growth')applyGrowth()
+        openScreen(key)
       }}><Icon size={15}/>{label}</button>
     })}
-    {culture&&<button className={'secondary culture-toggle '+(cultureActive?'active':'')} aria-pressed={cultureActive} onClick={()=>{
-       openLab(null);showCulture(!cultureActive);changeTab('analysis');SA(false);V(null);Z(false)
-       if(!cultureActive){showBenefit(false);reveal(false);showEditor(false);openNet(false)}
-    }}><Orbit size={15}/>{category}</button>}
+    {culture&&<button className={'secondary culture-toggle '+(cultureActive?'active':'')} aria-pressed={cultureActive}
+      onClick={()=>cultureActive?browseResults():openScreen('culture')}><Orbit size={15}/>{category}</button>}
    </div>}
  </div>}
  {shown&&<div className="summary screen-tools">
@@ -639,7 +658,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  <label><input type="checkbox" checked={idx} onChange={()=>I(!idx)}/>S&amp;P 500</label>
  <button className="icon-action" aria-label="絞り込みを閉じる" onClick={()=>FO(false)}><X size={16}/></button></div>}
  {isFiltered&&!shown&&!barrierActive&&<div className="chips">
-  {barrierSet&&<button aria-label="参入障壁の絞り込みを解除" onClick={()=>setBarrierSet(null)}>参入障壁 · {num(barrierSet.size)}銘柄<X/></button>}
+  {barrierSet&&<button aria-label="参入障壁の絞り込みを解除" onClick={()=>setBarrierView(null)}>参入障壁 · {num(list.length)}銘柄<X/></button>}
   {tableQuery&&<button aria-label="一覧の検索を解除" onClick={()=>searchTable('')}>一覧検索 · {tableQuery}<X/></button>}
   {outlookOnly&&<button aria-label="AI恩恵・1年の絞り込みを解除" onClick={()=>{
      limitOutlook(false);setOutlookFilter(initialFilters);if(lab==='outlook')openLab(null)
@@ -696,37 +715,35 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  </div>}
  {barrierActive?<EntryBarriers rows={all} selected={isFiltered?selected:null} clear={reset}
    view={barrierView} change={setBarrierView} pick={A} detail={id=>{A(id);compare(null);expandProfile()}}
-   apply={ids=>{
-     setBarrierSet(ids);sortMarket(['barriers',1])
+   openList={()=>changeTab('table')} apply={()=>{
      const preset=u.presets.find(p=>p.name==='参入障壁')!
-     editAxes(preset.keys);XY(preset.keys.slice(0,2));H('barrier_score');setChart('scatter');returnToPanels()
+     editAxes(preset.keys);XY(preset.keys.slice(0,2));H('barrier_score');setChart('scatter');browseResults()
    }}/>:
  outlookActive?<AiOutlook outlook={outlook} focus={focus.id}
    set={next=>{setOutlookFilter(next);sortMarket(['outlook',1])}}
-   pick={id=>A(id)} detail={id=>{A(id);compare(null);expandProfile()}} reset={reset} close={()=>openLab(null)}/>:
+   pick={id=>A(id)} detail={id=>{A(id);compare(null);expandProfile()}} reset={reset} close={browseResults}/>:
  labActive&&lab==='growth'&&d.finance&&universes.finance.lookup.has(focus.id)?<GrowthLab
    all={universes.finance.rows} entries={entries} selected={growthInput} focus={universes.finance.lookup.get(focus.id)!}
    view={growthView} setView={next=>{
      setGrowthView(next)
      if(next!==standardView&&next.linear!==growthView.linear)return
-     limitGrowth(next!==standardView)
-     if(next!==standardView)sortMarket(['source',1])
-   }} terms={growthTerms} setTerms={setGrowthTerms} source={salesSource}
-   pick={r=>A(r.id)} close={()=>{openLab(null);SA(false)}}
+     applyGrowth()
+   }} terms={growthTerms} setTerms={next=>{setGrowthTerms(next);applyGrowth()}} source={salesSource}
+   pick={r=>A(r.id)} close={browseResults}
    detail={e=>{drafts.current.delete(e.id);sendScenario({id:e.id,scenario:e.scenario,zeroDebt:e.assumed});A(e.id);openLab('dcf')}}
-   apply={()=>{limitGrowth(true);sortMarket(['source',1]);openLab(null);SA(false)}}/>:
+   apply={()=>{applyGrowth();browseResults()}}/>:
  labActive&&!ordered.length?noResults:
  labActive&&lab==='dcf'&&d.finance&&universes.finance.lookup.has(focus.id)?<ReverseDcf
    key={focus.id} row={universes.finance.lookup.get(focus.id)!} data={d.finance}
    drafts={drafts.current} launch={launch?.id===focus.id?launch:null}
    ready={ordered.filter(r=>dcfReady?.has(r.id))} pick={r=>A(r.id)}
-   close={()=>{openLab(null);SA(false)}} detail={()=>{compare(null);expandProfile()}}/>:
+   close={browseResults} detail={()=>{compare(null);expandProfile()}}/>:
  labActive&&lab==='peers'&&d.finance&&universes.finance.lookup.has(focus.id)?<PeerLab
    u={universes.finance} data={d.finance} selected={selected} base={universes.finance.lookup.get(focus.id)!} settings={peerSettings}
-   pick={r=>A(r.id)} close={()=>{openLab(null);SA(false)}} detail={r=>{A(r.id);compare(null);expandProfile()}}
-   apply={ids=>{setPeerSet({ids,ticker:focus.ticker});sortMarket(['source',1]);openLab(null);SA(false)}}/>:
+   pick={r=>A(r.id)} close={browseResults} detail={r=>{A(r.id);compare(null);expandProfile()}}
+   apply={ids=>{setPeerSet({ids,ticker:focus.ticker});sortMarket(['peers',1]);browseResults()}}/>:
  cultureActive&&culture?<Culture data={culture} all={all} list={ordered} ordering={order} setOrdering={sortMarket} rule={cultureRule} change={setCultureRule}
-   focus={focus} fixed={fixed} setFixed={setFixed} reset={reset} close={()=>showCulture(false)}
+   focus={focus} fixed={fixed} setFixed={setFixed} reset={reset} close={browseResults}
    pick={r=>{A(r.id);V(null);SA(false)}} detail={person=>{showCulture(false);expandProfile(person?'':null)}}
    plot={(a,b)=>{const keys=Array.from(new Set([a,b,'ct_tech','ct_dream','ct_ceo','ct_culture','ct_balance']));editAxes(keys);XY([a,b]);H('ct_ceo');setChart('scatter');showCulture(false)}}/>:<>
  {!wide&&extraPanels}

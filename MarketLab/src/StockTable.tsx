@@ -1,4 +1,4 @@
-import {memo,useEffect,useMemo,useRef,useState} from 'react'
+import {memo,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {ArrowDown,ArrowUp,ArrowUpDown,ChevronLeft,ChevronRight,Columns3,Download,SlidersHorizontal} from 'lucide-react'
 import {AxisEditor} from './AxisTools'
 import {Pin,persist,storedMetrics,type StockOrder} from './Panels'
@@ -17,6 +17,15 @@ function loadColumns(u:Universe,key:string){
  return keys.length?keys:null
 }
 
+function revealSelection(el:HTMLDivElement){
+ const tr=el.querySelector<HTMLElement>('tr.selected')
+ if(!tr){el.scrollTop=0;return}
+ const {top}=el.getBoundingClientRect(),row=tr.getBoundingClientRect()
+ const start=top+(el.querySelector('thead')?.offsetHeight??0),end=top+el.clientHeight
+ if(row.top<start)el.scrollTop+=row.top-start
+ else if(row.bottom>end)el.scrollTop+=row.bottom-end
+}
+
 // Hovering a graph should not reformat every cell of a wide table.
 export const StockTable=memo(function StockTable({rows:items,u,active,pick,axes,expand,edit,sort,setSort,follow,query:q,setQuery:Q}:Props){
  const storageKey='tableColumns.'+u.scope
@@ -31,27 +40,22 @@ export const StockTable=memo(function StockTable({rows:items,u,active,pick,axes,
  const [k,dir]=sort
  const max=Math.max(0,Math.ceil(items.length/size)-1),p=Math.min(page,max)
  const wrap=useRef<HTMLDivElement>(null)
- useEffect(()=>{
+ useLayoutEffect(()=>{
    const index=items.findIndex(r=>r.id===active)
    P(index<0?0:Math.floor(index/size))
  },[items,active,size])
- useEffect(()=>{
-   const el=wrap.current
-   if(!el)return
-   const tr=el.querySelector<HTMLElement>('tr.selected')
-   if(!tr){el.scrollTop=0;return}
-   const b=el.getBoundingClientRect(),row=tr.getBoundingClientRect()
-   const top=b.top+(el.querySelector('thead')?.offsetHeight??0)
-   if(row.top<top)el.scrollTop+=row.top-top
-   else if(row.bottom>b.bottom)el.scrollTop+=row.bottom-b.bottom
+ useLayoutEffect(()=>{
+   if(wrap.current)revealSelection(wrap.current)
  },[items,follow,p,active])
  useEffect(()=>{
    if(!follow)return
+   const el=wrap.current!
    const observer=new ResizeObserver(([entry])=>{
      const width=entry.contentRect.width
      setPayoutCount(width>=1450?4:width>=1160?2:0)
+     revealSelection(el)
    })
-   observer.observe(wrap.current!.parentElement!)
+   observer.observe(el)
    return ()=>observer.disconnect()
  },[follow])
  const automatic=useMemo(()=>{

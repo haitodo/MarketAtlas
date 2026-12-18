@@ -106,6 +106,29 @@ export function screenBarriers(f:BarrierFilter,rows=barriers,english?:Map<string
   return {list,counts,highLarge,total:pool.length}
 }
 
+// Use the same verified links and ranking for the research page and the stock list.
+export function indexBarriers(rows:Row[]){
+  const linked=new Map<string,Row>(),english=new Map<string,string>()
+  for(const row of rows)if(row.barrier){
+    linked.set(row.barrier.ticker,row)
+    english.set(row.barrier.ticker,row.name.normalize('NFKC').toUpperCase())
+  }
+  function screen(filter:BarrierFilter,selected:Set<string>|null=null){
+    const pool=selected?barriers.filter(r=>{
+      const row=linked.get(r.ticker)
+      return row&&selected.has(row.id)
+    }):barriers
+    const result=screenBarriers(filter,pool,english)
+    const ids=new Set<string>()
+    for(const r of result.list){
+      const row=linked.get(r.ticker)
+      if(row)ids.add(row.id)
+    }
+    return {...result,ids}
+  }
+  return {linked,screen}
+}
+
 export function barrierGrid(rows:Barrier[]){
   return [
     ['ティッカー','銘柄名','現物区分','参入障壁','点数(10点満点)','主な事業','採点区分',...factors.map(a=>a[1]),

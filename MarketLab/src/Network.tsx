@@ -187,7 +187,7 @@ export default function Network({data,finance,all,selected,focus,pick,hover,filt
  const event=pair&&route.e&&history&&pair.es.includes(route.e)?route.e:pair?.es[0]
  const edge=(p:Pair)=>p===pair?event!:p.es[0]
  const path=[chosen[0]?.t||'',center,chosen[1]?.t||''].map((t,i,a)=>i===2&&t===a[0]?'':t)
- const pathSet=(ts:string[])=>new Set(ts.filter(t=>ref.has(t)))
+ const pathSet=(ts:string[])=>new Set(ts.filter(t=>ref.has(t)).map(t=>ref.get(t)!.id))
  const chain=pathSet(path)
  const area=pathSet([center,...pairs.flat().map(p=>p.t)])
  // Breadth first. No capital, no machine-only candidate links and no recycling of demand in cycles.

@@ -1,15 +1,15 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
-import {ArrowUpRight,BookOpen,Building2,ChartScatter,ChevronLeft,ChevronRight,Clipboard,Download,RotateCcw,Search,Star,TriangleAlert,X} from 'lucide-react'
+import {ArrowUpRight,BookOpen,Building2,ChartScatter,ChevronLeft,ChevronRight,Clipboard,Download,RotateCcw,Search,Star,Table2,TriangleAlert,X} from 'lucide-react'
 import {Modal,Pin} from './Panels'
 import {num,saveCSV,type Row} from './model'
 import {asOf,barrierGrid,barriers,categories,factors,industries,initialBarrierFilter,levels,noticeDate,ranges,
-  screenBarriers,sectors,sources,states,type Barrier,type BarrierFilter} from './barrierModel'
+  indexBarriers,sectors,sources,states,type Barrier,type BarrierFilter} from './barrierModel'
 import './barriers.css'
 
 export const initialBarrierView={filter:initialBarrierFilter,ticker:'',per:50}
 type Props={
   rows:Row[],selected:Set<string>|null,clear:()=>void,view:typeof initialBarrierView,
-  change:(view:typeof initialBarrierView)=>void,pick:(id:string)=>void,detail:(id:string)=>void,apply:(ids:Set<string>)=>void
+  change:(view:typeof initialBarrierView)=>void,pick:(id:string)=>void,detail:(id:string)=>void,apply:()=>void,openList:()=>void
 }
 const countsByState=states.map((_,i)=>barriers.filter(r=>r.state===i).length)
 const shortFactors=['規制','設備','技術','切替','集積']
@@ -32,7 +32,7 @@ function Method({close}:{close:()=>void}){
       <p><Link href={sources.listing}>SBI証券の取扱一覧</Link>の普通株式3,982行とADR等306行から、両欄にある9記号を統合しました。ETFは除外し、CHAは現在のChageeを採用しました。</p>
       <p>{noticeDate}の<Link href={sources.notices}>注意銘柄</Link>・<Link href={sources.suspensions}>取扱停止一覧</Link>と
         <Link href="https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt">Nasdaq</Link>・<Link href="https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt">他市場の名簿</Link>を照合しました。記号変更や停止、名簿不一致などは別枠です。名簿の不一致だけでは上場廃止と断定できません。</p>
-      <p>株価更新時もこの調査内容は固定です。現在の買付可否はSBI証券の注文画面で確認してください。グラフ比較には、今の分析対象に対応する買付候補だけを使います。</p>
+      <p>株価更新時もこの調査内容は固定です。現在の買付可否はSBI証券の注文画面で確認してください。銘柄一覧とグラフには、今の分析対象に対応する買付候補だけを引き継ぎます。</p>
     </div>
   </Modal>
 }
@@ -107,31 +107,12 @@ function Analysis({r,row,detail}:{r:Barrier,row?:Row,detail:Props['detail']}){
   </section>
 }
 
-export default function EntryBarriers({rows,selected,clear,view,change,pick,detail,apply}:Props){
+export default function EntryBarriers({rows,selected,clear,view,change,pick,detail,apply,openList}:Props){
   const {filter:f,ticker,per}=view
   const [dialog,show]=useState<'method'|'excel'|null>(null)
   const scroll=useRef<HTMLDivElement>(null)
-  const {linked,english}=useMemo(()=>{
-    const linked=new Map<string,Row>(),english=new Map<string,string>()
-    for(const row of rows)if(row.barrier){
-      linked.set(row.barrier.ticker,row)
-      english.set(row.barrier.ticker,row.name.normalize('NFKC').toUpperCase())
-    }
-    return {linked,english}
-  },[rows])
-  const pool=useMemo(()=>selected?barriers.filter(r=>{
-    const row=linked.get(r.ticker)
-    return row&&selected.has(row.id)
-  }):barriers,[selected,linked])
-  const {list,counts,total,highLarge}=useMemo(()=>screenBarriers(f,pool,english),[f,pool,english])
-  const ids=useMemo(()=>{
-    const ids=new Set<string>()
-    for(const r of list){
-      const row=linked.get(r.ticker)
-      if(row)ids.add(row.id)
-    }
-    return ids
-  },[list,linked])
+  const {linked,screen}=useMemo(()=>indexBarriers(rows),[rows])
+  const {list,counts,total,highLarge,ids}=useMemo(()=>screen(f,selected),[screen,f,selected])
   const index=Math.max(0,list.findIndex(r=>r.ticker===ticker)),active=list[index]
   const current=active&&linked.get(active.ticker)
   useEffect(()=>{if(current)pick(current.id)},[current,pick])
@@ -197,9 +178,11 @@ export default function EntryBarriers({rows,selected,clear,view,change,pick,deta
         <option value="rank">同業内の上位順</option><option value="sales">売上の大きい順</option>
       </select>
       {selected&&<button className="secondary active" onClick={clear}>市場探索の絞り込み中 · 解除<X/></button>}
+      <button className="secondary eb-list" disabled={!ids.size} title="全ページの買付候補をこの順で開き、企業・決算を順に確認"
+        onClick={openList}><Table2/>銘柄一覧で見る</button>
       <button className="secondary eb-compare" disabled={!ids.size} title="現在の分析対象と照合できる買付候補をグラフで比較"
-        onClick={()=>apply(ids)}><ChartScatter/>{num(ids.size)} 銘柄を比較</button>
-      {ids.size<list.length&&<small>比較対象外 {num(list.length-ids.size)}銘柄（別枠・未収録）</small>}
+        onClick={apply}><ChartScatter/>{num(ids.size)} 銘柄を比較</button>
+      {ids.size<list.length&&<small>一覧・比較の対象外 {num(list.length-ids.size)}銘柄（別枠・未収録）</small>}
       <span className="spacer"/>
       <button className="source-button" onClick={()=>show('method')}><BookOpen/>採点方法と出典</button>
       <button className="secondary" disabled={disabled} onClick={()=>show('excel')}><Clipboard/>Excelに貼り付け</button>

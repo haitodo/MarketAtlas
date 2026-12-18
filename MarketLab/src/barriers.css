@@ -43,7 +43,7 @@
 .eb-levels .eb-high{--tone:#f3c178;color:var(--tone)}
 .eb-actions{padding:0 .22em}
 .eb-actions b{font-size:1.36em}
-.eb-actions .eb-compare{color:#7de1cb;background:#14332f;border-color:#28574f}
+.eb-actions .eb-list{color:#7de1cb;background:#14332f;border-color:#28574f}
 .eb-body{flex:1;display:grid;min-height:0;grid-template-columns:minmax(0,1.74fr) minmax(0,1fr);gap:var(--g)}
 .eb-body:has(.eb-empty){grid-template-columns:100%}
 .eb-ranking{display:flex;flex-direction:column;overflow:hidden;container-type:inline-size}
