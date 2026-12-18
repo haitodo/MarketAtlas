@@ -199,7 +199,7 @@ function FinancialRecord({r,u}:{r:Row,u:Universe}){
   </Modal>}
  </div>
 }
-export function Detail({u,r,brief,axes,peers,pick,linked,toggleLink,goSeed,goFinance,inside}:{u:Universe,r:Row,brief:React.ReactNode,axes:Axis[],peers:{row:Row,d:number}[],pick:(r:Row)=>void,linked:boolean,toggleLink:()=>void,goSeed:()=>void,goFinance?:()=>void,inside:boolean}){
+export function Detail({u,r,brief,axes,peers,pick,linked,toggleLink,goSeed,goFinance,inside,openBarrier}:{u:Universe,r:Row,brief:React.ReactNode,axes:Axis[],peers:{row:Row,d:number}[],pick:(r:Row)=>void,linked:boolean,toggleLink:()=>void,goSeed:()=>void,goFinance?:()=>void,inside:boolean,openBarrier?:(ticker:string)=>void}){
  const seed=u.scope==='seed',finance=u.scope==='finance',f=r.seed,m=r.market
  const price=r.values[seed?'close_usd':'price']
  const change=r.values.change
@@ -215,7 +215,8 @@ export function Detail({u,r,brief,axes,peers,pick,linked,toggleLink,goSeed,goFin
  {change!=null&&<span className={change>=0?'pos':'neg'}>{pct(change)}</span>}
  {seed&&<small>旧調査の終値</small>}</div>
  {!seed&&<QuoteBasis r={r}/>}
- <div className="tags"><span>{seed?f?.theme_ja:r.groups.sector}</span>{m?.kind&&<span>{m.kind}</span>}{m?.sp500&&<span>S&amp;P 500</span>}</div>
+ <div className="tags"><span>{seed?f?.theme_ja:r.groups.sector}</span>{m?.kind&&<span>{m.kind}</span>}{m?.sp500&&<span>S&amp;P 500</span>}
+ {r.barrier&&openBarrier&&<button className="eb-tag" title={r.barrier.why} onClick={()=>openBarrier(r.barrier!.ticker)}>参入障壁 {r.barrier.score} / 10 <ChevronRight size={12}/></button>}</div>
  </div>
  {brief}
  <div className="detail-part"><div className="flexline"><h3>指標の位置</h3><small>全対象内の順位％</small></div>
