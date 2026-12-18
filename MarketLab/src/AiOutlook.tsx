@@ -25,7 +25,7 @@ function change(value:number|null,unit='%'){
 function exportList(list:Candidate[]){
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([outlookCsv(list)],{type:'text/csv;charset=utf-8'}))
-  link.download='MarketAtlas-AI-20261217-'+list.length+'.csv'
+  link.download='MarketAtlas-AI-'+period.slice(0,10).replaceAll('.','')+'-'+list.length+'.csv'
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
@@ -158,7 +158,7 @@ export default function AiOutlook({outlook,set,focus,pick,detail,reset,close}:Pr
   return <div className="ao">
     <div className="ao-head">
       <h2><ListOrdered/>AI恩恵ランキング</h2>
-      <span>{period}</span>
+      <span>{period} {new Date().toISOString().slice(0,10)>period.split(' – ')[1].replaceAll('.','-')?' · 評価期間終了（過去の調査）':''}</span>
       <small>{outlook.archived?'調査時点の業績で集計':'今後1年の事業効果で評価'}　株価の上昇余地は対象外</small>
       <div className="spacer"/>
       <button className="secondary" onClick={()=>show(true)}><BookOpen/>採点方法</button>

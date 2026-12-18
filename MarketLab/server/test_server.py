@@ -51,7 +51,7 @@ class ServerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = build_dataset()
-        cls.api = create_app()
+        cls.api = create_app(sec_path=None)
 
     def test_read_only(self):
         with closing(database(database_path())) as con:
@@ -1012,7 +1012,7 @@ class ServerTests(unittest.TestCase):
         with TemporaryDirectory() as t:
             index = Path(t) / "index.html"
             index.write_bytes(b"<html>MarketLab</html>")
-            self.assertEqual(asyncio.run(request(create_app(index.parent), "/")), (200, index.read_bytes()))
+            self.assertEqual(asyncio.run(request(create_app(index.parent, sec_path=None), "/")), (200, index.read_bytes()))
 
     def test_offline_export(self):
         with TemporaryDirectory() as t:

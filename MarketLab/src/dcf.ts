@@ -55,7 +55,7 @@ export function operatingPeriods(r:Row,data:Financials){
 
 export function hasDcfBasis(row:Row,data:Financials){
   const bridge=row.finance?.dcf
-  if(!bridge?.shares||bridge.cash==null||bridge.debt==null||
+  if(row.market?.valuationIssue||!bridge?.shares||bridge.cash==null||bridge.debt==null||
       !((row.market?.price??row.market?.dailyQuote?.price)>0))return false
   const periods=operatingPeriods(row,data)
   return !!(periods.ttm||periods.annual)

@@ -20,7 +20,7 @@ def disclosed_debt(facts):
     return None
 
 
-def attach_dcf(con, refs, market, as_of, path):
+def attach_dcf(con, refs, market, as_of, path, quote_date=None):
     statements = defaultdict(dict)
     for cik, acc, end, field, amount in con.execute("""
         select cik,accession,fiscal_end,field,value/1e6 from finance_filing_values
@@ -86,6 +86,6 @@ def attach_dcf(con, refs, market, as_of, path):
         if 'debt' in bridge:
             bridge.pop('debtPart', None)
         if 'shares' not in bridge and inferred:
-            bridge.update(shares=round(inferred, 9), shareBasis='estimate', shareEnd='2026-12-11')
+            bridge.update(shares=round(inferred, 9), shareBasis='estimate', shareEnd=quote_date or as_of)
         if bridge:
             ref['dcf'] = bridge

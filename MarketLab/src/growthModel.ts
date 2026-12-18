@@ -2,7 +2,15 @@ import {clamp,initialScenario,invalidScenario,operatingPeriods,project,reverseGr
 import type {Row,Financials} from './model'
 
 export type Estimate={growth?:number,avg:number,base?:number,n:number,currency:string,low?:number,high?:number}
-export type SalesEstimates={current?:Estimate,next?:Estimate,observed:string,source?:'CSV'}
+export type SalesEstimates={current?:Estimate,next?:Estimate,observed:string,source?:'CSV',cik?:string,periodEnd?:string}
+export function estimateIssue(est:SalesEstimates|undefined,checked:string,filed?:string|null,annual?:string|null){
+  if(!est)return '予想不足'
+  const age=(Date.parse(checked)-Date.parse(est.observed))/86400000
+  if(!Number.isFinite(age)||age>45||age< -1)return '予想が期限切れ'
+  if(filed&&est.observed<filed)return '通期提出前の予想'
+  if(est.periodEnd&&(est.periodEnd<checked||annual&&est.periodEnd.slice(0,7)<=annual))return '予想対象期が終了'
+  return ''
+}
 export type Estimates=Record<string,SalesEstimates>
 export const references={
   both:'実績・予想の高い方',past:'過去3年',last:'通期前年比',current:'今期予想',next:'翌期予想',two:'予想2年',upper:'予想2年上限'
@@ -26,7 +34,7 @@ const round=(x:number)=>Math.round(x*1e6)/1e6
 export function prepareStock(row:Row,f:Financials){
   const {ttm,annual,conflict}=operatingPeriods(row,f)
   const op=ttm??annual,bridge=row.finance?.dcf,stock=row.market
-  const price=stock?.price??stock?.dailyQuote?.price??null
+  const price=stock?.price??(stock?.live?null:stock?.dailyQuote?.price)??null
   const stamp=stock?.price!=null?[stock.quoteSource,stock.quoteTime].filter(Boolean).join(' · '):
     price?'保存終値 · '+stock?.dailyQuote?.day:'未取得'
   const shares=bridge?.shares??null
@@ -73,7 +81,7 @@ export function solve(stock:Stock,terms:Terms){
   const declining=base&&required!=null&&
     project(base,{...scenario,growth:clamp('growth',required+.0001)})!.price<=
     project(base,{...scenario,growth:clamp('growth',required-.0001)})!.price
-  const reason=invalid||(missing.length?missing.join('・')+'のデータ不足':roots.length>1?'複数解':
+  const reason=stock.row.market?.valuationIssue||stock.row.market?.dcfIssue||invalid||(missing.length?missing.join('・')+'のデータ不足':roots.length>1?'複数解':
     !roots.length?'範囲内に解なし':declining?'増収で価値低下':'')
   return {...stock,base,assumed,target,scenario,roots,required,reason}
 }
@@ -96,7 +104,9 @@ export function compare(stock:ReturnType<typeof solve>,ref:Reference,est:SalesEs
   const count=ref==='current'?est?.current?.n:ref==='next'?est?.next?.n:
     two!=null?Math.min(est!.current!.n,est!.next!.n):undefined
   const forecast=ref!=='past'&&ref!=='last'
-  const why=stock.reason||(!allowCaution&&stock.caution)||(reported&&stock.approximate?'株数概算':'')||
+  const fin=stock.row.finance, m=stock.row.market
+  const stale=forecast&&m?.live&&estimateIssue(est,m.checked,fin?.form==='10-Q'?null:fin?.filed,fin?.end)
+  const why=stock.reason||stale||(!allowCaution&&stock.caution)||(reported&&stock.approximate?'株数概算':'')||
     (benchmark==null?((ref==='both'&&past==null)||!forecast?'実績不足':'予想不足'):
       forecast&&(count??0)<minCount?'予想人数不足':'')
   const gap=!why&&required!=null&&benchmark!=null?required-benchmark:null

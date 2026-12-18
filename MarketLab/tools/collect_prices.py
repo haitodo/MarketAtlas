@@ -166,6 +166,11 @@ def indicators(data, ref_returns):
 
 
 def build(args):
+    global AS_OF, SOURCE, ZIP_HASH, FRED_HASH
+    if args.manifest:
+        spec=json.loads(args.manifest.read_bytes())
+        AS_OF=date.fromisoformat(spec['day']).isoformat()
+        SOURCE, ZIP_HASH, FRED_HASH=spec['source'],spec['archiveSha256'],spec['benchmarkSha256']
     verify(args.archive, ZIP_HASH)
     verify(args.benchmark, FRED_HASH)
     universe = json.loads(args.market.read_bytes())['rows']
@@ -221,4 +226,5 @@ if __name__ == '__main__':
     parser.add_argument('--benchmark', type=Path, required=True)
     parser.add_argument('--market', type=Path, default=Path(__file__).resolve().parents[1]/'data'/'market.json')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path, help='日足基準日・取得元・期待ハッシュのJSON')
     build(parser.parse_args())

@@ -1,5 +1,8 @@
 """Deterministic public financial screen. All percentages use 0–100, fractions 0–1."""
-from fundamentals import ROOT,TAGS,load_map,ASOF
+if __package__:
+    from .fundamentals import ROOT, TAGS, load_map, ASOF, POINT
+else:
+    from fundamentals import ROOT, TAGS, load_map, ASOF, POINT
 from collections import Counter,defaultdict
 import json,math,bisect
 from pathlib import Path
@@ -25,13 +28,12 @@ RAW={
  'shares_outstanding':('期末普通株数','shares'),'diluted_weighted_shares':('希薄化後平均株数','diluted'),
  'eps_ttm_usd':('希薄化後EPS','eps'),
 }
-from fundamentals import POINT
 for k,(label,concept) in RAW.items():
     note={'cash':'制限現金込みの項目を除外。','capex':'有形固定資産を優先し、なければ生産用資産の取得支出を採用。正額に統一。','lt':'非流動分。開示によりファイナンスリース込み。','labor':'独立開示分。範囲は企業ごとに異なる。','interest':'非営業利息を優先。金融業を除外。','shares':'普通株数。複数記号の発行体を除外。'}.get(concept,'')
     observed(k,label,concept,note,concept not in POINT)
 for key,label,tag in [('net_income_ttm_usd_m','純利益','net'),('tax_expense_ttm_usd_m','税金費用','tax'),('revenue_ttm_usd_m','通期売上高','sales')]:
     observed(key,label,tag,'通期末の12カ月分を百万米ドルで表示。')
-register('market_cap_usd_m','時価総額','2026-12-11取得の市況を百万米ドルに換算。価格の基準時刻不明。','株価評価','reported','Nasdaq Screener / zyhe16')
+register('market_cap_usd_m','時価総額','同一版の市況を百万米ドルに換算。価格の基準時刻不明。','株価評価','reported','Nasdaq Screener / zyhe16')
 for k,label,method in [
  ('fcf_cfo_capex','FCF','営業CF − 設備投資（生産用資産取得を含む）'),
  ('fcf_ttm_usd_m','通期FCF','通期の営業CF − 設備投資、百万米ドル。'),

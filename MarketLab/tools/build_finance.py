@@ -32,7 +32,10 @@ def materialize(work,base,target):
     for name in ('prices/prices.json','prices/daily.csv.gz','extras/extra.json','financial/ownership.json','financial/normalized.json'):
         if not (work/name).is_file():raise FileNotFoundError(name)
     rows,fs,series,managers=prep(work)
-    assert len(rows)==len({r['ticker'] for r in rows})==5571
+    universe = load(ROOT/'data/market.json')
+    expected = len(universe['rows'])
+    if not expected or len(rows)!=expected or len({r['ticker'] for r in rows})!=expected or {r['ticker'] for r in rows}!={r['ticker'] for r in universe['rows']}:
+        raise ValueError('財務と市場の銘柄が一致しません。')
     n=Counter(k for r in rows for k in r['values'])
     assert set(n)<=INFO.keys()
     series_n=Counter(z[0] for z in series)
@@ -57,7 +60,7 @@ def materialize(work,base,target):
         if k=='manager_reported_shares':level='manager';count=managers_n
         if k=='listing_status':
             level='category';count=len(rows)
-            s=dict(label='上場名簿掲載',source='Nasdaq Trader nasdaqtraded.txt',method='2026-12-13作成の上場名簿への掲載。売買停止や廃止の履歴は判定しない。',group='名簿',status='category')
+            s=dict(label='上場名簿掲載',source='Nasdaq Trader nasdaqtraded.txt',method='対象版の上場名簿への掲載。売買停止や廃止の履歴は判定しない。',group='名簿',status='category')
         if not count:level='unavailable'
         unit=item.get('unit') or s.get('unit')
         assert unit,(k,s)
@@ -109,15 +112,15 @@ def materialize(work,base,target):
     table('finance_inputs','file_name varchar,sha256 varchar,bytes bigint',manifest)
     checks=[
         'select count(*)=290 from finance_coverage',
-        'select count(*)=5571 from finance_wide',
+        f'select count(*)={expected} from finance_wide',
         'select count(*)=count(distinct(ticker,metric_id)) and bool_and(isfinite(value)) from finance_values',
-        'select bool_and(filed<=date \'2026-12-14\') from finance_statements',
-        'select count(*)=count(distinct(ticker,date)) and max(date)<=date \'2026-12-14\' from finance_daily',
+        f"select bool_and(filed<=date '{ASOF}') from finance_statements",
+        f"select count(*)=count(distinct(ticker,date)) and max(date)<=date '{ASOF}' from finance_daily",
         'select count(*)=0 from finance_values v anti join finance_security s using(ticker)',
         'select count(*)=0 from finance_values v join finance_catalog c using(metric_id) where c.grain<>\'security\'',
         "select count(*)=0 from (select metric_id,count(*) n from finance_values group by 1) v join finance_catalog c using(metric_id) where c.n<>v.n",
         'select count(*)=100 from market_explorer_seed',
-        "select count(*)>3000 from finance_wide where revenue_yoy_pct is not null and operating_margin_pct is not null"
+        f"select count(*)>{int(expected*.53)} from finance_wide where revenue_yoy_pct is not null and operating_margin_pct is not null"
     ]
     for sql in checks:assert con.execute(sql).fetchone()[0],sql
     print(query('select grain,status,count(*) n,sum(n) obs from finance_coverage group by 1,2 order by 1'))

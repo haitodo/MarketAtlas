@@ -221,6 +221,22 @@ def market_dataset() -> dict:
     }
 
 
+def project_finance(rows):
+    complete = []
+    for row in rows:
+        row.update(projection_x=None, projection_y=None, projection_z=None)
+        if all(k in row['values'] for k in FINANCE_FEATURES):
+            complete.append(row)
+    if len(complete) <= 5:
+        return None
+    projected = [dict(r['values']) for r in complete]
+    pca = {**add_projection(projected, FINANCE_FEATURES), 'count': len(complete)}
+    for row, point in zip(complete, projected):
+        for k in ('projection_x', 'projection_y', 'projection_z'):
+            row[k] = point[k]
+    return pca
+
+
 def financial_data(con, market, metrics, path, *, with_statements=True):
     if not market['rows']:
         market['meta']['financeIssue'] = '市場の銘柄一覧を読み込めませんでした。'
@@ -278,7 +294,8 @@ def financial_data(con, market, metrics, path, *, with_statements=True):
         update_psr_ranks(rows,market['rows'])
         update_catalog(rows,catalog)
         result['profiles']=profiles
-        attach_dcf(con,refs,market['rows'],result['asOf'],ROOT/'data/dcf-filings.json')
+        attach_dcf(con,refs,market['rows'],result['asOf'],ROOT/'data/dcf-filings.json',
+                   (market['meta'].get('quoteFetchedAt') or '')[:10])
     if 'profiles' in result:
         counts = {freq:sum(bool(history.get(t,{}).get(freq) or p.get(freq,{}).get('periods'))
                            for t,p in profiles.items()) for freq in ('y','q','s')}
@@ -290,13 +307,7 @@ def financial_data(con, market, metrics, path, *, with_statements=True):
         m.update(finance_count=entry['n'],finance_status=entry['status'],finance_source=entry['source'],finance_method=entry['method'])
     result['axes']=[dict(key=m['metric_id'],label=m['label'],unit=m['unit'],count=m['n'],method=m['method'],source=m['source'],group=m['group_ja'])
                     for m in catalog if m['grain']=='security']
-    complete=[r for r in rows if all(k in r['values'] for k in FINANCE_FEATURES)]
-    projected=[dict(r['values']) for r in complete]
-    pca={**add_projection(projected,FINANCE_FEATURES),'count':len(complete)} if len(complete)>5 else None
-    if pca:
-        for r,p in zip(complete,projected):
-            for k in ('projection_x','projection_y','projection_z'):r[k]=p[k]
-    result['pca']=pca
+    result['pca']=project_finance(rows)
     attach_leadership(con,result,metrics,ROOT/'data')
     culture=_culture(digest)
     if culture:

@@ -13,7 +13,7 @@ export function storedMetrics(u:Universe,key:string){
  return [...new Set(saved.filter((k):k is string=>typeof k==='string'&&u.stats.has(k)))]
 }
 export function persist(key:string,item:any){
- try{localStorage.setItem('atlas.v1.'+key,JSON.stringify(item))}catch{console.warn('ブラウザの保存領域が無効です')}
+ try{localStorage.setItem('atlas.v1.'+key,JSON.stringify(item))}catch{window.alert('ブラウザーに保存できません。保存領域の設定と空き容量を確認してください。')}
 }
 const initial=stored<string[]>('pins',[])
 export const useSaved=create<{ids:Set<string>,toggle:(key:string)=>void}>((set)=>({

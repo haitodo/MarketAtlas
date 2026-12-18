@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {compare,filterList,forecastRates,prepareStock,solve,standardTerms,standardView} from '../src/growthModel.ts'
+import {compare,estimateIssue,filterList,forecastRates,prepareStock,solve,standardTerms,standardView} from '../src/growthModel.ts'
 import {annualWindow,trajectory} from '../src/trends.ts'
 import {project,reverse} from '../src/dcf.ts'
 
@@ -8,6 +8,14 @@ const close=(a,b,tol=1e-6)=>assert(Math.abs(a-b)<tol,a+' != '+b)
 const current={currency:'USD',avg:110,base:100,n:10,growth:10}
 const next={currency:'USD',avg:144,base:110,n:2,growth:100*(144/110-1)}
 const e={current,next,observed:'2026-12-16'}
+for(const year of [2027,2030,2035]){
+  const observed=year+'-04-01', forecast={...e,observed,periodEnd:year+'-12-31'}
+  assert.equal(estimateIssue(forecast,year+'-05-16',year+'-03-01',(year-1)+'-12'),'')
+  assert.equal(estimateIssue(forecast,year+'-05-17'),'予想が期限切れ')
+  assert.equal(estimateIssue(forecast,year+'-04-15',year+'-04-12'),'通期提出前の予想')
+  assert.equal(estimateIssue(forecast,year+'-04-15',undefined,year+'-12'),'予想対象期が終了')
+  assert.equal(estimateIssue({...forecast,periodEnd:year+'-03-31'},year+'-04-01'),'予想対象期が終了')
+}
 close(forecastRates(e).two,20)
 close(forecastRates({...e,next:{...next,high:169}}).upper,30)
 assert.equal(forecastRates(e).upper,null)

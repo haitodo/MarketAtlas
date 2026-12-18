@@ -30,14 +30,15 @@ const within=(d:number,start:number)=>d>=start*10000+101
 type Point=[number,number,boolean,number?]
 type Line={t:string,points:Point[],col:string}
 function Trend({lines,price,start,day,cursor,setCursor,percent}:{lines:Line[],price?:boolean,start:number,day:string,cursor:number|null,setCursor:(n:number|null)=>void,percent:boolean}){
- const min=Date.UTC(start,0,1),max=Date.UTC(2026,11,31)
+ const end=lines.reduce((y,s)=>Math.max(y,new Date(s.points.at(-1)?.[0]??0).getUTCFullYear()),start)
+ const min=Date.UTC(start,0,1),max=Date.UTC(end,11,31)
  const values=lines.flatMap(s=>s.points.map(p=>p[1]))
  if(!values.length)return <div className="ng-empty">この期間に比較できる値はありません</div>
  const lo=Math.min(...values,0),hi=Math.max(...values,0),span=(hi-lo)||1
  const X=(t:number)=>52+454*(t-min)/(max-min),Y=(v:number)=>116-96*(v-lo)/span
  const et=day?Date.parse(day):0
  const fmt=(v:number)=>price?num(v,1):percent?pct(v):short(v)
- const labels=Array.from(new Set([start,Math.floor((start+2026)/2),2026]))
+ const labels=Array.from(new Set([start,Math.floor((start+end)/2),end]))
  return <div className="ng-trend">
  <svg viewBox="0 0 520 144" onPointerLeave={()=>setCursor(null)} onPointerMove={e=>{
    const b=e.currentTarget.getBoundingClientRect()
@@ -62,6 +63,7 @@ function Timelines({path,h,edge}:{path:string[],h:GraphData['h'],edge?:Edge}){
  const financial:Line[]=[],prices:Line[]=[]
  const cols=['営業利益率','売上高','営業利益','FCF','設備投資等','純利益']
  const members=path.map((t,i)=>({t,col:pathColors[i]})).filter(v=>v.t&&h[v.t])
+ const endYear=members.reduce((year,{t})=>Math.max(year,...[h[t].q,h[t].y,h[t].p].map(s=>Math.floor((s.at(-1)?.[0]??0)/10000))),2021)
  const firsts=members.map(({t})=>h[t].p.find(p=>within(p[0],start))?.[0]).filter((v):v is number=>!!v)
  const base=Math.max(...firsts.map(d=>Math.floor(d/100)))
  for(const {t,col} of members){
@@ -98,7 +100,7 @@ function Timelines({path,h,edge}:{path:string[],h:GraphData['h'],edge?:Edge}){
   </div>
   <div><div className="ng-timehead"><h3>月末株価</h3>
    <div className="ng-seg"><button aria-pressed={rebased} onClick={()=>R(true)}>起点100</button><button aria-pressed={!rebased} onClick={()=>R(false)}>USD</button></div>
-   <label>両図の開始 <select aria-label="時系列の開始年" value={start} onChange={e=>S(+e.target.value)}>{[2014,2018,2021,2023,2024,2025,2026].map(v=><option key={v}>{v}</option>)}</select></label>
+   <label>両図の開始 <select aria-label="時系列の開始年" value={start} onChange={e=>S(+e.target.value)}>{[2014,2018,...Array.from({length:endYear-2020},(_,i)=>2021+i)].map(v=><option key={v}>{v}</option>)}</select></label>
    </div>
    <Trend lines={prices} start={start} day={edge?.[2]||''} cursor={cursor} setCursor={P} price percent={false}/>
   </div>
@@ -134,7 +136,8 @@ function Evidence({pair,e,set,other,shock,change}:{pair:Pair,e:Edge,set:(e:Edge)
 }
 
 export default function Network({data,finance,all,selected,focus,pick,hover,filtered,filter,preset,close}:Props){
- const [layers,L]=useState([true,true,true,false,false]),[from,F]=useState(2024),[to,T]=useState('2026-12-14')
+ const latest=data.links.reduce((last,e)=>e[2]>last?e[2]:last,finance.asOf)
+ const [layers,L]=useState([true,true,true,false,false]),[from,F]=useState(2024),[to,T]=useState(latest)
  const [search,Q]=useState(''),[only,O]=useState(false),[metric,M]=useState('operating_margin_pct')
  const [openAI,AI]=useState(''),[years,Y]=useState(3),[shock,H]=useState(-10)
  const [reach,D]=useState(false),[origin,J]=useState('OpenAI'),[depth,K]=useState(3),[sort,Z]=useState('distance')
@@ -217,7 +220,7 @@ export default function Network({data,finance,all,selected,focus,pick,hover,filt
    B({root:h[t]?.alias||t,left,right,side:1})
  }
  const example=(t:string,l:string,r:string)=>{
-   L([true,true,true,false,false]);O(false);F(2024);T('2026-12-14');focusTicker(t,l,r)
+   L([true,true,true,false,false]);O(false);F(2024);T(latest);focusTicker(t,l,r)
  }
  const choose=(p:Pair,e?:Edge)=>{
    const i=p.side
@@ -250,8 +253,8 @@ export default function Network({data,finance,all,selected,focus,pick,hover,filt
   </div>
   <div className="ng-toolbar">{names.map((s,i)=><button key={s} aria-pressed={layers[i]} style={{'--tone':colors[i]} as CSSProperties} onClick={()=>{L(layers.map((v,k)=>k===i?!v:v));G([0,0])}}><i/>{s} <span>{counts[i]}</span></button>)}
    <div className="spacer"/>
-   <label>公表 <select aria-label="関係の開始年" value={from} onChange={e=>{F(+e.target.value);G([0,0])}}>{[2009,2015,2020,2022,2023,2024,2025,2026].map(y=><option key={y}>{y}</option>)}</select> 〜
-   <input aria-label="関係の公表上限日" type="date" min="2009-01-01" max="2026-12-14" value={to} onChange={e=>{T(e.target.value||'2026-12-14');G([0,0])}}/></label>
+   <label>公表 <select aria-label="関係の開始年" value={from} onChange={e=>{F(+e.target.value);G([0,0])}}>{[2009,2015,...Array.from({length:Number(latest.slice(0,4))-2019},(_,i)=>2020+i)].map(y=><option key={y}>{y}</option>)}</select> 〜
+   <input aria-label="関係の公表上限日" type="date" min="2009-01-01" max={latest} value={to} onChange={e=>{T(e.target.value||latest);G([0,0])}}/></label>
   </div>
   {reach&&<div className="ng-reach">
     <div className="ng-sub"><label>需要の起点<select aria-label="需要の起点" value={origin} onChange={e=>J(e.target.value)}>
@@ -329,7 +332,7 @@ export default function Network({data,finance,all,selected,focus,pick,hover,filt
      <button className="primary" disabled={!chain.size} onClick={()=>filter(chain)}>この経路で絞る · {chain.size}銘柄</button>
     </div>
    </div>
-   {pair&&event?<Evidence pair={pair} e={event} set={e=>choose(pair,e)} other={chosen[1-side]?.es[0]} shock={shock} change={H}/>:<div className="ng-evidence ng-help"><GitFork size={22}/><h3>表示条件に合う関係がありません</h3><p>{missing&&!layers[3]&&!layers[4]?('追加の抽出候補が '+missing+' 件あります。上の候補ボタンで表示できます。'):'公表期間を広げるか、経路例を選んでください。非開示の取引先は未特定です。'}</p><button className="secondary" onClick={()=>{F(2009);T('2026-12-14');L([true,true,true,true,true]);O(false)}}>全期間・候補を含めて探す</button></div>}
+   {pair&&event?<Evidence pair={pair} e={event} set={e=>choose(pair,e)} other={chosen[1-side]?.es[0]} shock={shock} change={H}/>:<div className="ng-evidence ng-help"><GitFork size={22}/><h3>表示条件に合う関係がありません</h3><p>{missing&&!layers[3]&&!layers[4]?('追加の抽出候補が '+missing+' 件あります。上の候補ボタンで表示できます。'):'公表期間を広げるか、経路例を選んでください。非開示の取引先は未特定です。'}</p><button className="secondary" onClick={()=>{F(2009);T(latest);L([true,true,true,true,true]);O(false)}}>全期間・候補を含めて探す</button></div>}
   </div>
 
   <div className="ng-bottom">
@@ -355,7 +358,7 @@ export default function Network({data,finance,all,selected,focus,pick,hover,filt
    {top&&<div className="ng-caption ng-concentration"><b>{center} の開示最大顧客　{pct(top[3]*100)}</b>　{top[1]==='unnamed'?'匿名（企業と未接続）':top[2]}　顧客集中度 HHI {num(vals(center).customer_hhi!,3)} 〜 {num(vals(center).customer_hhi_high!,3)}　<a target="_blank" rel="noopener noreferrer" href={'https://www.sec.gov/Archives/edgar/data/'+Number(top[5])+'/'+top[4].replaceAll('-','')+'/'+top[4]+'-index.htm'}>期末月 {top[0].slice(0,7)} ↗</a></div>}
   </div>
   <Timelines path={path} h={h} edge={event}/>
-  <div className="ng-caption">橙線は選択した関係の公表月。両図でカーソルを合わせるとその日までの直近値を表示。起点100の株価は共通の開始月から急変・欠測まで。2026年12月は11日まで。配当・分割調整は不明。</div>
+  <div className="ng-caption">橙線は選択した関係の公表月。両図でカーソルを合わせるとその日までの直近値を表示。起点100の株価は共通の開始月から急変・欠測まで。月末株価は収録分のみ。配当・分割調整は不明。</div>
   <details className="ng-method"><summary>読み方・出典・利用条件　／　{num(data.links.length)} 件の公表履歴と候補</summary>
     <p>企業のボタンで根拠と比較対象を変更し、右端の矢印で中心企業へ移動します。片側5社ごとに表示し、契約や個別開示を優先します。薄い枠は下のグラフの選択外。公表期間は関係だけに作用し、当時の情報を復元する機能ではありません。</p>
     <p>採用・共同計画は直接発注と限りません。2本の矢印は検討経路であり、売上や利益の帰属を確定しません。資本層には投資予定額も含みます。関係は公表当時のもので、解消・条件変更の追跡は不完全です。顧客集中度は開示分の比率の二乗和から、その値に残り全体の二乗を加えた上限までです。</p>

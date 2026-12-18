@@ -125,7 +125,7 @@ export default function Productivity({sort,order,result,total,rule,setRule,focus
   </div>
   <div className="pr-sub">
    <span>人数の履歴あり <b>{num(dated)}</b>　両期末に人数あり <b>{num(aligned)}</b></span>
-   <span>2025-06-14以降の直近通期と{rule.years}年前を比較。伸び率は基準値が正で売上タグ変更分を除く。{rule.staff==='down'?'減少は0%未満。':''}</span>
+   <span>基準日から18カ月以内の直近通期と{rule.years}年前を比較。伸び率は基準値が正で売上タグ変更分を除く。{rule.staff==='down'?'減少は0%未満。':''}</span>
    <button className="text-action" onClick={()=>more(!details)} aria-expanded={details}>候補一覧{details?<ChevronUp/>:<ChevronDown/>}</button>
   </div>
   {details&&(rows.length?<><div className="pr-scroll">

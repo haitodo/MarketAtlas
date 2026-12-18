@@ -3,12 +3,28 @@
 MarketLab ディレクトリを作業場所にする。同梱ライブラリの利用時は PowerShell で先に `$env:PYTHONPATH = (Resolve-Path -LiteralPath .\runtime).Path` を実行する。動作確認には Python 3.14 と DuckDB 2.0.1、NumPy 2.5.5、FastAPI 0.168.0、Uvicorn 0.56.0 を使用した。
 
 ```powershell
-py -3.14 -m server --port 8741 --open
-py -3.14 -m server --export snapshot.json
-py -3.14 -m unittest server.test_server -v
+uv run --python 3.14 --with-requirements requirements.txt python -m server --port 8741 --open
+uv run --python 3.14 --with-requirements requirements.txt python -m server --export snapshot.json
+uv run --python 3.14 --with-requirements requirements.txt python -m unittest discover -s server -t .
 ```
 
-1 行目は 127.0.0.1 のみに待ち受け、ブラウザーを開く。終了は実行ウィンドウで Ctrl+C。2 行目はサーバーを開始せず、API と同じデータを単一ファイルへ出力する。3 行目は初期 DB を使った検証用。外部サイトへは接続しない。
+1 行目は 127.0.0.1 のみに待ち受け、ブラウザーを開く。終了は実行ウィンドウで Ctrl+C。2 行目はサーバーを開始せず、原版の固定データを単一ファイルへ出力する。3 行目は初期 DB と模擬応答を使った検証用。SECへの問い合わせは行わない。
+
+## 日常の更新
+
+起動・配信元・保留基準・復元については [運用手順](../OPERATIONS.md) を参照。
+
+- `GET /api/operations` は一括処理の進捗、結果、更新目安、保存世代を返す。`POST /api/operations?action=all` は名簿、株価、決算、予想を順に実行する。`due` は期限が来たものだけを実行する。個別処理と `stop` にも対応する。
+- `POST /api/valuation` は表示価格を受け取り、同じ名簿・決算の組み合わせについて株数と日付を検証し、倍率、同業評価、主成分を再計算する。名簿を指定する `X-MarketAtlas-Revision` が古いときは株価・予想取得と決算反映を拒否する。
+- `POST /api/backups` の `auto`、`manual`、`restore` は保存済みの更新分とブラウザー設定を扱う。`GET /api/original` は原版を返す。更新は SQLite に記録し、原版 DuckDB は読み取り専用で扱う。
+- 更新操作には対応する `X-MarketAtlas` ヘッダーが必要。`pnpm run test:operations` は一時ファイルで運用画面、復元、原版への切替を検証する。
+
+## SEC更新
+
+- `GET /api/earnings` で保存状況と進捗を取得する。`POST /api/earnings?action=start` で全件確認し、`pause` と `resume` で一時停止・再開する。更新操作には `X-MarketAtlas: earnings` ヘッダーが必要。`focus` は優先銘柄を指定する任意のパラメーター。起動時の一括更新が有効で確認期限に達した場合にも決算を照会する。
+- `sec_feed.py` は data.sec.gov のみを使い、全ワーカー合計でリクエストの開始を180ミリ秒以上空ける。403・429は停止、接続障害と5xxは間隔を空けて最大3回試行する。`sec_sync.py` で提出番号と取得済みの数値を保存し、発行体が異なるデータや確認済みの同一提出の再取得を防ぐ。
+- `sec_facts.py` で実際の提出日・決算期・通貨を照合し、累計の差額には同一会計基準・タグ・期首を要求する。`sec_model.py` で原版から再計算する。`GET /api/dataset` は最新の反映済み全体、`GET /api/earnings/results` は画面更新用の累積差分を返す。
+- `pnpm run build` 後の `pnpm run test:earnings` は一時保存先と模擬SEC応答でWindowsのブラウザー操作を確認する。通常のSEC更新ファイルには触れない。
 
 ## 拡張された全米財務
 
@@ -21,7 +37,7 @@ py -3.14 -m unittest server.test_server -v
 - 起動時と書き出し時は `data/market_lab.duckdb` と MarketLab の親にある同名の DB が候補。両方あれば市場データの SHA-256 に一致する全米財務を優先し、企業情報まで収録したものを選ぶ。同条件なら `data` 側を使う。どちらも一致しない場合は全米財務を取り込まない。DuckDB は読み取り専用・外部アクセス無効。接続は読み取り後に閉じる。
 - サーバーはDBがないPCでも `data/market.json` で「米国上場株」を開く。「AI恩恵・1年」の採点に使う業績がDBにないときは、[調査時点の一覧](../ai-outlook.csv)から各社の期末・増収率・利益率・従業員数などをまとめて読み込む。空欄は欠測のままにし、順位は通常と同じ計算で求める。DBがある場合も、取引ネットワークの収録状況にかかわらずランキングを利用できる。
 - `data/market.json` があれば補足の市場データを含める。欠けている場合は空の行集合と注記を返す。ファイル変更の反映にはサーバーの再起動または再書き出しが必要。
-- `data/descriptions.json` は SBI の同一掲載一覧から取得した事業概要と、概要内の語句による推定分類。掲載行 ID と銘柄記号の両方を確認する。概要がない ETF や、ファイルが欠けている場合は空欄とする。キーワードは取引相手や用途を指す場合もあり、公式業種や主力事業の判定には使えない。原本 HTML の同一性を確認できる場合は `py -3.14 tools/extract_descriptions.py 元の一覧.html` で再現できる。
+- `data/descriptions.json` は SBI の同一掲載一覧から取得した事業概要と、概要内の語句による推定分類。掲載行 ID と銘柄記号の両方を確認する。概要がない ETF や、ファイルが欠けている場合は空欄とする。キーワードは取引相手や用途を指す場合もあり、公式業種や主力事業の判定には使えない。原本 HTML の同一性を確認できる場合は `uv run --python 3.14.7 --with-requirements requirements.txt python tools/extract_descriptions.py 元の一覧.html` で再現できる。
 - `GET /api/dataset` で企業調査・SBI 掲載情報・指標辞書・PCA・市場データを返す。空欄を数値の 0 で埋めず、元のデータ区分を維持する。SBI 掲載は購入可否の確定を意味しない。旧スコアや調査資料の全文は配信しない。
 - `GET /api/health` は稼働状態、各集合の件数、使用中の DB のリポジトリ内の相対パス（`database`）、全米財務を読み込めなかった理由（`financeIssue`、正常時は `null`）を返す。ルートからは `dist` 内の配布用ファイルのみ公開する。秘密情報や元の DB は `dist` 内に入れない。
 

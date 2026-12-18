@@ -14,9 +14,11 @@ export type Seed={seed_id:string,ticker:string,name_ja:string,name_en:string,exc
 export type Market={ticker:string,name:string,exchange:string|null,sector:string|null,industry:string|null,cap:number|null,price:number|null,change:number|null,volume:number|null,country:string|null,[key:string]:any}
 export type Metric={metric_id:string,definition_ja:string,unit:string,status:string,layer:string,kind:string,snapshot_non_null:number|null,primary_view:string,formula_review:boolean,calculation_or_rule?:string,finance_count?:number,finance_method?:string,finance_source?:string,finance_status?:'reported'|'derived'|'macro'|'pending'|'category'}
 export type PCA={variance:number[],features:string[],loadings:number[][],count?:number}
-export type FinanceRow={ticker:string,cik:string|null,issuer:string|null,end:string|null,filed:string|null,form:string|null,url:string|null,note:string,values:Record<string,number|null>,projection_x:number|null,projection_y:number|null,projection_z:number|null,dcf?:import('./dcf').Bridge}
+type SecFiling={filed:string,form:string,url:string}
+export type FinanceRow={ticker:string,cik:string|null,issuer:string|null,end:string|null,filed:string|null,form:string|null,url:string|null,note:string,values:Record<string,number|null>,projection_x:number|null,projection_y:number|null,projection_z:number|null,dcf?:import('./dcf').Bridge,
+ sec?:Partial<Record<'q'|'y'|'s',SecFiling&{end:string,currency:string,eps:number|null}>>,secWaiting?:SecFiling}
 export type FAxis={key:string,label:string,unit:string,count:number,method:string,source:string,group:string}
-export type Financials={asOf:string,notes:string,rows:FinanceRow[],axes:FAxis[],pca:PCA|null,estimates?:import('./growthModel').Estimates,benefits?:Record<string,import('./Benefits').Benefit>,reviews?:Record<string,import('./Evidence').Review>,network?:import('./Network').GraphData,profiles?:Record<string,import('./Company').Profile>,leadership?:LeadershipData,culture?:CultureData}
+export type Financials={asOf:string,secVersion?:string,notes:string,rows:FinanceRow[],axes:FAxis[],pca:PCA|null,estimates?:import('./growthModel').Estimates,benefits?:Record<string,import('./Benefits').Benefit>,reviews?:Record<string,import('./Evidence').Review>,network?:import('./Network').GraphData,profiles?:Record<string,import('./Company').Profile>,leadership?:LeadershipData,culture?:CultureData}
 export type Dataset={seed:Seed[],market:{meta:{source:string,url:string,observed:string,asOf:string|null,notes:string,financeIssue?:string,[key:string]:any},rows:Market[],pca?:PCA|null},pca:PCA|null,sbi:Sbi[],metrics:Metric[],finance?:Financials,outlook?:import('./outlookModel').OutlookSnapshot,context?:import('./ContextPanel').ContextData}
 export type Axis={key:string,label:string,format:(n:number)=>string,log?:boolean,unit?:string,bound?:number,group?:string,method?:string,source?:string,count?:number}
 export type Row={id:string,ticker:string,name:string,exchange:string,values:Record<string,number|null>,groups:Record<Group,string>,sbi?:Sbi,seed?:Seed,market?:Market,finance?:FinanceRow,barrier?:Barrier,search:string,listing:string,leaders?:Leader[]}
@@ -139,20 +141,20 @@ function extract(data:Dataset,scope:Scope,financial:FAxis[]){
  const finance=scope==='finance',universe=scope==='market'||finance
  const entries=finance&&!data.finance?.rows.length?[]:universe?data.market.rows:scope==='seed'?data.seed:stocks
  return entries.map((obj,i):Row=>{
-   const t=obj.ticker,match=sbiMap.get(t)
+   const t=obj.ticker,shared=!pub.get(t)?.newIdentity,match=universe&&!shared?undefined:sbiMap.get(t)
    const multi=match&&match.ticker_occurrences>1
    const s=scope==='sbi'?obj as Sbi:multi?undefined:match
-   const m=universe?obj as Market:multi||counts.get(t)!>1?undefined:pub.get(t)
+   const m=universe?obj as Market:!shared||multi||counts.get(t)!>1?undefined:pub.get(t)
    // A financial snapshot uses the exact same listing row as its market quote.
    // Refuse to join a mismatched dataset by array position.
    const record=universe?data.finance?.rows[i]:undefined
    const fin=record?.ticker===t?record:undefined
-   const f=scope==='seed'?obj as Seed:multi||counts.get(t)!>1?undefined:seedMap.get(t)
+   const f=scope==='seed'?obj as Seed:universe&&!shared||multi||counts.get(t)!>1?undefined:seedMap.get(t)
    const name=scope==='seed'?f!.name_ja:scope==='sbi'?s!.name_raw:m!.name
    const rawMarket=scope==='seed'?f!.exchange:scope==='sbi'?s!.market_raw:m!.exchange
    const exchange=rawMarket?.startsWith('NASDAQ')?'NASDAQ':rawMarket==='New York'?'NYSE':rawMarket==='NYSEAmerican'?'NYSE American':rawMarket||'市場不明'
    const v:Record<string,number|null>={}
-   const barrier=scope==='seed'||(universe&&counts.get(t)!>1)?undefined:candidate(t,scope==='sbi'?s:undefined)
+   const barrier=scope==='seed'||m?.newIdentity||(universe&&counts.get(t)!>1)?undefined:candidate(t,scope==='sbi'?s:undefined)
    if(scope==='seed'){
      for(const k of [...Object.keys(label),'projection_x','projection_y','projection_z'])v[k]=value(f![k])
    }else{
@@ -192,7 +194,7 @@ function extract(data:Dataset,scope:Scope,financial:FAxis[]){
    const size=cap==null||cap<=0?'時価総額不明':cap>=200e9?'$200B 以上':cap>=10e9?'$10B – 200B':cap>=2e9?'$2B – 10B':cap>=300e6?'$300M – 2B':'$300M 未満'
    const listing=multi?'重複・要照合':!s?'一致なし':s.halt_ticker_match?'停止表と一致':s.notice_ticker_matches.length?'注意表と一致':s.category
    const groups={sector:sectorJP[m?.sector||'']||m?.sector||'業種不明',exchange,theme:f?.theme_ja||'未調査',country:m?.country||'国不明',size,listing,business:s?.businessGroup||'未分類'}
-   const id=universe?'us:'+t+((counts.get(t)??0)>1?'@'+i:''):scope==='seed'?f!.seed_id:s!.row_id
+   const id=universe?'us:'+t+(shared?'':'#'+(fin?.cik??'unverified'))+((counts.get(t)??0)>1?'@'+i:''):scope==='seed'?f!.seed_id:s!.row_id
    const cik=m&&(universe?fin?.cik:issuers.get(t))
    const leaders=cik?data.finance?.leadership?.byCik[cik]:undefined
    return {id,ticker:t,name,exchange,values:v,groups,sbi:s,market:m,finance:finance?fin:undefined,barrier,seed:f,listing,leaders,search:[t,name,s?.name_raw,f?.name_en,f?.name_ja,m?.industry,m?.name,fin?.issuer,fin?.cik,...(leaders||[]).map(leaderNames)].filter(Boolean).join(' ').normalize('NFKC').toLowerCase()}

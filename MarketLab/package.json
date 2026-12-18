@@ -16,12 +16,16 @@
     "zustand": "^5.1.0"
   },
   "name": "market-atlas",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {"node":"26.13.1"},
   "type": "module",
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
     "test": "node tests/smoke.mjs",
+    "test:earnings": "uv run --python 3.14 --with-requirements requirements.txt python -m tests.earnings_app",
+    "test:operations": "uv run --python 3.14 --with-requirements requirements.txt python -m tests.earnings_app --operations",
     "test:culture": "node tests/culture.mjs",
     "test:valuation": "node tests/valuation.mjs",
     "test:payouts": "node tests/payouts.mjs",

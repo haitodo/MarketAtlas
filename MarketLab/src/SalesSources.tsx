@@ -2,12 +2,14 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import {csvParse,tsvParse} from 'd3'
 import {num,saveCSV,type Row} from './model'
 import {Modal,stored} from './Panels'
-import {forecastRates,type Entry,type Estimates} from './growthModel'
+import {estimateIssue,forecastRates,type Entry,type Estimates} from './growthModel'
+import {archive} from './live'
+import {backup} from './backup'
 
 const key='growth.annual-sales.v1'
 export const analystUrl=(t:string)=>'https://finance.yahoo.com/quote/'+encodeURIComponent(t.replace('.','-'))+'/analysis/'
 
-export function useSales(snapshot:Estimates|undefined){
+export function useSales(snapshot:Estimates|undefined,universe:Row[],revision=''){
   const [local,update]=useState<Estimates>(()=>stored<Estimates>(key,{}))
   const [message,status]=useState('')
   const [busy,toggle]=useState(false)
@@ -16,11 +18,15 @@ export function useSales(snapshot:Estimates|undefined){
   useEffect(()=>()=>controller.current?.abort(),[])
   const estimates=useMemo(()=>{
     const merged={...snapshot}
+    if(archive&&location.protocol!=='file:')return merged
+    const ids=new Map(universe.map(r=>[r.ticker,r]))
     for(const [t,v] of Object.entries(local)){
+      const row=ids.get(t)
+      if(row?.market?.newIdentity&&!v?.cik||v?.cik&&v.cik!==row?.finance?.cik)continue
       if(v?.observed&&(!merged[t]||merged[t].observed<=v.observed))merged[t]=v
     }
     return merged
-  },[local,snapshot])
+  },[local,snapshot,universe])
   function save(next:Estimates){
     update(next)
     try{localStorage.setItem('atlas.v1.'+key,JSON.stringify(next));return true}
@@ -35,14 +41,15 @@ export function useSales(snapshot:Estimates|undefined){
     let done=0,count=0,failure='',saved=true
     const received={...local}
     try{
+      if(rows[0]?.market?.live)await backup('auto')
       while(done<symbols.length){
         status('売上予想を照会中　'+num(done)+' / '+num(symbols.length)+'　取得 '+num(count))
         const batch=symbols.slice(done,done+12)
-        const res=await fetch('/api/estimates?'+new URLSearchParams({symbols:batch.join(',')}),{signal:request.signal,cache:'no-store'})
-        if(!res.ok){failure=res.status===429?'配信元の利用制限':'通信エラー';break}
+        const res=await fetch('/api/estimates?'+new URLSearchParams({symbols:batch.join(',')}),{signal:request.signal,cache:'no-store',headers:{'X-MarketAtlas':'save','X-MarketAtlas-Revision':revision}})
+        if(!res.ok){failure=res.status===409?'名簿変更あり。最新の保存分を開いてください':res.status===429?'配信元の利用制限':'通信エラー';break}
         const result=await res.json()
         for(const t of batch)if(result[t]?.observed&&(!estimates[t]||estimates[t].observed<=result[t].observed)){
-          received[t]=result[t]
+          received[t]={...result[t],cik:rows.find(r=>r.ticker===t)?.finance?.cik??undefined}
           count++
         }
         done+=batch.length
@@ -65,8 +72,9 @@ export function SalesSources({source,all,entries,focus,close}:{
   source:SalesSource,all:Row[],entries:Entry[],focus:Row,close:()=>void
 }){
   const {estimates,local,busy,refresh,status,save}=source
-  const online=location.protocol!=='file:'
-  const uncovered=(r:Row)=>forecastRates(estimates[r.ticker]).two==null
+  const online=!archive
+  const uncovered=(r:Row)=>forecastRates(estimates[r.ticker]).two==null||
+    !!(r.market?.live&&estimateIssue(estimates[r.ticker],r.market.checked,r.finance?.filed,r.finance?.end))
   const active=entries.filter(e=>e.base&&uncovered(e.row)).map(e=>e.row)
   const missing=all.filter(uncovered)
   const importSales=async(file:File)=>{
@@ -87,16 +95,17 @@ export function SalesSources({source,all,entries,focus,close}:{
           ![n,m].every(v=>Number.isSafeInteger(v)&&v>0)||estimates[ticker]?.observed>observed||incoming[ticker]){
           skipped++;continue
         }
-        incoming[ticker]={observed,source:'CSV',current:{currency,avg:a,base,n,growth:100*(a/base-1)},
+        incoming[ticker]={observed,source:'CSV',cik:all.find(r=>r.ticker===ticker)?.finance?.cik??undefined,current:{currency,avg:a,base,n,growth:100*(a/base-1)},
           next:{currency,avg:b,base:a,n:m,growth:100*(b/a-1)}}
       }
+      if(all[0]?.market?.live)await backup('auto')
       const saved=save({...local,...incoming})
       status('CSV反映 '+num(Object.keys(incoming).length)+' 件　形式不一致・古い値・重複など '+num(skipped)+' 件'+(saved?'':'　この画面内のみ反映'))
     }catch{status('CSVを読み取れません。列名と文字コードを確認してください。')}
   }
   return <Modal title="アナリスト売上予想の補充" close={close}>
     <p>Yahoo Finance の今期・翌期の通期売上予想を <a href="https://www.tigzig.com/apis/yahoo-finance" target="_blank" rel="noreferrer">Tigzig API</a> 経由で取得します。銘柄記号を12件ずつ送信します。取得には時間がかかり、配信元の利用制限や予想のない銘柄があります。</p>
-    <p>全{num(all.length)}銘柄のうち両期の増収率がそろうのは {num(all.length-missing.length)}銘柄です。部分取得でも結果を順次反映し、ブラウザーに保存します。画面を閉じても同じ分析対象内で照会が続きます。</p>
+    <p>全{num(all.length)}銘柄のうち両期の有効な予想がそろうのは {num(all.length-missing.length)}銘柄です。不足分には期限切れも含みます。照会結果は順次保存します。</p>
     <div className="gx-import">
       {online?<>{([
         [focus.ticker+' を更新',[focus]],['逆DCF基礎ありの不足分',active],

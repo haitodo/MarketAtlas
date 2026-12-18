@@ -46,7 +46,7 @@ def build(db):
         cross join unnest([1,3,5]) as h(years)
         join aligned_annual b on a.ticker=b.ticker and a.currency=b.currency and a.origin=b.origin
           and abs((a.period_end-b.period_end)-365.2425*years)<=20
-        where a.period_end=a.latest and a.period_end between date '2025-06-14' and date '2026-12-14'
+        where a.period_end=a.latest and a.period_end between (select snapshot_date from finance_build)-interval 18 month and (select snapshot_date from finance_build)
           and (s.form not in ('10-K','20-F','40-F') or s.fiscal_month is null
                or s.fiscal_month<=strftime(a.period_end,'%Y-%m') or s.form is null)
           and a.staff>0 and b.staff>0
@@ -66,7 +66,7 @@ def build(db):
             sql(f"""insert into finance_values select ticker,?,{col}_pct from company_productivity
                     where years=? and isfinite({col}_pct)""",[metric,years])
             n=sql("select count(*) from finance_values where metric_id=?",[metric]).fetchone()[0]
-            method=(f'直近通期（2025-06-14以降）と{years}年前の両期末に従業員数を確認。'
+            method=(f'直近通期（基準日から18カ月以内）と{years}年前の両期末に従業員数を確認。'
                     '同一通貨・同種の開示系列、期間差は±20日以内。'
                     '期首側の値が正の場合に（期末側÷期首側−1）×100。期間累計。'
                     + (' 米国会計基準の売上タグが両期で異なる場合は除外。' if 'sales' in key else '')

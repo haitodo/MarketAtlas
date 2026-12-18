@@ -57,7 +57,7 @@ def offline(con, market):
             row["dailyQuote"] = quote(day, *bars[day], dates, {d: v[0] for d, v in bars.items()})
 
 
-def parse(payload, symbols):
+def parse(payload, symbols, anchors=None):
     series = {r["symbol"]: r["response"][0] for r in payload["spark"]["result"]
               if r.get("response")}
     reference = series["SPY"]
@@ -77,15 +77,18 @@ def parse(payload, symbols):
             bars = row["indicators"]["quote"][0]["close"]
             closes = {trading_day(t): v for t, v in zip(row["timestamp"], bars, strict=True)}
             result[ticker] = quote(day, price, meta.get("regularMarketVolume"), dates, closes, stamp)
+            anchor = (anchors or {}).get(ticker)
+            if anchor and positive(close := closes.get(date.fromisoformat(anchor))):
+                result[ticker].update(anchorDay=anchor, anchorClose=close)
         except (KeyError, IndexError, TypeError, ValueError, OverflowError):
             continue
     return result
 
 
-def fetch_quotes(tickers, period):
+def fetch_quotes(tickers, period, anchors=None):
     symbols = {t: t.replace(".", "-") for t in tickers}
     url = ("https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPY,"
            + ",".join(symbols.values()) + "&range=" + RANGES[period] + "&interval=1d")
     req = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
     with urlopen(req, timeout=15) as response:
-        return parse(json.load(response), symbols)
+        return parse(json.load(response), symbols, anchors)

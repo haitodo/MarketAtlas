@@ -45,7 +45,7 @@ function Instructions({close}:{close:()=>void}){
   return <Modal title="逆DCFの読み方と前提" close={close}>
     <h3>株価を説明する組み合わせを調べる</h3>
     <p>上部の3つの逆算値は、ほかの前提をすべて固定し、1項目ずつ基準株価に合う値を求めます。市場参加者の実際の予想は観測できません。数字を押すとその前提で再計算します。答えが複数あれば、現在の仮定に近い順に表示し、先頭の成長率で破線を描きます。</p>
-    <p>株価は通常取引の取得値を優先します。未取得時は保存終値があれば日付付きで表示します。手入力中の値は「自動に戻す」まで株価更新では変わりません。決算・株数・純負債は収録時点の値です。企業再編・分割、株式報酬や今後の増資、自社株買いには注意してください。</p>
+    <p>株価は通常取引の取得値を優先します。未取得時は保存終値があれば日付付きで表示します。手入力中の値は「自動に戻す」まで株価更新では変わりません。決算・株数・純負債の基準日はそれぞれ異なります。最新評価では照合できない値や期限切れの値の自動入力を保留します。企業再編・分割、株式報酬や今後の増資、自社株買いには注意してください。</p>
     <h3>FCFFを使った2段階モデル</h3>
     <p>売上高は毎年一定率で成長し、営業利益率は現在から最終年の目標まで直線的に変化します。税引後営業利益は黒字部分にだけ税率を掛けて税金を引きます。赤字の繰越控除は計算しません。</p>
     <p>再投資額は増収額 ÷「追加売上 ÷ 再投資」です。2倍なら売上を2ドル増やすための純投資は1ドル。減収時の資本回収はゼロと仮定します。FCFFは税引後営業利益から再投資額を引いたものです。毎年末のFCFFを加重平均資本コスト（WACC）で割り引きます。</p>
@@ -89,7 +89,7 @@ export default function ReverseDcf({row,data,ready,pick,close,detail,launch,draf
   const partialYear=!period&&row.finance?.end&&row.finance.form!=='10-Q'?row.finance:null
   const periodEnd=period?.end??partialYear?.end
   const quote=row.market
-  const price=quote?.price??quote?.dailyQuote?.price??null
+  const price=quote?.price??(quote?.live?null:quote?.dailyQuote?.price)??null
   const priceStamp=quote?.price!=null?quote.quoteSource+' · '+quote.quoteTime:price!=null?'保存終値 · '+quote?.dailyQuote?.day:'株価未取得'
   const original:Record<keyof Basis,number|null>={
     price,sales:period?.sales??partialYear?.values.revenue_ttm_usd_m??null,
@@ -135,6 +135,7 @@ export default function ReverseDcf({row,data,ready,pick,close,detail,launch,draf
   return <section className="dc" aria-label="逆DCFシミュレーター">
     <div className="dc-head">
       <h2>逆DCF</h2><strong>{row.ticker}</strong><Pin id={row.id}/><span className="truncate" title={row.name}>{row.name}</span>
+      {(quote?.valuationIssue||quote?.dcfIssue)&&<span className="quote-warning">自動評価保留 · {quote.valuationIssue||quote.dcfIssue}</span>}
       <span>{periodEnd?periodEnd+'　'+(ttm?'直近4四半期':'通期'):'決算期未収録'}{edits.sales!=null||edits.margin!=null?' · 手動調整あり':''}</span>
       {!!ready.length&&<div className="dc-cycle" title="絞り込みと一覧の並び順に従って、基礎データのそろう銘柄に切り替えます。入力した前提は銘柄ごとにこの画面を再読み込みするまで保持します。">
         <button className="secondary" aria-label="逆DCFの前の銘柄" onClick={()=>cycle(-1)}><ChevronLeft size={15}/></button>

@@ -5,7 +5,15 @@ from pathlib import Path
 import duckdb
 from statistics import median
 ROOT=Path(__file__).resolve().parents[1]
-ASOF='2026-12-14'
+import os
+def snapshot_date():
+    day=os.environ.get('MARKETATLAS_ASOF')
+    if not day:
+        path=ROOT/'data/market.json'
+        day=json.loads(path.read_bytes())['meta']['observed'] if path.is_file() else datetime.date.today().isoformat()
+    return datetime.date.fromisoformat(day).isoformat()
+ASOF=snapshot_date()
+FIRST_YEAR=int(ASOF[:4])-1
 ANNUAL=('10-K','20-F','40-F')
 # Name, accounting tags ordered by preference. Only facts with matching duration and currency are paired.
 TAGS={
@@ -120,7 +128,7 @@ def package(cik,form,adsh,filed,end,src,facts):
     return dict(cik=cik,form=form,adsh=adsh,filed=filed,end=end,source=src,currency=unit,prev=prev,current=a,prior=period(prev) if prev else {})
 def choose(index,item):
     if not item:return
-    if not '2025-01'<=item['end'][:7]<=ASOF[:7] or item['filed']>ASOF:return
+    if not f'{FIRST_YEAR}-01'<=item['end'][:7]<=ASOF[:7] or item['filed']>ASOF:return
     if item['end'][:7]>item['filed'][:7]:return
     if item['form'] in ANNUAL and len(set(item['current'])-POINT)<2:return
     kind='Q' if item['form'].startswith('10-Q') else 'FY'
@@ -134,11 +142,11 @@ def collect(cache,ids):
     db=duckdb.connect()
     db.execute("set threads=4")
     # The SEC financial statement datasets report period ends at month granularity.
-    q="""select f.cik, f.form,f.adsh,f.filed_date,f.period_end,x.period_end,x.duration_quarters,x.taxonomy,x.tag,x.uom,x.value
+    q=f"""select f.cik, f.form,f.adsh,f.filed_date,f.period_end,x.period_end,x.duration_quarters,x.taxonomy,x.tag,x.uom,x.value
      from read_parquet(?) x join read_parquet(?) f using(adsh,cik)
      where f.form in ('10-K','20-F','40-F','10-Q')
-      and x.taxonomy in ('us-gaap','ifrs') and f.filed_date <= '2026-12-14'
-      and f.period_end >= '2025-01-01'
+      and x.taxonomy in ('us-gaap','ifrs') and f.filed_date <= '{ASOF}'
+      and f.period_end >= '{FIRST_YEAR}-01-01'
       and (x.duration_quarters=0 or x.duration_quarters=case when f.form='10-Q' then 1 else 4 end)
       and x.tag in (select unnest(?))
       and x.period_end<=f.period_end

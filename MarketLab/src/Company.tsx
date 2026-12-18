@@ -100,7 +100,7 @@ export function CompanyBrief({r,p,fin,data,open,openPeople}:Basic&{open:()=>void
   <p title={desc||p?.industry||''}>{desc||p?.industry||r.market?.industry||'個別の事業説明は未収録です。'}</p>
   <div><small>従業員数</small>{mini(p?.staff.map(row=>row[1])||[],violet)}<b>{staff!=null?num(staff)+'人':'—'}</b></div>
   <div><small>通期売上{last&&' · '+month(last[0])}</small>{mini(annual.periods.map(row=>row[1]),mint)}<b>{last&&last[1]!=null?(annual.currency==='USD'?usd(last[1]*1e6):compact(last[1]*1e6)+' '+annual.currency):'—'}</b></div>
-  {fin&&<div title="収録時の時価総額と通期実績から計算"><small>実績PER</small><b>{multiple(fin.values.pe_trailing)}</b><small>PSR</small><b>{multiple(fin.values.psr_derived)}</b></div>}
+  {fin&&<div title={r.market?.valuationIssue||'表示中の時価総額と通期実績から計算'}><small>実績PER</small><b>{multiple(fin.values.pe_trailing)}</b><small>PSR</small><b>{multiple(fin.values.psr_derived)}</b></div>}
  </div>
 }
 function scaleUnit(n:number,mode:CardProps['mode'],currency:string){
@@ -273,6 +273,7 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
  const incomeSource=!quarter&&!alt&&p?.incomeFilings?.[active??view.at(-1)?.[0]??0]
  const sourceDay=locked??view.at(-1)?.[0]
  const sources=p?.statementSources?.[freq+currency]
+ const latest=fin?.sec?.[freq]
  const selectedSources=sourceDay&&sources?.[sourceDay]
  const shortName=(fin?.issuer||r.name).replace(/\s+-\s+.*$| Common Stock$/i,'')
  const changeDisplay=(next:Display)=>{
@@ -322,17 +323,22 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
      {[['市場',r.exchange],['国・地域',country(r.groups.country)],['IPO年',meta?.ipoYear||'—'],['時価総額',meta?.cap?usd(meta.cap):'—']].map(([key,val])=><div className="flexline" key={key}><span>{key}</span><b>{val}</b></div>)}
      {fin&&<><div className="flexline"><span>実績PER</span><b>{multiple(fin.values.pe_trailing)}</b></div>
       <div className="flexline"><span>PSR</span><b>{multiple(fin.values.psr_derived)}</b></div>
-      <small>市況 2026-12-11{fin.end&&fin.form!=='10-Q'&&<span> · {fin.end}期</span>}</small></>}
+      <small>市況 {meta?.capDay||'未取得'}{fin.end&&fin.form!=='10-Q'&&<span> · {fin.end}期</span>}</small>
+      {(meta?.valuationIssue||meta?.dcfIssue)&&<small className="warn">評価保留 · {meta.valuationIssue||meta.dcfIssue}</small>}</>}
     </div>
     <div>
      <div className="cp-staff"><UsersRound size={15}/>従業員数 <span className="spacer"/><strong>{worker!=null?num(worker)+'人':'—'}</strong></div>
      {worker!=null&&<a href={p?.staffURL||workforce} target="_blank" rel="noreferrer">{end?when(end)+' · Stock Analysis'+(p?.staffClass?'（同一発行体 '+p.staffClass+'）':''):'測定日不明 · CompaniesMarketCap'} <ExternalLink size={11}/></a>}
     </div>
-    {end!=null&&end<20250614&&<small className="warn">最後の測定日は基準日の18カ月以上前です。</small>}
+    {end!=null&&Date.parse(data?.asOf??'')-time(end)*86400000>548*86400000&&<small className="warn">最後の測定日は基準日の18カ月以上前です。</small>}
     {hasStaff&&<StaffComparison company={fin} group={group}/>}
     <div className="cp-links">
+     {fin?.secWaiting&&<a className="warn" href={fin.secWaiting.url} target="_blank" rel="noreferrer">SEC 数値待ち · {fin.secWaiting.form} {fin.secWaiting.filed} <ExternalLink size={11}/></a>}
+     {latest&&latest.currency===currency&&<a href={latest.url} target="_blank" rel="noreferrer">
+      {periods[freq]}更新 · {latest.form} {latest.filed}
+      {latest.eps!=null&&<>　希薄化後EPS {num(latest.eps,3)} {currency}</>} <ExternalLink size={11}/></a>}
      {issuer&&<a href={issuer} target="_blank" rel="noreferrer">SEC提出一覧 <ExternalLink size={11}/></a>}
-     {localURL&&<a href={localURL} target="_blank" rel="noreferrer">{fin?.form} {fin?.filed} <ExternalLink size={11}/></a>}
+     {localURL&&localURL!==latest?.url&&<a href={localURL} target="_blank" rel="noreferrer">{fin?.form} {fin?.filed} <ExternalLink size={11}/></a>}
      {cik&&p?.submission&&!localURL&&<a href={filingURL(cik,p.submission[2])} target="_blank" rel="noreferrer">{p.submission[0]} {p.submission[1]} <ExternalLink size={11}/></a>}
      {p?.report&&p.report.url!==localURL&&<a href={p.report.url} target="_blank" rel="noreferrer">{p.report.form} <ExternalLink size={11}/></a>}
      {p?.report?.continuity&&<a href={p.report.continuity} target="_blank" rel="noreferrer">再編の発表 <ExternalLink size={11}/></a>}

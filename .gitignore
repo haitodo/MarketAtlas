@@ -37,6 +37,11 @@ test-results/
 MarketAtlas-DB-*.zip
 *.duckdb.wal
 *.duckdb.tmp/
+/MarketLab/data/sec-updates.sqlite3*
+/MarketLab/data/backups/
+/MarketLab/data/import/
+/MarketLab/data/corrupt-*.db
+/releases/
 
 # Local diagnostics and dated exports
 /cpu_benchmark.py

@@ -48,7 +48,7 @@ export function rankOutlook(rows:Row[],data?:Financials,snapshot?:OutlookSnapsho
   const universe=new Map(rows.map(row=>[row.ticker,row]))
   const ranked=research.flatMap(item=>{
     const row=universe.get(item.ticker)
-    if(!row)return []
+    if(!row||row.market?.newIdentity)return []
     const b=data?.benefits?.[item.ticker],saved=snapshot?.[item.ticker]
     const {end,freq,sales,margin,delta,employees,staffDate}=saved??financialResults(row,data)
     const points=[...item.scores.map((v,i)=>v*weights[i]/5),businessPoints(sales,margin,delta)]

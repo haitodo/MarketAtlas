@@ -47,6 +47,9 @@ def normalize(item, day):
             if valid(v) and v > 0 and (v <= avg if name == 'low' else v >= avg):
                 rec[name] = v
         result[key] = rec
+        end = row.get('endDate')
+        if key == 'current' and isinstance(end,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',end):
+            result['periodEnd'] = end
     return result if 'current' in result or 'next' in result else None
 
 

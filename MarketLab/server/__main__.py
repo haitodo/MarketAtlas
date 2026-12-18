@@ -3,6 +3,8 @@
 import argparse
 import asyncio
 import hashlib
+import http.client
+import json
 import os
 import tempfile
 import webbrowser
@@ -40,7 +42,30 @@ def export(path: Path, *, with_statements=True):
     print(f"{path} ({len(content):,} bytes)")
 
 
+def reuse(port: int, open_browser: bool):
+    connection = http.client.HTTPConnection('127.0.0.1',port,timeout=5)
+    try:
+        connection.request('GET','/api/health')
+        response = connection.getresponse()
+        status = json.loads(response.read(16384))
+    except ConnectionRefusedError:
+        return False
+    except (OSError,ValueError,http.client.HTTPException):
+        raise SystemExit(f'Port {port} is occupied or unresponsive. No process was stopped.')
+    finally:
+        connection.close()
+    key = hashlib.sha256(str(ROOT.resolve()).casefold().encode()).hexdigest()[:16]
+    if not isinstance(status,dict) or status.get('app')!='MarketAtlas' or status.get('root')!=key:
+        raise SystemExit(f'Port {port} belongs to another app or installation. Close it first.')
+    print('Reusing Market Atlas at',port)
+    if open_browser:
+        webbrowser.open(f'http://127.0.0.1:{port}/')
+    return True
+
+
 def run(port: int, open_browser: bool):
+    if reuse(port,open_browser):
+        return
     import uvicorn
     from .api import create_app
 
@@ -65,13 +90,24 @@ def main():
     parser.add_argument("--open", action="store_true", help="起動後にブラウザーを開く")
     parser.add_argument("--export", type=Path, metavar="PATH", help="静的JSONを書き出して終了")
     parser.add_argument("--base", action="store_true", help="決算補足データの再作成用に補足前のJSONを書き出す")
+    parser.add_argument("--check", action="store_true", help="配布版を外部通信なしで検証")
+    parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
-    if args.export is not None:
+    if args.check:
+        from .api import create_app
+        manager = create_app().state.manager
+        if manager.error or not manager.view.sync or not (ROOT/'dist/index.html').is_file():
+            raise SystemExit('Invalid release or cache')
+        data = manager.view.dataset()
+        if len(data['finance']['rows']) != len(data['market']['rows']):
+            raise SystemExit('Invalid universe')
+        print('Market Atlas ready:',len(data['market']['rows']),'stocks',flush=True)
+    elif args.export is not None:
         export(args.export, with_statements=not args.base)
     elif args.base:
         parser.error("--base は --export と一緒に指定してください。")
     elif 1 <= args.port <= 65535:
-        run(args.port, args.open)
+        run(args.port, args.open and not args.no_browser)
     else:
         parser.error("port must be between 1 and 65535")
 

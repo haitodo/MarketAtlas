@@ -1,4 +1,5 @@
 import {useQuotes} from './Quotes'
+import Earnings from './Earnings'
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowLeftRight,Bookmark,ChartColumnIncreasing,ChartScatter,CircleHelp,Database,GitFork,LayoutDashboard,ListFilter,Maximize2,Minimize2,MousePointer2,PanelRightOpen,RotateCcw,SlidersHorizontal,Table2,X} from 'lucide-react'
@@ -40,10 +41,12 @@ import StockNavigator,{adjacent,searchRows,TickerStrip} from './StockNavigator'
 import {ListOrdered,ShieldCheck} from 'lucide-react'
 import {filterList,standardTerms,standardView,type Launch} from './growthModel'
 import {useSales} from './SalesSources'
+import {archive} from './live'
+import DataManager from './DataManager'
 import './workspace.css'
 const names:{[s in Scope]:string}={market:'米国上場株',sbi:'SBI掲載',finance:'全米財務',seed:'旧調査'}
 const coverageNames=['すべての銘柄','複数時点の人数あり','測定日が1日分','測定日不明','人数未収録']
-const statementNames=['すべての銘柄','通期実績あり','四半期実績あり','半期実績あり','通期売上あり','通期売上が全期未収録','定期決算が未収録','通期売上が過去のみ']
+const statementNames=['すべての銘柄','通期実績あり','四半期実績あり','半期実績あり','通期売上あり','通期売上が全期未収録','定期決算が未収録','通期売上が過去のみ','SEC更新あり','SEC数値待ち']
 type Tab='analysis'|'table'|'saved'
 type Transfer={from:Scope,ids:Set<string>}
 type Selection={row:Row,leader?:string}
@@ -54,9 +57,10 @@ function matchRow(r:Row|null,to:Universe){
  const record=r&&recordOf(r,to.scope)
  return record?to.rows.find(x=>recordOf(x,to.scope)===record)?.id:''
 }
-function App({d:source}:{d:Dataset}){
+function App({d:initial}:{d:Dataset}){
+ const [source,replace]=useState(initial)
  const last=useRef<Row|null>(null)
- const {d,controls}=useQuotes(source,last)
+ const {d,controls,busy}=useQuotes(source,last)
  const wide=useWideScreen()
  const universes=useMemo(()=>({market:prepare(d,'market'),sbi:prepare(d,'sbi'),seed:prepare(d,'seed'),finance:prepare(d,'finance')}),[d])
  const remember=useCallback((r:Row)=>{last.current=r},[])
@@ -71,7 +75,7 @@ function App({d:source}:{d:Dataset}){
  const saved=useSaved(s=>s.ids)
  const pickScope=(s:Scope,t='',subset:Transfer|null=null)=>{B(t);change(s);R(null);pass(subset)}
  const finance=scope==='finance',seed=scope==='seed'
- const stamp=seed?'2026-12-11':d.finance?.asOf
+ const stamp=seed?d.seed[0]?.market_date:d.finance?.asOf
  return <div className={wide?'workspace':'standard'}>
  <header className="appbar"><div className="appbar-inner">
  <div className="brand">
@@ -88,8 +92,12 @@ function App({d:source}:{d:Dataset}){
  <div className="scope-line">
   <div className="scope-switch" aria-label="分析対象">{(Object.keys(names) as Scope[]).map(s=><button disabled={!universes[s].rows.length} key={s} className={(s===scope?'active ':'')+(s==='finance'?'finance-tab':'')} aria-pressed={s===scope}
    onClick={()=>{if(s!==scope)pickScope(s,matchRow(last.current,universes[s]))}}>{s==='finance'&&<ChartColumnIncreasing size={15}/>}{names[s]} <em>{num(tab==='saved'?universes[s].rows.filter(r=>saved.has(r.id)).length:universes[s].rows.length)}</em></button>)}</div>
-  {(seed||finance)&&<div className="source-stamp">{seed?'旧調査の価格基準日':'財務データ基準日'}　{stamp?.slice(0,10)||'不明'}</div>}
-  {!seed&&controls}
+  {(seed||finance)&&<div className="source-stamp">{seed?'旧調査の価格基準日':d.finance?.secVersion?'決算の最新提出日':'財務データ基準日'}　{stamp?.slice(0,10)||'不明'}</div>}
+  <div className="update-tools" hidden={seed}>
+   {controls}
+   {source.finance?.profiles&&!archive&&<Earnings source={source} replace={replace} focus={last}/>}
+   {!archive&&source.market.meta.generation!=null&&<DataManager d={d} focus={last} loading={busy}/>}
+  </div>
  </div>
  {!d.finance?.rows.length&&<details className="finance-issue">
    <summary>全米財務を利用できません。{d.market.meta.financeIssue} <span>復旧手順</span></summary>
@@ -187,7 +195,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
  const [growthFilter,limitGrowth]=useState(false)
  const [outlookFilter,setOutlookFilter]=useState(initialFilters)
  const [outlookOnly,limitOutlook]=useState(lab==='outlook')
- const salesSource=useSales(d.finance?.estimates)
+ const salesSource=useSales(d.finance?.estimates,universes.finance.rows,d.market.meta.revision)
  const peerSettings=useRef<PeerSettings|null>(null)
  const [peerSet,setPeerSet]=useState<{ids:Set<string>,ticker:string}|null>(null)
  const labActive=lab!==null&&tab==='analysis'
@@ -207,13 +215,15 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    const fin=d.finance
    if(!fin?.profiles||!fin.network||!(finance||u.scope==='market'))return
    const sets=statementNames.map(()=>new Set<string>())
-   for(const {ticker} of fin.rows){
+   for(const {ticker,sec,secWaiting} of fin.rows){
      const history=fin.network.h[ticker],profile=fin.profiles[ticker]
      const annual=!!(history?.y.length||profile?.y?.periods.length)
      const quarter=!!(history?.q.length||profile?.q?.periods.length)
      const half=!!profile?.s?.periods.length
      const sales=history?.y.some(row=>row[1]!=null)||profile?.y?.periods.some(row=>row[1]!=null)
      sets[0].add(ticker)
+     if(sec)sets[8].add(ticker)
+     if(secWaiting)sets[9].add(ticker)
      if(annual)sets[1].add(ticker)
      if(quarter)sets[2].add(ticker)
      if(half)sets[3].add(ticker)
@@ -620,7 +630,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
    {coverageNames.map((title,i)=><option key={title} value={i}>{title}</option>)}
  </select></label>}
  {statementSets&&<label>決算 <select aria-label="決算の収録状況" title="全銘柄の件数。通貨を問わず1期以上、売上ゼロも収録に含みます。" value={statement} onChange={e=>setStatement(+e.target.value)}>
-   {statementNames.map((title,i)=><option key={title} value={i}>{title}（{num(statementSets[i].size)}）</option>)}
+   {statementNames.map((title,i)=>(i<8||d.finance?.secVersion)&&<option key={title} value={i}>{title}（{num(statementSets[i].size)}）</option>)}
  </select></label>}
  <label><input type="checkbox" checked={pinsOnly} onChange={()=>PO(!pinsOnly)}/>保存銘柄のみ</label>
  {!seed&&<label><input type="checkbox" checked={core} onChange={()=>CO(!core)}/>普通株等のみ</label>}
@@ -813,7 +823,7 @@ function Desk({wide,u,d,universes,transfer,tab,changeTab,changeScope,target,requ
 }
 async function boot(){
  const snap=document.getElementById('snapshot')
- const d:Dataset=snap?JSON.parse(snap.textContent!):await fetch('/api/dataset').then(r=>{if(!r.ok)throw Error('API ('+r.status+')');return r.json()})
+ const d:Dataset=snap?JSON.parse(snap.textContent!):await fetch(archive?'/api/original':'/api/dataset').then(r=>{if(!r.ok)throw Error('API ('+r.status+')');return r.json()})
  if(!d.market?.rows.length&&!d.seed?.length)throw Error('市場データと旧調査が空です')
  createRoot(document.getElementById('root')!).render(<App d={d}/>)
 }

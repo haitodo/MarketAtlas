@@ -3,15 +3,19 @@ import argparse,concurrent.futures,datetime as dt, json, gzip,hashlib,os, time,t
 from pathlib import Path
 import duckdb
 ROOT=Path(__file__).resolve().parents[1]
+if __package__:
+    from .fundamentals import ASOF, FIRST_YEAR
+else:
+    from fundamentals import ASOF, FIRST_YEAR
 def candidates(cache):
     db=duckdb.connect()
     db.execute("set threads=3")
-    sql="""with m as (select unnest(rows,recursive:=true) from read_json_auto(?)),
+    sql=f"""with m as (select unnest(rows,recursive:=true) from read_json_auto(?)),
     z as (select m.ticker,c.cik::int cik,m.cap from m join read_csv_auto(?) c on replace(m.ticker,'.','-')=c.ticker),
     p as(select cik,max(period_end::date) e from read_parquet(?) where form in ('10-K','20-F','40-F') group by 1),
-    s as(select cik::int cik,max(period_end) d from read_parquet(?) where period_end<='2026-12-14' group by 1)
+    s as(select cik::int cik,max(period_end) d from read_parquet(?) where period_end<='{ASOF}' group by 1)
     select cik,max(cap) cap from z left join p using(cik) left join s using(cik)
-    where e is null or d>e+45 or e<'2025-12-01'
+    where e is null or d>e+45 or e<'{FIRST_YEAR}-{ASOF[5:7]}-01'
     group by 1 order by cap desc nulls last,cik"""
     rows=db.execute(sql,[str(ROOT/'data/market.json'),str(cache/'companies.csv'),str(cache/'figfilings.parquet'),str(cache/'annual.parquet')]).fetchall()
     db.close()
@@ -27,8 +31,8 @@ def reduce_data(raw):
                 if not (len(uom)==3 or uom in ('shares','pure','employees','USD/shares')):continue
                 for it in items:
                     if it.get('form') not in ('10-K','20-F','40-F','10-Q','10-K/A','20-F/A','40-F/A','10-Q/A'):continue
-                    if it.get('filed','')>'2026-12-14' or it.get('end','')<'2023-12-01' or it['end']>it.get('filed',''):continue
-                    if it.get('filed','') < '2025-01-01':continue
+                    if it.get('filed','')>ASOF or it.get('end','')<f'{FIRST_YEAR-2}-{ASOF[5:7]}-01' or it['end']>it.get('filed',''):continue
+                    if it.get('filed','') < f'{FIRST_YEAR}-01-01':continue
                     day=(dt.date.fromisoformat(it['end'])-dt.date.fromisoformat(it.get('start',it['end']))).days
                     q=0 if 'start' not in it else 4 if 349<=day<=380 else 1 if 74<=day<=105 else None
                     if q is None:continue

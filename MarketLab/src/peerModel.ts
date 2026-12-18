@@ -21,7 +21,7 @@ export const diagnostics:Record<string,string[]>={
   '人材・技術':['staff_growth_1y','sales_per_head_1y','rd_intensity','sbc_revenue_pct','ct_tech','ct_dream'],
 }
 export const weightsFor=(name:string)=>presets[name].map(key=>({key,weight:3}))
-export const isEligible=(r:Row)=>!!r.finance?.cik&&r.market?.kind!=='SPAC候補'
+export const isEligible=(r:Row)=>!!r.finance?.cik&&r.market?.kind!=='SPAC候補'&&!r.market?.valuationIssue
 export const valid=(key:string,n:number|null|undefined):n is number=>
   n!=null&&Number.isFinite(n)&&(!['psr_derived','pe_trailing','pb_ratio'].includes(key)||n>0)
 
