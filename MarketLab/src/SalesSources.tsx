@@ -4,7 +4,7 @@ import {num,saveCSV,type Row} from './model'
 import {Modal,stored} from './Panels'
 import {estimateIssue,forecastRates,type Entry,type Estimates} from './growthModel'
 import {archive} from './live'
-import {backup} from './backup'
+import {backup,persistValue} from './backup'
 
 const key='growth.annual-sales.v1'
 export const analystUrl=(t:string)=>'https://finance.yahoo.com/quote/'+encodeURIComponent(t.replace('.','-'))+'/analysis/'
@@ -29,7 +29,7 @@ export function useSales(snapshot:Estimates|undefined,universe:Row[],revision=''
   },[local,snapshot,universe])
   function save(next:Estimates){
     update(next)
-    try{localStorage.setItem('atlas.v1.'+key,JSON.stringify(next));return true}
+    try{persistValue(key,next);return true}
     catch{return false}
   }
   async function refresh(rows:Row[]){

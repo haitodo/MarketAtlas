@@ -6,10 +6,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+from .config import endpoint
 
 
 STORE = Path(__file__).resolve().parents[1] / 'data' / 'sales-estimates.json'
-SOURCE = 'https://yfin-h.tigzig.com/v1/get-estimates/?tickers='
 LIMIT = 25
 
 
@@ -62,7 +62,7 @@ def fetch(tickers):
     if not 1 <= len(tickers) <= LIMIT or not all(re.fullmatch(r'[A-Z0-9.-]{1,15}', t) for t in tickers):
         raise ValueError('Unsupported symbol or batch size')
     symbols = {t: t.replace('.', '-') for t in tickers}
-    url = SOURCE + ','.join(symbols.values())
+    url = endpoint('estimates',symbols=','.join(symbols.values()))
     req = Request(url, headers={'User-Agent': 'MarketAtlas/1.0 (personal financial research)'})
     with urlopen(req, timeout=125) as response:
         data = json.load(response)
@@ -75,3 +75,19 @@ def fetch(tickers):
         time.sleep(max(0, min(reset - time.time() + 1, 90)))
     return {t: normalize(data[symbol], day) for t, symbol in symbols.items()
             if isinstance(data.get(symbol), dict)}
+
+
+def trend(ticker):
+    url=endpoint('trend',symbol=ticker.replace('.','-'))
+    with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as r:
+        trends=json.loads(r.read(4_000_000))['quoteSummary']['result'][0]['earningsTrend']['trend']
+    rows=[]
+    for entry in trends:
+        if entry.get('period') not in ('0y','+1y'):
+            continue
+        raw=entry['revenueEstimate']
+        row={k:v.get('raw') if isinstance(v,dict) else v for k,v in raw.items()}
+        row.update(period=entry['period'],endDate=entry.get('endDate'),
+                   currency=raw.get('currency') or entry.get('revenueEstimateCurrency'))
+        rows.append(row)
+    return normalize({'revenue':rows}, datetime.now(timezone.utc).date().isoformat())

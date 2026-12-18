@@ -4,13 +4,13 @@ import type {Benefit} from './Benefits'
 
 export const archive=location.protocol==='file:'||new URLSearchParams(location.search).get('archive')==='1'
 type Point=[number|null,number|null,number|null]
-type PriceRow={cap:number|null,issue:string|null,dcfIssue:string|null,values:Record<string,number|null>,market:Point,finance:Point,
+type PriceRow={cap:number|null,issue:string|null,dcfIssue:string|null,basis?:Record<string,string>,values:Record<string,number|null>,market:Point,finance:Point,
  screen?:Partial<Benefit>,model?:[number,string,string,number]}
 type Pricing={rows:Record<string,PriceRow>,marketPca:PCA|null,pca:PCA|null,checked:string}
 const coords=([projection_x,projection_y,projection_z]:Point=[null,null,null])=>({projection_x,projection_y,projection_z})
 const multiples=['market_cap_usd_m','pe_trailing','psr_derived','pb_ratio','fcf_yield_pct','buyback_yield',
  'net_debt_market_cap_pct_derived','one_point_gain_market_cap_pct_derived','enterprise_value',
- 'psr_percentile_peer','peer_gap','peer_baseline']
+ 'psr_percentile_peer','peer_gap','peer_baseline','net_debt_usd_m_derived','net_cash_usd_m','net_interest_bearing_debt']
 const missing=Object.fromEntries(multiples.map(k=>[k,null]))
 function merge(d:Dataset,f:Financials,p?:Pricing,error=''){
  const h={...f.network?.h},benefits=f.benefits?{...f.benefits}:undefined
@@ -23,11 +23,11 @@ function merge(d:Dataset,f:Financials,p?:Pricing,error=''){
    return {...r,dcf,...coords(x?.finance),values:{...r.values,...(x?.values??missing)}}
  })
  const axes=f.axes.map(a=>multiples.includes(a.key)?{...a,count:rows.filter(r=>r.values[a.key]!=null).length,
-    source:'表示中の株価 × 照合済み株数 / SEC・同業再計算',
+    source:'株価・照合済み株数 / 通期実績・直近の現金と負債 / 同業再計算',
     method:a.key==='market_cap_usd_m'?'株価 × 照合済み株数（百万米ドル）':a.method}:a)
  const marketRows=d.market.rows.map((r):Market=>{
    const x=p?.rows[r.ticker]
-   return {...r,...coords(x?.market),live:true,checked:p?.checked,dcfIssue:x?.dcfIssue,cap:x?.cap??null,
+   return {...r,...coords(x?.market),live:true,checked:p?.checked,dcfIssue:x?.dcfIssue,basis:x?.basis,cap:x?.cap??null,
      valuationIssue:x?x.issue:error||'評価を再計算中',capDay:x?.cap?r.quoteDay:null}
  })
  return {...d,finance:{...f,rows,axes,benefits,pca:p?.pca??null,network:f.network?{...f.network,h}:undefined},

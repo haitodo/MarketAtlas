@@ -100,15 +100,15 @@ def bridge(ref, stock, report, classes):
     if 'cash' in facts and debt is not None and day >= previous.get('end', ''):
         # A new net-debt observation replaces the whole bridge. Never carry
         # older securities and minority claims into the new balance sheet.
-        result = {k:v for k,v in previous.items() if k in ('shares','shareBasis','shareEnd','shareUrl')}
+        result = {k:v for k,v in previous.items() if k in ('shares','shareBasis','shareEnd','shareUrl','shareFiled')}
         if previous.get('shareBasis') == 'reviewed' and previous.get('url'):
             result.setdefault('shareUrl', previous['url'])
-        result.update(cash=facts['cash'], debt=debt, end=day, url=source)
+        result.update(cash=facts['cash'], debt=debt, end=day, url=source, filed=report['filed'])
     if (classes == 1 and stock['kind'] == '普通株等' and 'shares' in facts and
             (previous.get('shareBasis')=='estimate' or day >= previous.get('shareEnd', ''))):
         # Never retain pre-split shares under a new balance sheet. The valuation
         # pass checks this disclosure against the independently dated listing.
-        result.update(shares=facts['shares'], shareEnd=day, shareUrl=source, shareBasis='filing')
+        result.update(shares=facts['shares'], shareEnd=day, shareUrl=source, shareBasis='filing',shareFiled=report['filed'])
     if result:
         ref['dcf'] = result
 
@@ -262,7 +262,8 @@ def apply_issuer(fin, ref, stock, reports, classes):
             align_staff(profile, chart, v, {})
         if t in fin.get('benefits', {}):
             update_benefits(fin['benefits'][t], annual, quarter, v)
-        ref['note'] = '。'.join(x for x in notes if x) + '。SEC Company Facts 更新。'
+        origin='CSV' if any(r.get('source')=='CSV' for r in best.values()) else 'SEC Company Facts'
+        ref['note'] = '。'.join(x for x in notes if x) + '。'+origin+' 更新。'
     ref['sec'] = {freq:dict(end=r['end'], filed=r['filed'], form=r['form'],
                             url=url(ref['cik'], r['acc']), currency=r['currency'],
                             eps=r['current'].get('eps', [None])[0]) for freq,r in best.items()}

@@ -7,14 +7,15 @@ import time
 import traceback
 from urllib.error import HTTPError
 
-from . import estimates, listings, backups
+from . import estimates, listings, backups, imports, quality, history
+from .config import INTERVAL, policy
+from .sec_feed import waiting_for
 from .dataset import encode
-from .quotes import BATCH, fetch_quotes
+from .quotes import RANGES, fetch_quotes
 from .sec_model import snapshot
 from .sec_patch import earnings_patch
 from .storage import Store
 
-INTERVAL = {'directory':7,'quotes':1,'earnings':1,'estimates':7}
 
 
 class View:
@@ -28,17 +29,31 @@ class View:
         self.ids = {r['ticker']:r['cik'] or 'name:'+(r.get('issuer') or '')
                     for r in data.get('finance',{}).get('rows',[])}
         self.anchors = {s['ticker']:s['dailyQuote']['day'] for s in data['market']['rows'] if s.get('dailyQuote')}
+        self.timeline = store.history(self.ids) if store else {}
+        self.packets = {}
         self.sync = None
         if store and data.get('finance',{}).get('profiles'):
             self.sync = sync_factory(data, store.path, self.publish)
 
+    def prepare(self, packets, timeline):
+        updated=self.base
+        summary=dict(version='',applied=[],waiting=[],skipped=[])
+        if packets:
+            revision=hashlib.sha256(json.dumps(packets,sort_keys=True).encode()).hexdigest()[:20]
+            updated,summary=snapshot(self.base,packets,revision,self.db)
+        updated=history.apply(updated,timeline,packets)
+        return (updated,encode(earnings_patch(updated)) if packets else None),summary
+
     def publish(self, packets):
-        if not packets:
-            return dict(version='', applied=[], waiting=[], skipped=[])
-        revision = hashlib.sha256(json.dumps(packets,sort_keys=True).encode()).hexdigest()[:20]
-        updated, summary = snapshot(self.base, packets, revision, self.db)
-        self.current = updated, encode(earnings_patch(updated))
+        self.current,summary=self.prepare(packets,self.timeline)
+        self.packets=packets
         return summary
+
+    def update_prices(self,records):
+        def prepare(timeline):
+            current,_=self.prepare(self.packets,timeline)
+            return timeline,current
+        self.timeline,self.current=self.store.record('quotes',self.ids,records,prepare=prepare)
 
     def dataset(self):
         data = self.current[0]
@@ -65,8 +80,20 @@ class Manager:
         self.error = ''
         self.generation = 0
         self.last = {}
+        self.notice = ''
+        self.config_error = ''
+        self.intervals = dict(INTERVAL)
+        self.auto_default=False
+        self.period = 'day'
+        self.csv = None
+        try:
+            self.intervals.update(policy().get('intervalDays',{}))
+        except (OSError,ValueError,TypeError) as exc:
+            self.config_error = '配信設定を確認してください。'+str(exc)[:100]
         try:
             self.view = self.load()
+            if self.store:
+                self.view.dataset()
         except Exception:
             traceback.print_exc()
             self.error = '更新ファイルを読み込めないため、原版で開きました。バックアップから復元してください。'
@@ -87,6 +114,14 @@ class Manager:
         sync = self.view.sync
         return bool(self.stage or (sync and sync.thread and sync.thread.is_alive()))
 
+    def deadline(self,key):
+        result=self.results.get(key,{})
+        if result.get('error'):
+            return result.get('finished',0)+3600
+        if result.get('status')=='partial':
+            return result.get('finished',0)+min(self.intervals[key]*86400,21600)
+        return self.last.get(key,0)+self.intervals[key]*86400
+
     def status(self):
         view = self.view
         sync = view.sync
@@ -95,13 +130,29 @@ class Manager:
                     busy=self.active(), error=self.error, generation=self.generation,
                     total=len(view.allowed), revision=view.revision, stopping=self.stop.is_set() and bool(self.stage),
                     backups=[p.name for p in backups.points(self.store)] if self.store else [],
-                    due={k:self.last.get(k,0)+v*86400 for k,v in INTERVAL.items()},
+                    due={k:self.deadline(k) for k in INTERVAL},
+                    diagnostics=self.diagnostics(),
                     sec=dict(total=stats.get('total',0),done=stats.get('done',0),phase=stats.get('phase'),
                              ended=stats.get('ended'),waiting=len(stats.get('waiting',[])),
                              failed=len(stats.get('failed',[])),skipped=len(stats.get('skipped',[])),
                              applied=len(stats.get('applied',[])),retryAt=stats.get('retryAt')))
 
-    def start(self, action, focus='', settings=None):
+    def diagnostics(self):
+        meta=self.view.current[0]['market']['meta']
+        day=(meta.get('quoteFetchedAt') or '')[:10]
+        warnings=[x for x in (self.notice,self.config_error) if x]
+        if day and (date.today()-date.fromisoformat(day)).days>=10:
+            warnings.append('名簿の市況が取得から10日以上経過。14日を超えると自動評価を保留します。')
+        for k,result in self.results.items():
+            if result.get('warning'):
+                warnings.append(result['warning'])
+        if self.store:
+            warnings.extend(backups.warnings(self.store))
+        return dict(warnings=warnings,quoteDate=day,historyDay=meta.get('historyDay'),
+                    historyDays=meta.get('historyDays',0),benchmarkDay=meta.get('benchmarkDay'),
+                    size=self.store.path.stat().st_size if self.store and self.store.path.exists() else 0)
+
+    def start(self, action, focus='', settings=None, period='day', csv=None):
         with self.lock:
             if action=='stop':
                 self.stop.set()
@@ -110,31 +161,57 @@ class Manager:
                 return
             if action not in ('all','due','directory','quotes','earnings','estimates'):
                 raise ValueError('対象外のデータです。')
-            if not self.view.sync:
+            if self.error or not self.view.sync:
                 raise ValueError(self.error or '全米財務DBが必要です。')
             if self.active():
                 raise ValueError('更新中です。終了するまでお待ちください。')
-            backups.create(self.store, settings or {})
+            if self.config_error or period not in RANGES or (csv is not None and action not in INTERVAL):
+                raise ValueError(self.config_error or '更新設定が不正です。')
+            if action=='due' and not any(self.deadline(k)<=time.time() for k in INTERVAL):
+                return
+            backups.automatic(self.store,settings)
+            self.period,self.csv=period,csv
             self.stop.clear()
             self.stage = 'preparing'
             self.progress = {}
-            threading.Thread(target=self.run,args=(action,focus),daemon=True,name='atlas-update').start()
+            self.worker=threading.Thread(target=self.run,args=(action,focus),daemon=True,name='atlas-update')
+            self.worker.start()
 
     def run(self, action, focus):
+        started=time.time()
         try:
             for stage in (INTERVAL if action in ('all','due') else (action,)):
-                if action=='due' and self.last.get(stage,0)+INTERVAL[stage]*86400>time.time():
+                if action=='due' and self.deadline(stage)>time.time():
                     continue
                 if self.stop.is_set():
                     break
                 self.stage, self.progress = stage, {}
                 try:
-                    if stage=='directory':
-                        result = self.directory()
-                    elif stage=='earnings':
-                        result = self.earnings(focus)
+                    if self.csv is not None:
+                        result=self.ingest(stage,self.csv,manual=True)
                     else:
-                        result = self.download(stage,focus)
+                        try:
+                            if stage=='directory':
+                                result = self.directory()
+                            elif stage=='earnings':
+                                result = self.earnings(focus)
+                            else:
+                                result = self.download(stage,focus)
+                        except (OSError,ValueError,KeyError,TypeError,IndexError) as e:
+                            result=dict(error=f'取得・照合エラー　{str(e)[:100]}')
+                        if result.get('error') and not self.stop.is_set():
+                            fallback=policy().get('csv',{}).get(stage)
+                            local=self.store.path.parent/'import'/(stage+'.csv')
+                            if fallback:
+                                try:
+                                    result=self.ingest(stage,imports.download(fallback))
+                                except (OSError,ValueError,KeyError,TypeError):
+                                    if not local.is_file():
+                                        raise
+                            if result.get('error') and local.is_file() and not local.is_symlink():
+                                if local.stat().st_size>imports.LIMIT:
+                                    raise ValueError('CSVが大きすぎます。')
+                                result=self.ingest(stage,local.read_bytes())
                 except HTTPError as exc:
                     result = dict(error=f'HTTP {exc.code}。前回値を保持しました。')
                 except Exception as exc:
@@ -142,20 +219,30 @@ class Manager:
                     result = dict(error='取得・照合に失敗しました。'+str(exc)[:110])
                 if self.stop.is_set():
                     result['error'] = '停止しました。保存済みの結果は維持します。'
-                if not result.get('error'):
+                if result.get('error'):
+                    result['status']='failed'
+                result.setdefault('status','ok')
+                if result['status']=='ok':
                     self.last = {**self.last,stage:time.time()}
                 self.results = {**self.results,stage:dict(result,finished=time.time())}
                 self.generation = time.time_ns()//1_000_000
                 self.store.write(last=self.last,results=self.results,generation=self.generation)
+            if self.store and not self.stop.is_set() and any(
+                    not self.results.get(k,{}).get('error') and self.results.get(k,{}).get('finished',0)>=started
+                    for k in ('quotes','earnings')):
+                self.store.save_metrics(self.view.dataset(),self.view.ids)
+            if self.store:
+                backups.calendar(self.store)
         except Exception:
             traceback.print_exc()
             self.error = '更新の保存に失敗しました。空き容量・アクセス権を確認してください。'
         finally:
             self.progress = {}
+            self.csv,self.period=None,'day'
             self.stage = ''
 
-    def directory(self):
-        directory = listings.fetch_directory(self.view.base)
+    def directory(self,directory=None):
+        directory = directory or listings.fetch_directory(self.view.base)
         previous = self.view.base['market']
         listings.validate(directory,previous,date.today())
         delta = listings.changes(previous, directory)
@@ -165,8 +252,10 @@ class Manager:
             return {}
         # Validate the entire result before replacing the last usable universe.
         encode(candidate.current[0])
+        previous_ids=self.view.ids
         self.store.write(directory=directory)
         self.view = candidate
+        self.last={k:v for k,v in self.last.items() if k=='directory' or not (delta['added'] or candidate.ids!=previous_ids)}
         return dict(delta,renames=data['market']['meta']['renames'],count=len(candidate.allowed),
                     issuerSource=directory['meta'].get('issuerSource'),unchecked=len(candidate.sync.missing))
 
@@ -178,40 +267,83 @@ class Manager:
                 sync.pause()
             sync.thread.join(.5)
         state = sync.status()
-        return dict(count=state.get('done',0),failed=len(state.get('failed',[])),
-                    error='' if state['phase']=='done' else state.get('message') or '一時停止中')
+        failed=len(state.get('failed',[]))
+        count=state.get('done',0)-failed
+        total=len(sync.targets)
+        error='' if state['phase']=='done' else state.get('message') or '一時停止中'
+        if not error and (not total or count<.85*total):
+            error='SECの取得率が低下しています。未取得の発行体は前回値を保持しました。'
+        return dict(count=count,failed=failed,status='partial' if failed else 'ok',error=error)
 
-    def download(self, kind, focus):
-        view = self.view
-        symbols = sorted(view.allowed,key=lambda t:(t!=focus,t))
-        prices = kind=='quotes'
-        size = BATCH if prices else 12
-        count = done = errors = 0
-        error = ''
-        for i in range(0,len(symbols),size):
-            if self.stop.is_set():
-                break
-            batch = symbols[i:i+size]
-            try:
-                records = fetch_quotes(batch,'day',view.anchors) if prices else estimates.fetch(batch)
-            except HTTPError as exc:
-                if exc.code in (403,429):
-                    error = f'配信制限 HTTP {exc.code}。時間をおいて再試行してください。'
-                    break
-                records = {}
-            except (OSError,ValueError,KeyError,IndexError,TypeError,OverflowError):
-                records = {}
-            if records:
-                self.store.record(kind,view.ids,records)
-                count += sum(bool(v) for v in records.values())
-                errors = 0
+    def download(self,kind,focus):
+        view=self.view
+        period=self.period
+        if kind=='quotes' and period in ('day','week','month') and not view.timeline:
+            period='1y'
+        records,result=quality.collect(self,kind,focus,period,fetch_quotes if kind=='quotes' else estimates.fetch)
+        if not result.get('error') and not self.stop.is_set():
+            if kind=='quotes':
+                view.update_prices(records)
             else:
-                errors += 1
-            done += len(batch)
-            self.progress = dict(done=done,count=count,total=len(symbols))
-            if errors>=4:
-                error = '連続して取得に失敗しました。'
-                break
-            self.stop.wait(.2)
-        return dict(count=count,done=done,failed=len(symbols)-count,
-                    error=error or ('' if count else '取得できるデータがありません。'))
+                self.store.record(kind,view.ids,records)
+        return result
+
+    def ingest(self,kind,blob,manual=False):
+        view=self.view
+        records=imports.parse(kind,blob,view)
+        if self.stop.is_set():
+            return dict(error='停止しました。')
+        if kind=='directory':
+            return dict(self.directory(records),source='CSV')
+        if kind=='earnings':
+            sync=view.sync
+            changes={}
+            for cik,reports in records.items():
+                packet=sync.records.get(cik,(0,{}))[1]
+                merged={(r['acc'],r['freq']):r for r in packet.get('reports',[])}
+                filings=dict(packet.get('filings',{}))
+                for r in reports:
+                    key=r['acc'],r['freq']
+                    if key in merged and merged[key].get('source')!='CSV':
+                        raise ValueError('取得済みのSEC提出書類と重複しています。')
+                    merged[key]=r
+                    filings[r['acc']]=[r['filed'],r['form'],r['end']]
+                rows=list(merged.values())
+                changes[cik]=(0,dict(filings=filings,reports=rows,waiting=waiting_for(filings,rows)))
+            packets={**view.packets,**{c:p for c,(_,p) in changes.items()}}
+            current,summary=view.prepare(packets,view.timeline)
+            if any(t in summary['skipped'] for cik in changes for t in sync.targets[cik]['symbols']):
+                raise ValueError('決算期・通貨を照合できません。')
+            sync.cache.save(changes,sync.state)
+            sync.records.update(changes)
+            view.current,view.packets,sync.summary=current,packets,summary
+            return dict(count=len(changes),status='partial',source='CSV')
+        old=self.store.observations(view.ids)[kind]
+        prices=kind=='quotes'
+        total=len(view.allowed)
+        good={t:r for t,r in records.items() if t in view.allowed and
+              quality.valid(kind,r,old.get(t),date.today())}
+        if manual:
+            backfill=False
+            if prices:
+                # A historical backfill can extend the chart without replacing today's quote.
+                for t,r in records.items():
+                    if t in view.ids and t not in good and (
+                            t in old and r['day']<old[t]['day'] or (date.today()-date.fromisoformat(r['day'])).days>7):
+                        backfill=True
+                        good[t]=dict(historyOnly=True,bars=r['bars'])
+            if set(records)-{'^GSPC'}!=set(good) or not good:
+                raise ValueError('期限切れ・異常値・古い予想があります。前回値を維持しました。')
+            result=dict(count=len(good),status='partial' if backfill or len(good)<total else 'ok')
+        else:
+            result=quality.assess(kind,len(good),total,len(old),total-len(good))
+            if result['error']:
+                return result
+        result.update(count=len(good),source='CSV')
+        if prices:
+            if '^GSPC' in records:
+                good['^GSPC']=records['^GSPC']
+            view.update_prices(good)
+        else:
+            self.store.record(kind,view.ids,good)
+        return result

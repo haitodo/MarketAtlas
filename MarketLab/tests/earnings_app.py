@@ -7,6 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import threading
+import time
 from unittest.mock import patch
 
 import uvicorn
@@ -51,9 +52,20 @@ def main():
         thread.start()
         try:
             test = 'operations' if '--operations' in sys.argv else 'earnings'
-            with patch('server.listings.fetch_directory',side_effect=updated_directory):
+            def prices(batch,*args):
+                return {t:dict(price=120,volume=80,stamp=1797368401,day=date.today().isoformat(),
+                               bases={'day':['2026-12-14',110]}) for t in batch}
+            with patch('server.listings.fetch_directory',side_effect=updated_directory), \
+                 patch('server.operations.fetch_quotes',side_effect=prices), \
+                 patch('server.quotes.chart',side_effect=OSError('offline')), \
+                 patch('server.quality.quotes.BATCH',6000):
                 subprocess.run([shutil.which('pnpm'),'exec','node',f'tests/{test}.mjs',f'http://127.0.0.1:{port}/'],
-                               check=True, timeout=360)
+                               check=True, timeout=480)
+                deadline=time.monotonic()+120
+                while app.state.manager.active() and time.monotonic()<deadline:
+                    time.sleep(.25)
+                if app.state.manager.active():
+                    raise TimeoutError('background update has not stopped')
         finally:
             server.should_exit = True
             thread.join(15)

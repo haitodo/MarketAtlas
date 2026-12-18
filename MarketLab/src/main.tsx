@@ -42,6 +42,7 @@ import {ListOrdered,ShieldCheck} from 'lucide-react'
 import {filterList,standardTerms,standardView,type Launch} from './growthModel'
 import {useSales} from './SalesSources'
 import {archive} from './live'
+import {connectSettings,storedValue} from './backup'
 import DataManager from './DataManager'
 import './workspace.css'
 const names:{[s in Scope]:string}={market:'米国上場株',sbi:'SBI掲載',finance:'全米財務',seed:'旧調査'}
@@ -60,7 +61,7 @@ function matchRow(r:Row|null,to:Universe){
 function App({d:initial}:{d:Dataset}){
  const [source,replace]=useState(initial)
  const last=useRef<Row|null>(null)
- const {d,controls,busy}=useQuotes(source,last)
+ const {d,controls,busy}=useQuotes(source,last,replace)
  const wide=useWideScreen()
  const universes=useMemo(()=>({market:prepare(d,'market'),sbi:prepare(d,'sbi'),seed:prepare(d,'seed'),finance:prepare(d,'finance')}),[d])
  const remember=useCallback((r:Row)=>{last.current=r},[])
@@ -825,6 +826,13 @@ async function boot(){
  const snap=document.getElementById('snapshot')
  const d:Dataset=snap?JSON.parse(snap.textContent!):await fetch(archive?'/api/original':'/api/dataset').then(r=>{if(!r.ok)throw Error('API ('+r.status+')');return r.json()})
  if(!d.market?.rows.length&&!d.seed?.length)throw Error('市場データと旧調査が空です')
+ if(!archive&&d.market.meta.coordinated){
+   try{
+     await connectSettings(d.market.meta.browser)
+     const pins=JSON.parse(storedValue('pins')??'[]')
+     useSaved.setState({ids:new Set(Array.isArray(pins)?pins:[])})
+   }catch{d.market.meta.updateIssue='設定の移行に失敗しました。バックアップを確認してください。'}
+ }
  createRoot(document.getElementById('root')!).render(<App d={d}/>)
 }
 boot().catch(e=>{document.querySelector('#root')!.textContent='データを読み込めません。MarketAtlas.html またはローカルサーバーから開いてください。 '+e.message})

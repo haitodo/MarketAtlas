@@ -5,6 +5,7 @@ import json
 import os
 import re
 import threading
+from .config import endpoint
 import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -33,7 +34,7 @@ class Edgar:
         self.agent = os.environ.get('SEC_USER_AGENT') or 'MarketAtlas/1.0 (personal investment research, SEC financial statements)'
 
     def get(self, path):
-        req = Request('https://data.sec.gov/' + path, headers={
+        req = Request(endpoint('sec',path=path), headers={
             'User-Agent': self.agent, 'Accept-Encoding': 'gzip', 'Accept': 'application/json'})
         for attempt in range(3):
             with self.gate:
@@ -169,6 +170,11 @@ def check(client, cik, target, base, previous):
     # filings falling out of the recent-submissions window.
     merged = {(r['acc'], r['freq'], r['end'], r['currency']):r for r in (previous or {}).get('reports', [])}
     for r in reports:
-        merged[r['acc'], r['freq'], r['end'], r['currency']] = r
+        key=(r['acc'],r['freq'],r['end'],r['currency'])
+        old=merged.get(key)
+        if old and old.get('source')!='CSV' and not old['current'].keys()<=r['current'].keys():
+            # Same accession, possibly incomplete response. Amendments have their own accession.
+            continue
+        merged[key]=r
     reports = list(merged.values())
     return dict(filings=selected, reports=reports, waiting=waiting_for(selected, reports))

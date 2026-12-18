@@ -28,4 +28,9 @@ dialog:has(.op) .dialog-body{font-size:.93em;padding:1.25em 1.55em}
 .op svg{vertical-align:middle}
 .op-actions{margin-top:1em}
 .op select{max-width:100%;font:inherit}
+.op-actions input{max-width:100%}
+.op p,.op td,.op small{overflow-wrap:anywhere}
+.op .op-warn{font-weight:500}
+.op .op-items{scrollbar-gutter:stable}
+.op .op-actions a{padding:.36em .5em;border-radius:4px;background:#163845}
 @media(max-width:1350px){.op-tools>.secondary{padding-inline:7px}.op-tools{gap:5px}}

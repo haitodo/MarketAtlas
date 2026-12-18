@@ -8,7 +8,8 @@ from .dataset import market_projection, project_finance
 
 CAP_KEYS = ('market_cap_usd_m', 'pe_trailing', 'psr_derived', 'pb_ratio', 'fcf_yield_pct',
             'buyback_yield', 'net_debt_market_cap_pct_derived', 'one_point_gain_market_cap_pct_derived',
-            'enterprise_value', 'psr_percentile_peer', 'peer_gap', 'peer_baseline')
+            'enterprise_value', 'psr_percentile_peer', 'peer_gap', 'peer_baseline',
+            'net_debt_usd_m_derived','net_cash_usd_m','net_interest_bearing_debt')
 SCREEN = ('cap_m', 'psr', 'gap', 'peers', 'peer_group', 'level', 'peer_psr', 'relative_z',
           'implied_3y', 'candidate')
 COORDS = ('projection_x', 'projection_y', 'projection_z')
@@ -33,7 +34,7 @@ def age_issue(stock, ref, q, directory, today):
     bridge = ref.get('dcf') or {}
     if expired(bridge.get('shareEnd'), MAX_AGE['shares'], today):
         return '株数が期限切れ・未取得'
-    if bridge['shareEnd'] > q['day']:
+    if max(bridge['shareEnd'],bridge.get('shareFiled','')) > q['day']:
         return '株数の基準日が株価より新しい'
     return ''
 
@@ -47,13 +48,14 @@ def ratio(x, y, scale=1):
         return x / y * scale
 
 
-def multiples(v, cap):
+def multiples(v, cap, debt):
     for key in CAP_KEYS:
         v.pop(key, None)
+    if debt is not None:
+        v.update(net_debt_usd_m_derived=debt,net_cash_usd_m=-debt,net_interest_bearing_debt=debt*1e6)
     if not positive(cap):
         return
     million = cap / 1e6
-    debt = v.get('net_debt_usd_m_derived')
     result = dict(market_cap_usd_m=million,
                   pe_trailing=ratio(million, v.get('net_income_ttm_usd_m')),
                   psr_derived=ratio(million, v.get('revenue_ttm_usd_m')),
@@ -114,16 +116,24 @@ def reprice(data, quotes, today=None):
         q = quotes.get(t)
         issue = age_issue(stock,ref,q,directory,today) or share_check(stock, ref, q, classes[ref['cik']])
         cap = None if issue else q['price']*ref['dcf']['shares']*1e6
-        if not issue and (ref.get('form')=='10-Q' or expired(ref.get('end'),MAX_AGE['annual'],today)):
+        annual=ref.get('sec',{}).get('y',{}).get('end') or ref.get('end')
+        if not issue and (ref.get('form')=='10-Q' or expired(annual,MAX_AGE['annual'],today)):
             issue = '通期が期限切れ・未取得'
+        if not issue and (ref.get('filed') or '')>q['day']:
+            issue = '通期の提出が株価より新しい'
         if issue:
             issues[t] = issue
-        multiples(ref['values'], None if issue else cap)
         bridge = ref.get('dcf') or {}
-        if bridge.get('end') and expired(bridge['end'],MAX_AGE['balance'],today):
+        debt=None
+        if bridge.get('cash') is None or bridge.get('debt') is None:
+            balance_issues[t] = '純負債が未取得'
+        elif expired(bridge.get('end'),MAX_AGE['balance'],today):
             balance_issues[t] = '純負債が期限切れ'
-            for key in ('net_debt_market_cap_pct_derived','enterprise_value'):
-                ref['values'].pop(key,None)
+        elif q and max(bridge['end'],bridge.get('filed',''))>q['day']:
+            balance_issues[t] = '純負債の基準日が株価より新しい'
+        elif stock.get('sector') not in ('Finance','Financials','Financial Services'):
+            debt=bridge['debt']-bridge['cash']
+        multiples(ref['values'], None if issue else cap,debt)
         if cap is not None:
             ref['values']['market_cap_usd_m'] = cap/1e6
         if t in benefits:
@@ -136,7 +146,13 @@ def reprice(data, quotes, today=None):
     fields = {}
     for ref, stock in zip(rows, market, strict=True):
         t = ref['ticker']
+        b=ref.get('dcf') or {}
         fields[t] = dict(cap=stock['cap'], values={k:ref['values'].get(k) for k in CAP_KEYS},
+                         basis=dict(price=(quotes.get(t) or {}).get('day'),directory=directory,
+                                    annual=ref.get('sec',{}).get('y',{}).get('end') or ref.get('end'),
+                                    filed=ref.get('filed'),annualUrl=ref.get('url'),
+                                    shares=b.get('shareEnd'),shareUrl=b.get('shareUrl'),shareBasis=b.get('shareBasis'),
+                                    balance=b.get('end'),balanceUrl=b.get('url'),balanceFiled=b.get('filed')),
                          dcfIssue=balance_issues.get(t),
                          issue=issues.get(t), model=history.get(t, {}).get('model'),
                          finance=[ref[k] for k in COORDS], market=[stock[k] for k in COORDS])

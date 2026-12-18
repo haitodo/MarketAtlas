@@ -1,12 +1,16 @@
 """Construct a current universe alongside the immutable research snapshot."""
 from collections import Counter, defaultdict
-from datetime import datetime, date
+from datetime import datetime, date, timezone
+import csv
+import io
+import hashlib
 import json
 import os
 import re
 from urllib.request import Request, urlopen
 
-from tools.collect_market import SOURCES, JST, build, fetch
+from tools.collect_market import JST, build, fetch
+from .config import endpoint
 from .dataset import ROOT, market_projection
 from .sec_feed import issuers
 from .sec_sync import universe_key
@@ -28,11 +32,36 @@ def issuer_ids(doc):
     return {t:next(iter(ids)) for t,ids in by_symbol.items() if len(ids)==1}
 
 
-def fetch_ids():
-    req = Request('https://www.sec.gov/files/company_tickers_exchange.json', headers={
+def fetch_ids(provider='issuers'):
+    req = Request(endpoint(provider), headers={
         'User-Agent': os.environ.get('SEC_USER_AGENT') or 'MarketAtlas/1.0 (personal investment research)'})
     with urlopen(req, timeout=35) as response:
-        return issuer_ids(json.loads(response.read(8_000_000)))
+        ids = issuer_ids(json.loads(response.read(8_000_000)))
+        if not ids:
+            raise ValueError('SEC 発行体が空です。')
+        return ids
+
+
+def nasdaq_market(traded,today):
+    url=endpoint('nasdaq')
+    rows=json.loads(fetch(url))['data']['rows']
+    out=io.StringIO()
+    writer=csv.writer(out)
+    writer.writerow('symbol name price market_cap percent_change volume industry sector country ipo_year'.split())
+    for r in rows:
+        def number(key):
+            value=str(r.get(key) or '').strip().strip('$%').replace(',','')
+            return value if re.fullmatch(r'[-+]?[0-9]+(?:\.[0-9]+)?',value) else ''
+        writer.writerow([r['symbol'],r['name'],number('lastsale'),number('marketCap'),number('pctchange'),
+                         number('volume'),r.get('industry'),r.get('sector'),r.get('country'),number('ipoyear')])
+    blob=out.getvalue().encode()
+    info={'files':{'data/v2/tickers.csv':{'rows':len(rows),'sha256':hashlib.sha256(blob).hexdigest()}},
+          'sources':{'nasdaq':{'url':url,'fetchedAt':datetime.now(timezone.utc).isoformat()}}}
+    market=build({'traded.txt':traded,'manifest.json':json.dumps(info).encode(),'tickers.csv':blob},today)
+    market['meta'].update(source='Nasdaq Trader / Nasdaq Screener',url='https://www.nasdaq.com/market-activity/stocks/screener',
+                          notes='Nasdaq の直接配信。市況の日付は取得日であり、価格の基準時刻は不明です。',
+                          sources={'traded.txt':endpoint('directory'),'tickers.csv':url})
+    return market
 
 
 def unchanged_ids(previous, stocks):
@@ -47,11 +76,21 @@ def unchanged_ids(previous, stocks):
 
 def fetch_directory(previous):
     today = datetime.now(JST).date()
-    files = {name:fetch(url) for name,url in SOURCES.items()}
-    market = build(files,today)
+    traded=fetch(endpoint('directory'))
     try:
-        market['ciks'] = fetch_ids()
-        market['meta']['issuerSource'] = 'SEC'
+        files={'traded.txt':traded,'manifest.json':fetch(endpoint('manifest')),'tickers.csv':fetch(endpoint('screener'))}
+        market=build(files,today)
+        if market['meta'].get('quoteFetchedAt') and (today-date.fromisoformat(market['meta']['quoteFetchedAt'][:10])).days>7:
+            raise ValueError('市況の配信遅延')
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        market=nasdaq_market(traded,today)
+    try:
+        try:
+            market['ciks'] = fetch_ids()
+            market['meta']['issuerSource'] = 'SEC'
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            market['ciks'] = fetch_ids('issuersSimple')
+            market['meta']['issuerSource'] = 'SEC company_tickers'
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         for name in ('company_tickers_exchange.json','company_tickers.json'):
             path = IMPORT/name
@@ -75,12 +114,16 @@ def validate(market, previous, today):
     meta = market['meta']
     for key in ('quoteFetchedAt','directoryCreated'):
         day = date.fromisoformat(meta[key][:10])
-        if not -1 <= (today-day).days <= 14 or meta[key] < (previous['meta'].get(key) or ''):
+        oldstamp=previous['meta'].get(key) or ''
+        if not -1 <= (today-day).days <= 14 or meta[key][:10] < oldstamp[:10] or (
+                len(meta[key])>10 and len(oldstamp)>10 and meta[key]<oldstamp):
             raise ValueError('名簿または市況の基準日が古いか、未来日です。')
     tickers = {s['ticker'] for s in market['rows']}
     old = {s['ticker'] for s in previous['rows']}
+    quoted=lambda rows:sum(bool(s.get('cap') and s.get('price')) for s in rows)
     if (not tickers or len(tickers)!=len(market['rows']) or
             not all(re.fullmatch(r'[A-Z0-9.-]{1,15}', t) for t in tickers) or
+            quoted(market['rows']) < max(.7*len(tickers),.85*quoted(previous['rows'])) or
             len(tickers & market['ciks'].keys()) < len(tickers)*.8 or
             len(tickers & old) < min(len(tickers),len(old))*.65 or
             not .7 <= len(tickers)/max(1,len(old)) <= 1.5):

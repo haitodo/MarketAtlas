@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import backups, estimates
+from . import backups, estimates, imports, quality
 from .dataset import ROOT, build_dataset, database_path, encode, market_dataset
 from .operations import Manager
 from .quotes import BATCH, RANGES, fetch_quotes
@@ -46,8 +46,11 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
     @app.get("/api/health")
     async def health():
         view = manager.view
+        diagnostic=manager.diagnostics()
         return {**counts, "market": len(view.allowed), "finance": len(view.ids),
-                "status": "degraded" if manager.error or issue else "ok", "app": "MarketAtlas",
+                "status": "degraded" if manager.error or issue or manager.config_error or
+                      any(r.get('error') for r in manager.results.values()) else "ok", "app": "MarketAtlas",
+                "diagnostics":diagnostic,
                 "database": source, "financeIssue": issue, "updateIssue":manager.error or None,
                 "root": hashlib.sha256(str(ROOT.resolve()).casefold().encode()).hexdigest()[:16]}
 
@@ -60,18 +63,73 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
             raise HTTPException(409, '名簿が変わりました。データ管理で最新の保存分を開いてください。')
         return view
 
+    @app.get('/api/history')
+    def history(request: Request, ticker: str):
+        view=requested_view(request)
+        if not view.sync or ticker not in view.ids:
+            raise HTTPException(400)
+        bars,sales=view.store.series(ticker,view.ids[ticker])
+        packet=view.sync.records.get(view.ids[ticker],(0,{}))[1]
+        return Response(content=encode(dict(ticker=ticker,cik=view.ids[ticker],bars=bars,metrics=view.store.metrics(ticker,view.ids[ticker]),
+            estimates=sales,reports=packet.get('reports',[]))),media_type='application/json',
+            headers={'Cache-Control':'no-store'})
+
+    @app.get('/api/template')
+    def template(kind: str):
+        if kind not in imports.COLUMNS:
+            raise HTTPException(400)
+        return Response(content=('\ufeff'+imports.COLUMNS[kind]+'\r\n').encode(),media_type='text/csv',
+                        headers={'Content-Disposition':f'attachment; filename="{kind}.csv"'})
+
+    @app.post('/api/import')
+    async def import_data(request: Request, kind: str):
+        if request.headers.get('X-MarketAtlas')!='import' or kind not in imports.COLUMNS:
+            raise HTTPException(403)
+        body=bytearray()
+        async for part in request.stream():
+            if len(body)+len(part)>imports.LIMIT:
+                raise HTTPException(413,'CSVは32MBまでです。')
+            body.extend(part)
+        import asyncio
+        def start():
+            with manager.lock:
+                requested_view(request)
+                manager.start(kind,csv=bytes(body))
+                return manager.status()
+        try:
+            return await asyncio.to_thread(start)
+        except (ValueError,OSError) as exc:
+            raise HTTPException(409,str(exc))
+
+    @app.post('/api/settings')
+    def settings(request: Request, changes: dict, replace: bool=False):
+        if request.headers.get('X-MarketAtlas')!='settings':
+            raise HTTPException(403)
+        with manager.lock:
+            if manager.error or not manager.store:
+                raise HTTPException(409,'更新ファイルを確認してください。')
+            try:
+                values={} if replace else manager.store.read('browser',{})
+                values.update(changes)
+                manager.store.write(browser=backups.validate_settings(values))
+            except (ValueError,TypeError) as e:
+                raise HTTPException(400,str(e))
+        return {'saved':True}
+
     @app.get('/api/operations')
     def operations(response: Response):
         response.headers['Cache-Control'] = 'no-store'
         return manager.status()
 
     @app.post('/api/operations')
-    def update_all(request: Request, action: str, focus: str='', settings: dict | None=None):
+    def update_all(request: Request, action: str, focus: str='', settings: dict | None=None, period: str='day'):
         if request.headers.get('X-MarketAtlas')!='operations':
             raise HTTPException(403)
         try:
-            manager.start(action, focus, settings)
-        except ValueError as exc:
+            with manager.lock:
+                requested_view(request)
+                manager.start(action, focus, settings,period)
+        except (ValueError,OSError) as exc:
             raise HTTPException(409, str(exc))
         return manager.status()
 
@@ -85,7 +143,15 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
             with manager.lock:
                 if action=='restore':
                     return dict(settings=backups.restore(manager,name,settings))
-                return dict(name=backups.create(manager.store,settings,action))
+                if manager.error:
+                    raise ValueError(manager.error)
+                name=backups.create(manager.store,settings,action)
+                if action=='manual':
+                    try:
+                        backups.replicate(manager.store,manager.store.path.parent/'backups'/name)
+                    except (OSError,ValueError):
+                        manager.store.backup_error='本体に保存しましたが複製に失敗しました。'
+                return dict(name=name)
         except (ValueError,OSError) as exc:
             raise HTTPException(409,str(exc))
 
@@ -149,10 +215,14 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
                 raise HTTPException(503, '財務DBまたはSEC更新ファイルを読み込めません。')
             if manager.stage and action != 'pause':
                 raise HTTPException(409,'一括更新中です。')
-            if action!='pause' and not manager.active():
-                backups.create(manager.store,settings or {})
-            state = sync.pause() if action == 'pause' else sync.start(focus, resume=action == 'resume')
-            return dict(state,revision=view.revision)
+            try:
+                if action=='pause':
+                    manager.start('stop')
+                elif not manager.active():
+                    manager.start('earnings',focus,settings)
+            except (OSError,ValueError) as exc:
+                raise HTTPException(409,str(exc))
+            return dict(sync.status(),revision=view.revision)
 
     @app.get("/api/estimates")
     def sales_estimates(symbols: str, response: Response, request: Request):
@@ -165,6 +235,8 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
             result = estimates.fetch(tickers)
             with manager.lock:
                 if view.sync and view is manager.view and request.headers.get('X-MarketAtlas')=='save':
+                    old=manager.store.observations(view.ids)['estimates']
+                    result={t:r for t,r in result.items() if quality.valid('estimates',r,old.get(t),date.today())}
                     manager.store.record('estimates',view.ids,result)
             return result
         except HTTPError as e:
@@ -184,10 +256,7 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
         try:
             anchors = view.anchors
             result = fetch_quotes(tickers, period, anchors)
-            with manager.lock:
-                if view.sync and view is manager.view and request.headers.get('X-MarketAtlas')=='save':
-                    manager.store.record('quotes',view.ids,result)
-            return result
+            return {t:{k:v for k,v in q.items() if k!='bars'} for t,q in result.items()}
         except HTTPError as e:
             raise HTTPException(429 if e.code == 429 else 502) from e
         except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
@@ -199,6 +268,8 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
         current = view.dataset()
         if sec_path is not None:
             meta = dict(current['market']['meta'],generation=manager.generation, updateIssue=manager.error)
+            if not manager.error and manager.store:
+                meta.update(browser=manager.store.read('browser'),coordinated=bool(view.sync),autoDefault=manager.auto_default)
             if manager.error and current.get('finance'):
                 meta.update(managed=True,revision=view.revision)
             current = dict(current, market=dict(current['market'],meta=meta))

@@ -14,6 +14,10 @@ uv run --python 3.14 --with-requirements requirements.txt python -m unittest dis
 
 起動・配信元・保留基準・復元については [運用手順](../OPERATIONS.md) を参照。
 
+- Windows では `Start.cmd --maintain` でブラウザーなしの定期実行が可能。実行中のサーバーがある場合はフォルダーの一致を確認してから処理を委譲する。サーバー開始時にはDBを点検し、破損時は整合性と読み込みの検査に通過した復元点を利用する。
+- `POST /api/import?kind=quotes` などでUTF-8のCSVを送る。対象は directory、quotes、earnings、estimates で、X-MarketAtlas は import。GET /api/template?kind=quotes でひな形、GET /api/history?ticker=AAPL で保存した日足・決算・予想・月別指標を返す。価格の一括取得・検査・保存は operations に集約した。GET /api/quotes は照会のみ。
+- `POST /api/settings` で atlas.v1. の設定差分を保存。X-MarketAtlas は settings。サーバーの設定は新しいタブのデータ読込時に反映される。バックアップの運用試験は server/test_resilience.py と tests/operations.mjs を参照。
+
 - `GET /api/operations` は一括処理の進捗、結果、更新目安、保存世代を返す。`POST /api/operations?action=all` は名簿、株価、決算、予想を順に実行する。`due` は期限が来たものだけを実行する。個別処理と `stop` にも対応する。
 - `POST /api/valuation` は表示価格を受け取り、同じ名簿・決算の組み合わせについて株数と日付を検証し、倍率、同業評価、主成分を再計算する。名簿を指定する `X-MarketAtlas-Revision` が古いときは株価・予想取得と決算反映を拒否する。
 - `POST /api/backups` の `auto`、`manual`、`restore` は保存済みの更新分とブラウザー設定を扱う。`GET /api/original` は原版を返す。更新は SQLite に記録し、原版 DuckDB は読み取り専用で扱う。

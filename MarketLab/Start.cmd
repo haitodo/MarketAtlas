@@ -23,5 +23,6 @@ if exist "portable\uv.exe" (
 if not errorlevel 1 exit /b 0
 :failed
 echo Could not start Market Atlas. Check the error above.
+if /i "%~1"=="--maintain" exit /b 1
 pause
 exit /b 1

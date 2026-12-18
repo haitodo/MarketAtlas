@@ -16,7 +16,7 @@ from server.dataset import ROOT, database_path
 from server.backups import checksum
 
 RELEASE = ROOT.parent/'releases'
-TOOLS = ('collect_market','compute_finance','fundamentals','peer_valuation','statement_facts')
+TOOLS = ('collect_market','collect_prices','compute_finance','fundamentals','peer_valuation','statement_facts')
 
 
 def copy(src,dest):
@@ -31,7 +31,7 @@ def copy_tree(src,dest):
 
 def build(target):
     folder=target/'MarketLab'
-    for key in ('Start.cmd','requirements.txt','ai-outlook.csv','OPERATIONS.md'):
+    for key in ('Start.cmd','requirements.txt','ai-outlook.csv','OPERATIONS.md','Schedule.ps1','operations.example.json'):
         copy(ROOT/key,folder/key)
     copy(ROOT.parent/'Start.cmd',target/'Start.cmd')
     copy(ROOT/'OPERATIONS.md',target/'README.md')
@@ -42,7 +42,7 @@ def build(target):
     for key in TOOLS:
         copy(ROOT/'tools'/(key+'.py'),folder/'tools'/(key+'.py'))
     for src in (ROOT/'data').iterdir():
-        if src.is_file() and src.suffix in ('.csv','.json','.gz','.psv','.tsv'):
+        if src.is_file() and src.name!='operations.json' and src.suffix in ('.csv','.json','.gz','.psv','.tsv'):
             copy(src,folder/'data'/src.name)
     copy(database_path(),folder/'data'/'market_lab.duckdb')
     state=ROOT/'data'/'sec-updates.sqlite3'

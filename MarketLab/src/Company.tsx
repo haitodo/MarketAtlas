@@ -324,6 +324,12 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
      {fin&&<><div className="flexline"><span>実績PER</span><b>{multiple(fin.values.pe_trailing)}</b></div>
       <div className="flexline"><span>PSR</span><b>{multiple(fin.values.psr_derived)}</b></div>
       <small>市況 {meta?.capDay||'未取得'}{fin.end&&fin.form!=='10-Q'&&<span> · {fin.end}期</span>}</small>
+      {meta?.basis&&<details><summary>評価の基準日</summary>
+       {([['株価',meta.basis.price,''],['名簿市況',meta.basis.directory,''],['通期',meta.basis.annual,meta.basis.annualUrl],
+          [meta.basis.shareBasis==='estimate'?'株数（推計）':'株数',meta.basis.shares,meta.basis.shareUrl],['純負債',meta.basis.balance,meta.basis.balanceUrl]]).map(([k,d,url])=>
+          <div key={k}>{k}　{url?<a href={url} target="_blank" rel="noreferrer">{d||'未取得'}</a>:d||'未取得'}</div>)}
+       <small>EV・純負債比率は逆DCFと同じ残高を使います。</small>
+      </details>}
       {(meta?.valuationIssue||meta?.dcfIssue)&&<small className="warn">評価保留 · {meta.valuationIssue||meta.dcfIssue}</small>}</>}
     </div>
     <div>

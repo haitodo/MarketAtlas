@@ -40,6 +40,9 @@ MarketAtlas-DB-*.zip
 /MarketLab/data/sec-updates.sqlite3*
 /MarketLab/data/backups/
 /MarketLab/data/import/
+/MarketLab/data/operations.json
+/MarketLab/data/maintenance.lock
+/MarketLab/data/recovery-*/
 /MarketLab/data/corrupt-*.db
 /releases/
 

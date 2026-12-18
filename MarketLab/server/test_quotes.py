@@ -30,6 +30,7 @@ class Quotes(unittest.TestCase):
         data = {"spark": {"result": [spy, stock]}}
         q = parse(data, {"BRK.B": "BRK-B"})["BRK.B"]
         self.assertEqual(q["price"], 125)
+        self.assertEqual(q["bars"]["2026-12-11"][3],100)
         self.assertNotIn("day", q["bases"])
         self.assertEqual(q["bases"]["week"], ["2026-12-11", 100])
         stock["response"][0]["meta"]["regularMarketTime"] = stamp("2026-12-14")

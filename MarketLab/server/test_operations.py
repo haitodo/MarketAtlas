@@ -182,7 +182,8 @@ class OperationsTests(unittest.TestCase):
             mgr.run('all','ABC')
         self.assertEqual(set(mgr.last),{'quotes','earnings','estimates','directory'},mgr.results)
         self.assertEqual(mgr.view.sync.status()['done'],1)
-        with patch('server.operations.fetch_quotes',side_effect=OSError('network')):
+        with patch('server.operations.fetch_quotes',side_effect=OSError('network')), \
+             patch('server.quotes.chart',side_effect=OSError('network')):
             mgr.run('quotes','')
         self.assertTrue(mgr.results['quotes']['error'])
         restarted=Manager(data,None,self.path,fake_sync)

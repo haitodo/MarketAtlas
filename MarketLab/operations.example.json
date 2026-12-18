@@ -1,0 +1,20 @@
+{
+  "auto": true,
+  "intervalDays": {"directory": 7, "quotes": 1, "earnings": 1, "estimates": 7},
+  "minFreeMB": 256,
+  "urls": {
+    "directory": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt",
+    "screener": "https://raw.githubusercontent.com/zyhe16/top-us-stock-tickers/main/data/v2/tickers.csv",
+    "manifest": "https://raw.githubusercontent.com/zyhe16/top-us-stock-tickers/main/data/v2/manifest.json",
+    "nasdaq": "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25000&download=true",
+    "issuers": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "issuersSimple": "https://www.sec.gov/files/company_tickers.json",
+    "sec": "https://data.sec.gov/{path}",
+    "spark": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPY,{symbols}&range={range}&interval=1d",
+    "chart": "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}?range={range}&interval=1d",
+    "estimates": "https://yfin-h.tigzig.com/v1/get-estimates/?tickers={symbols}",
+    "trend": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/{symbol}?modules=earningsTrend"
+  },
+  "csv": {},
+  "columns": {}
+}

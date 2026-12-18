@@ -136,8 +136,9 @@ def returns(prices):
 
 def indicators(data, ref_returns):
     op, hi, lo, cl, vol = data[-1]
-    row = dict(day_open_usd=op, day_high_usd=hi, day_low_usd=lo, close_usd=cl,
-               volume_shares=vol, intraday_return_pct=(cl/op-1)*100, daily_range_pct=(hi-lo)/op*100)
+    row = dict(day_open_usd=op, day_high_usd=hi, day_low_usd=lo, close_usd=cl, volume_shares=vol)
+    if op and hi and lo:
+        row.update(intraday_return_pct=(cl/op-1)*100, daily_range_pct=(hi-lo)/op*100)
     # Never substitute a different day or forward-fill a halted or missing stock.
     valid = 1
     while valid < len(data):
@@ -149,7 +150,7 @@ def indicators(data, ref_returns):
     for n in HORIZONS:
         if valid > n:
             row[f'price_change_{n}d_pct'] = (cl/closes[-n-1] - 1)*100
-    if valid >= 21:
+    if valid >= 21 and all(b[4] for b in data[-21:]):
         avg = sum(b[4] for b in data[-21:-1])/20
         row.update(volume_avg20_shares=avg, volume_ratio20=vol/avg)
     if valid >= 60:
@@ -157,12 +158,13 @@ def indicators(data, ref_returns):
     if valid >= 61:
         daily = returns(closes[-61:])
         row['volatility_60d'] = statistics.stdev(map(math.log1p, daily))*math.sqrt(252)*100
-    if valid >= 252:
+    if valid >= 252 and all(b[1] for b in data[-252:]):
         row['high_gap_252d_pct'] = (cl/max(b[1] for b in data[-252:]) - 1)*100
     if valid >= 253:
         row['momentum_12_1'] = closes[-22]/closes[-253] - 1
-        row['market_beta'] = statistics.linear_regression(ref_returns, returns(closes[-253:])).slope
-    return {k: round(v, 8) for k,v in row.items()}
+        if ref_returns and len(set(ref_returns))>1:
+            row['market_beta'] = statistics.linear_regression(ref_returns, returns(closes[-253:])).slope
+    return {k: round(v, 8) for k,v in row.items() if v is not None}
 
 
 def build(args):

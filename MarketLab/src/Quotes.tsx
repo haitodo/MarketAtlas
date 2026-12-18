@@ -3,11 +3,11 @@ import {RefreshCw} from 'lucide-react'
 import type {Dataset,Row} from './model'
 import './quotes.css'
 import {archive,useLive} from './live'
-import {backup} from './backup'
+import {backup,settings,storedValue} from './backup'
 
 const periods={day:'前営業日終値比',week:'今週',month:'今月',year:'今年', '1y':'1年前比','3y':'3年前比','5y':'5年前比'}
 type Period=keyof typeof periods
-type Quote={day:string,price:number,volume:number|null,stamp:number|null,bases:Partial<Record<Period,[string,number]>>,anchorDay?:string,anchorClose?:number}
+type Quote={day:string,price:number,volume:number|null,stamp:number|null,bases:Partial<Record<Period,[string,number]>>,anchorDay?:string,anchorClose?:number,source?:string}
 type Book=Record<string,Quote>
 const offline=archive
 const savedOnly=new URLSearchParams(location.search).has('saved')
@@ -15,14 +15,15 @@ const jst=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',dateStyle:'shor
 const time=(stamp:number)=>jst.format(stamp*1000)+' JST'
 const history={day:0,week:0,month:0,year:1,'1y':1,'3y':2,'5y':3}
 
-export function useQuotes(source:Dataset,focus:{current:Row|null}){
+export function useQuotes(source:Dataset,focus:{current:Row|null},replace:(data:Dataset)=>void){
  const [period,select]=useState<Period>('day')
  const [revision,refresh]=useState(0)
  const [book,publish]=useState<Book|null>(()=>{
    const cached:Book=source.market.meta.cachedQuotes??{}
    return !offline&&Object.keys(cached).length?cached:null
  })
- const [busy,loading]=useState(!offline&&!savedOnly)
+ const auto=!!source.market.meta.coordinated&&(storedValue('autoUpdate')??String(source.market.meta.autoDefault))==='true'
+ const [busy,loading]=useState(!offline&&!savedOnly&&!auto)
  const [error,warn]=useState('')
  const [progress,report]=useState(0)
  const [request,setRequest]=useState<Period>('day')
@@ -37,13 +38,37 @@ export function useQuotes(source:Dataset,focus:{current:Row|null}){
  const tickers=useMemo(()=>source.market.rows.slice().sort((a,b)=>(b.cap??0)-(a.cap??0)).map(r=>r.ticker),[source.market.rows])
  const previous=useRef<Book>(book??{})
  useEffect(()=>{
-   if(offline||savedOnly&&!revision&&request==='day')return
+   if(offline||(savedOnly||auto)&&!revision&&request==='day')return
    const controller=new AbortController()
    const {signal}=controller
    const pending=new Set(tickers)
    const next:Book={}
    let done=0,failures=0,stop='',last=0
    loading(true);warn('');report(0)
+   if(source.market.meta.coordinated){
+     const run=async()=>{
+       const params=new URLSearchParams({action:'quotes',period:request,focus:focus.current?.ticker??''})
+       const headers={'X-MarketAtlas':'operations','X-MarketAtlas-Revision':source.market.meta.revision,'Content-Type':'application/json'}
+       const res=await fetch('/api/operations?'+params,{method:'POST',headers,body:JSON.stringify(settings()),signal})
+       let state=await res.json()
+       if(!res.ok)throw Error(state.detail||'株価の更新に失敗しました。')
+       while(state.busy&&!signal.aborted){
+         if(state.progress.total)report(Math.min(99,Math.floor(state.progress.done/state.progress.total*100)))
+         await new Promise(resolve=>setTimeout(resolve,1500))
+         state=await fetch('/api/operations',{signal,cache:'no-store'}).then(r=>r.json())
+       }
+       if(state.error||state.results.quotes?.error)throw Error(state.error||state.results.quotes.error)
+       const latest:Dataset=await fetch('/api/dataset',{signal,cache:'no-store'}).then(r=>r.json())
+       if(signal.aborted)return
+       if(latest.market.meta.revision!==source.market.meta.revision)throw Error('名簿変更あり。最新の保存分を開いてください')
+       previous.current=latest.market.meta.cachedQuotes
+       publish(previous.current)
+       replace(latest)
+       warn(state.results.quotes?.status==='partial'?'一部未取得 '+state.results.quotes.failed+' 件':'')
+     }
+     run().catch(e=>{if(!signal.aborted)warn(e.message)}).finally(()=>{if(!signal.aborted)loading(false)})
+     return ()=>controller.abort()
+   }
    async function worker(){
      while(!signal.aborted&&!stop&&pending.size){
        const first=focus.current?.ticker??'AAPL'
@@ -92,7 +117,7 @@ export function useQuotes(source:Dataset,focus:{current:Row|null}){
      if(!signal.aborted){warn('事前保存に失敗したため更新を停止');loading(false)}
    })
    return ()=>controller.abort()
- },[tickers,request,revision,focus])
+ },[source.market.meta.revision,request,revision,focus])
 
  const quoted=useMemo(()=>{
    const rows=source.market.rows.map(r=>{
@@ -101,7 +126,7 @@ export function useQuotes(source:Dataset,focus:{current:Row|null}){
      return {...r,price:q?.price??null,volume:q?.volume??null,quoteDay:q?.day,anchorDay:q?.anchorDay,anchorClose:q?.anchorClose,
        capDay:source.market.meta.quoteFetchedAt?.slice(0,10),
        change:q&&base?(q.price/base[1]-1)*100:null,
-       quoteTime:q?.stamp?time(q.stamp):q? q.day+' 米国終値':'',quoteSource:q?(q.stamp?'Yahoo Finance':'保存日足'):null,base,period:periods[period]}
+       quoteTime:q?.source==='CSV'?q.day+' 米国終値':q?.stamp?time(q.stamp):q? q.day+' 米国終値':'',quoteSource:q?.source??(q?(q.stamp?'Yahoo Finance':'保存日足'):null),base,period:periods[period]}
    })
    const scale={day:3,week:7,month:15,year:40,'1y':50,'3y':80,'5y':100}[period]
    return {...source,market:{...source.market,rows,meta:{...source.market.meta,scale}}}
@@ -122,7 +147,7 @@ export function useQuotes(source:Dataset,focus:{current:Row|null}){
      {Object.entries(periods).map(([key,name])=><option key={key} value={key} disabled={offline&&history[key as Period]>1}>{name}</option>)}
    </select></label>
    <span title="米国取引日。今週は先週末、今月は前月末、今年は前年末の終値から計算します。">{info.base?info.base+' 終値比':'比較値なし'}</span>
-   <span title="取得銘柄のうち最も新しい時刻。銘柄ごとの時刻は詳細に表示します。">{book?'Yahoo Finance · 遅延あり':'保存日足'}　{info.stamp}</span>
+   <span title="取得銘柄のうち最も新しい時刻。銘柄ごとの日時・取得元は詳細に表示します。">{book?'保存株価 · 遅延あり':'保存日足'}　{info.stamp}</span>
    <span className={error||valuationError?'quote-warning':''} role="status">{offline?'収録時点の固定データ':busy?'取得中 '+progress+'%':pending?'評価を再計算中':valuationError||error||'騰落率 '+info.count.toLocaleString()+' / '+tickers.length.toLocaleString()+' 件'}</span>
    {!offline&&<button className="secondary" disabled={busy||pending} onClick={()=>{loading(true);setRequest(period);refresh(n=>n+1)}}><RefreshCw size={14}/>株価更新</button>}
    {location.protocol!=='file:'&&<a href={offline?'/':'/?archive=1'} target="_blank" rel="noreferrer">{offline?'最新評価へ':'収録時点を開く'}</a>}

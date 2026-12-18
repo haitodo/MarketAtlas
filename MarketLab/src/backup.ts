@@ -1,6 +1,35 @@
 const prefix='atlas.v1.'
 export type Settings=Record<string,string>
+let server=false
+let latest:Settings={}
+let queue=Promise.resolve()
+export const storedValue=(key:string)=>server?latest[prefix+key]:localStorage.getItem(prefix+key)
+export function persistValue(key:string,data:unknown){
+ const name=prefix+key,value=JSON.stringify(data)
+ if(server){
+   latest[name]=value
+   void syncSettings({[name]:value}).catch(()=>window.dispatchEvent(new Event('settings-failed')))
+ }
+ try{localStorage.setItem(name,value)}catch(e){if(!server)throw e}
+}
+export function syncSettings(changes:Settings,replace=false){
+ if(!server)return Promise.resolve()
+ const request=queue.then(async()=>{
+   const resp=await fetch('/api/settings?replace='+Number(replace),{method:'POST',headers:{'X-MarketAtlas':'settings','Content-Type':'application/json'},body:JSON.stringify(changes)})
+   if(!resp.ok)throw Error('設定を更新ファイルに保存できません。')
+ })
+ queue=request.catch(()=>{})
+ return request
+}
+export async function connectSettings(items?:Settings|null){
+ let old:Settings={}
+ try{old=settings()}catch{}
+ latest=items??old
+ server=true
+ if(items==null&&Object.keys(old).length)await syncSettings(old)
+}
 export function settings():Settings{
+ if(server)return {...latest}
  const result:Settings={}
  for(let i=0;i<localStorage.length;i++){
    const key=localStorage.key(i)
@@ -9,6 +38,7 @@ export function settings():Settings{
  return result
 }
 export async function backup(action:'auto'|'manual'|'restore',name=''){
+ await queue
  const resp=await fetch('/api/backups?'+new URLSearchParams({action,name}),{
    method:'POST',headers:{'Content-Type':'application/json','X-MarketAtlas':'backups'},
    body:JSON.stringify(settings())
@@ -30,6 +60,7 @@ export function applySettings(items:Settings){
    for(const key of Object.keys(settings()))localStorage.removeItem(key)
    for(const [key,v] of Object.entries(values))localStorage.setItem(key,v)
  }
+ if(server){latest={...items};return}
  try{write(items)}catch{write(old);throw Error('設定を保存できません。ブラウザーの空き容量を確認してください。')}
 }
 export function exportSettings(){

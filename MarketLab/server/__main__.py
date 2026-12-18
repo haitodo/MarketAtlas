@@ -79,9 +79,13 @@ def run(port: int, open_browser: bool):
                     url += "?ui=" + hashlib.sha256(index.read_bytes()).hexdigest()[:12]
                 asyncio.get_running_loop().run_in_executor(None, webbrowser.open, url)
 
-    LocalServer(uvicorn.Config(
-        create_app(), host="127.0.0.1", port=port, proxy_headers=False, access_log=False,
-    )).run()
+    from .maintenance import enable,exclusive
+    with exclusive():
+        app=create_app()
+        enable(app)
+        LocalServer(uvicorn.Config(
+            app, host="127.0.0.1", port=port, proxy_headers=False, access_log=False,
+        )).run()
 
 
 def main():
@@ -92,6 +96,7 @@ def main():
     parser.add_argument("--base", action="store_true", help="決算補足データの再作成用に補足前のJSONを書き出す")
     parser.add_argument("--check", action="store_true", help="配布版を外部通信なしで検証")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--maintain",action="store_true",help="定期保存と期限到来分の更新を実行して終了")
     args = parser.parse_args()
     if args.check:
         from .api import create_app
@@ -102,6 +107,9 @@ def main():
         if len(data['finance']['rows']) != len(data['market']['rows']):
             raise SystemExit('Invalid universe')
         print('Market Atlas ready:',len(data['market']['rows']),'stocks',flush=True)
+    elif args.maintain:
+        from .maintenance import run as maintain
+        maintain(args.port)
     elif args.export is not None:
         export(args.export, with_statements=not args.base)
     elif args.base:

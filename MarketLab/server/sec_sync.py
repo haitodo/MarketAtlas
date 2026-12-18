@@ -123,7 +123,8 @@ class Sync:
                 return self.status()
             now = time.time()
             started = self.state.get('started', 0)
-            if not resume or self.state['phase'] != 'paused' or now - started > 14400:
+            retry_failed=self.state['phase']=='done' and self.state.get('failed') and now-started<86400
+            if not resume or not retry_failed and (self.state['phase'] != 'paused' or now - started > 14400):
                 started = now
             queue = [c for c in self.targets if self.records.get(c, (0,))[0] < started]
             queue.sort(key=lambda c:(focus not in self.targets[c]['symbols'], -self.targets[c]['cap']))
@@ -164,14 +165,14 @@ class Sync:
                     if streak >= 8:
                         reason = '通信または照合エラーが続いたため停止しました。'
                         self.stop.set()
-                    if len(batch) >= 40:
+                    if len(batch) >= 40 and not dirty:
                         self.cache.save(batch, self.state)
                         batch.clear()
                     # Publish useful results early without rebuilding on every response.
                     if dirty and time.monotonic()-last > (120 if self.summary.get('version') else 20):
+                        self.apply()
                         self.cache.save(batch, self.state)
                         batch.clear()
-                        self.apply()
                         dirty, last = False, time.monotonic()
             except Throttled as exc:
                 code, seconds = exc.args
@@ -179,9 +180,9 @@ class Sync:
                 reason = f'SEC 利用制限（HTTP {code}）。時間をおいて再開してください。'
                 self.stop.set()
             self.state['phase'] = 'applying'
-            self.cache.save(batch, self.state)
             if dirty:
                 self.apply()
+            self.cache.save(batch, self.state)
             with self.lock:
                 self.state.update(phase='paused' if self.stop.is_set() else 'done',
                                   ended=time.time(), message=reason)
@@ -190,4 +191,11 @@ class Sync:
             import traceback
             traceback.print_exc()
             with self.lock:
+                # Discard unpublished packets so a bad response cannot poison future retries.
                 self.state.update(phase='error', message='決算の保存・反映に失敗しました。前回表示を維持します。')
+                try:
+                    stored,_=self.cache.load()
+                    self.records={c:r for c,r in stored.items() if c in self.targets}
+                    self.apply()
+                except Exception:
+                    traceback.print_exc()

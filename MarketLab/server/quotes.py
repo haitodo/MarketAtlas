@@ -3,6 +3,8 @@ from datetime import date, datetime, timedelta, timezone
 import json
 import math
 from urllib.request import Request, urlopen
+from .config import endpoint
+from urllib.parse import quote as escape
 
 RANGES = {"day": "3mo", "week": "3mo", "month": "3mo", "year": "2y",
           "1y": "2y", "3y": "5y", "5y": "10y"}
@@ -57,6 +59,35 @@ def offline(con, market):
             row["dailyQuote"] = quote(day, *bars[day], dates, {d: v[0] for d, v in bars.items()})
 
 
+def bars(row):
+    """Persist only completed US sessions. Never treat an intraday tick as a close."""
+    now=datetime.now(timezone.utc)
+    meta=row["meta"]
+    fields=row["indicators"]["quote"][0]
+    result={}
+    for i,stamp in enumerate(row["timestamp"]):
+        d=trading_day(stamp)
+        if d>now.date() or d==now.date() and (now.hour,now.minute)<(21,15):
+            continue
+        def value(key, fallback):
+            a=fields.get(key) or []
+            v=a[i] if i<len(a) else None
+            if v is None and d==trading_day(meta["regularMarketTime"]):
+                v=meta.get(fallback)
+            return v if positive(v) else None
+        close=value("close","regularMarketPrice")
+        if not close:
+            continue
+        op=value("open","regularMarketOpen")
+        vol=value("volume","regularMarketVolume")
+        hi=value("high","regularMarketDayHigh")
+        lo=value("low","regularMarketDayLow")
+        if not (op and hi and lo and lo<=min(op,close)<=max(op,close)<=hi):
+            op=hi=lo=None
+        result[d.isoformat()]=[op,hi,lo,close,vol]
+    return result
+
+
 def parse(payload, symbols, anchors=None):
     series = {r["symbol"]: r["response"][0] for r in payload["spark"]["result"]
               if r.get("response")}
@@ -74,9 +105,10 @@ def parse(payload, symbols, anchors=None):
             if (meta["currency"] != "USD" or meta["symbol"] != symbol
                     or trading_day(stamp) != day or not positive(price)):
                 continue
-            bars = row["indicators"]["quote"][0]["close"]
-            closes = {trading_day(t): v for t, v in zip(row["timestamp"], bars, strict=True)}
-            result[ticker] = quote(day, price, meta.get("regularMarketVolume"), dates, closes, stamp)
+            series_closes = row["indicators"]["quote"][0]["close"]
+            closes = {trading_day(t): v for t, v in zip(row["timestamp"], series_closes, strict=True)}
+            result[ticker] = dict(quote(day, price, meta.get("regularMarketVolume"), dates, closes, stamp),
+                                  bars=bars(row),source="Yahoo Finance")
             anchor = (anchors or {}).get(ticker)
             if anchor and positive(close := closes.get(date.fromisoformat(anchor))):
                 result[ticker].update(anchorDay=anchor, anchorClose=close)
@@ -87,8 +119,23 @@ def parse(payload, symbols, anchors=None):
 
 def fetch_quotes(tickers, period, anchors=None):
     symbols = {t: t.replace(".", "-") for t in tickers}
-    url = ("https://query1.finance.yahoo.com/v7/finance/spark?symbols=SPY,"
-           + ",".join(symbols.values()) + "&range=" + RANGES[period] + "&interval=1d")
+    url = endpoint("spark",symbols=",".join(symbols.values()),range=RANGES[period])
     req = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
     with urlopen(req, timeout=15) as response:
         return parse(json.load(response), symbols, anchors)
+
+
+def chart(symbol, period):
+    req=Request(endpoint("chart",symbol=escape(symbol),range=RANGES[period]),headers={"User-Agent":"Mozilla/5.0"})
+    with urlopen(req,timeout=15) as r:
+        row=json.loads(r.read(8_000_000))["chart"]["result"][0]
+    if row["meta"]["symbol"]!=symbol or row["meta"]["currency"]!="USD":
+        raise ValueError("株価の通貨または記号が不一致です。")
+    return row
+
+
+def chart_quote(ticker,period,anchors,reference):
+    sym=ticker.replace(".","-")
+    series=[dict(symbol="SPY",response=[reference]),dict(symbol=sym,response=[chart(sym,period)])]
+    data=parse({"spark":{"result":series}},{ticker:sym},anchors)
+    return dict(data[ticker],source="Yahoo Chart")
