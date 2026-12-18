@@ -1,7 +1,6 @@
 """Only one process owns the live database. The scheduler cooperates with an open UI."""
 from contextlib import contextmanager
 from datetime import date
-import hashlib
 import http.client
 import json
 import logging
@@ -11,6 +10,7 @@ import time
 from . import backups
 from .config import policy,INTERVAL
 from .dataset import ROOT
+from .startup import check_server
 
 
 @contextmanager
@@ -84,9 +84,7 @@ def remote(port):
         conn.request('GET','/api/health')
         response=conn.getresponse()
         status=json.loads(response.read(16384))
-        key=hashlib.sha256(str(ROOT.resolve()).casefold().encode()).hexdigest()[:16]
-        if status.get('app')!='MarketAtlas' or status.get('root')!=key:
-            raise SystemExit('別のアプリまたは別の版が起動しています。')
+        check_server(status, port)
         conn.request('POST','/api/operations?action=due',headers={'X-MarketAtlas':'operations'})
         response=conn.getresponse()
         state=json.loads(response.read())

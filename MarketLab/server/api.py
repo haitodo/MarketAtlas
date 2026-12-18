@@ -1,7 +1,6 @@
 """ローカルの財務データ、SEC決算更新とビルド済み UI の配信。"""
 
 from datetime import date
-import hashlib
 import math
 from pathlib import Path
 from threading import Lock
@@ -18,10 +17,13 @@ from .dataset import ROOT, build_dataset, database_path, encode, market_dataset
 from .operations import Manager
 from .quotes import BATCH, RANGES, fetch_quotes
 from .sec_sync import Sync
+from .startup import server_identity
 from .valuation import reprice
 
 
 def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-updates.sqlite3") -> FastAPI:
+    # Report the version loaded at startup even if a pull changes files on disk.
+    identity = server_identity()
     db = database_path()
     data = build_dataset(db=db) if db else market_dataset()
     manager = Manager(data, db, sec_path, Sync)
@@ -47,12 +49,11 @@ def create_app(dist: Path | None = None, *, sec_path=ROOT / "data" / "sec-update
     async def health():
         view = manager.view
         diagnostic=manager.diagnostics()
-        return {**counts, "market": len(view.allowed), "finance": len(view.ids),
+        return {**identity, **counts, "market": len(view.allowed), "finance": len(view.ids),
                 "status": "degraded" if manager.error or issue or manager.config_error or
-                      any(r.get('error') for r in manager.results.values()) else "ok", "app": "MarketAtlas",
+                      any(r.get('error') for r in manager.results.values()) else "ok",
                 "diagnostics":diagnostic,
-                "database": source, "financeIssue": issue, "updateIssue":manager.error or None,
-                "root": hashlib.sha256(str(ROOT.resolve()).casefold().encode()).hexdigest()[:16]}
+                "database": source, "financeIssue": issue, "updateIssue":manager.error or None}
 
     app.state.manager = manager
 
