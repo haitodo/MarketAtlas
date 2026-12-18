@@ -2,7 +2,7 @@ import {memo,useEffect,useMemo,useRef,useState} from 'react'
 import {ArrowDown,ArrowUp,ArrowUpDown,ChevronLeft,ChevronRight,Columns3,Download,SlidersHorizontal} from 'lucide-react'
 import {AxisEditor} from './AxisTools'
 import {Pin,persist,storedMetrics,type StockOrder} from './Panels'
-import {download,fmt,num,type Axis,type Row,type Universe} from './model'
+import {download,fmt,num,supplementLabel,type Axis,type Row,type Universe} from './model'
 import {payoutKeys} from './payoutModel'
 
 type Props={
@@ -91,9 +91,12 @@ export const StockTable=memo(function StockTable({rows:items,u,active,pick,axes,
      <tbody>{items.slice(p*size,p*size+size).map(r=><tr key={r.id} className={r.id===active?'selected':''} onClick={()=>pick(r)}>
        <td><Pin id={r.id}/></td><td><button className="ticker">{r.ticker}</button></td>
        <td title={r.name}><div className="truncate">{r.name}</div></td><td>{r.exchange}</td>
-       {columns.map(a=><td key={a.key} className={a.key==='change'&&r.values.change!=null?(r.values.change>=0?'pos':'neg'):''}>
-         {fmt(a,r.values[a.key])}
-       </td>)}
+       {columns.map(a=>{
+         const note=supplementLabel(r,a.key)
+         return <td key={a.key} title={note} className={a.key==='change'&&r.values.change!=null?(r.values.change>=0?'pos':'neg'):''}>
+           {fmt(a,r.values[a.key])}{note&&<sup>†</sup>}
+         </td>
+       })}
      </tr>)}</tbody>
    </table></div>
    {!items.length&&<div className="empty">条件に一致する銘柄がありません</div>}

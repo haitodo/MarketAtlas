@@ -7,7 +7,7 @@ import time
 import traceback
 from urllib.error import HTTPError
 
-from . import estimates, listings, backups, imports, quality, history
+from . import estimates, listings, backups, imports, quality, history, comparison, fx, market_caps
 from .config import INTERVAL, policy
 from .sec_feed import waiting_for
 from .dataset import encode
@@ -15,15 +15,17 @@ from .quotes import RANGES, fetch_quotes
 from .sec_model import snapshot
 from .sec_patch import earnings_patch
 from .storage import Store
+from .valuation import reference_cap
 
 
 
 class View:
-    def __init__(self, data, db, store, sync_factory):
+    def __init__(self, data, db, store, sync_factory, supplement=None):
         self.base, self.db, self.store = data, db, store
         self.current = data, None
         self.allowed = {s['ticker'] for s in data['market']['rows']}
-        self.revision = hashlib.sha256(json.dumps([data['market']['meta'].get('quoteFetchedAt'),
+        self.supplement = (supplement or store.read('supplement') or comparison.bundled()) if store else None
+        self.revision = hashlib.sha256(json.dumps([data['market']['meta'].get('quoteFetchedAt'), self.supplement,
                           [(r['ticker'],r.get('cik')) for r in data.get('finance',{}).get('rows',[])]],
                           sort_keys=True).encode()).hexdigest()[:16]
         self.ids = {r['ticker']:r['cik'] or 'name:'+(r.get('issuer') or '')
@@ -42,6 +44,7 @@ class View:
             revision=hashlib.sha256(json.dumps(packets,sort_keys=True).encode()).hexdigest()[:20]
             updated,summary=snapshot(self.base,packets,revision,self.db)
         updated=history.apply(updated,timeline,packets)
+        updated=comparison.apply(updated,self.supplement)
         return (updated,encode(earnings_patch(updated)) if packets else None),summary
 
     def publish(self, packets):
@@ -65,7 +68,13 @@ class View:
             if r['observed'] >= sales.get(t,{}).get('observed',''):
                 sales[t] = r
         meta = dict(data['market']['meta'], managed=True, cachedQuotes=saved['quotes'], revision=self.revision)
-        return dict(data, market=dict(data['market'],meta=meta),finance=dict(data['finance'],estimates=sales))
+        # The local valuation request may be pending or rejected after a
+        # directory update. Include the dated reference for that tab too.
+        day = (meta.get('quoteFetchedAt') or meta.get('observed',''))[:10]
+        today = date.today()
+        stocks = [dict(s, referenceCap=reference_cap(s,r,meta,day,today))
+                  for s,r in zip(data['market']['rows'],data['finance']['rows'],strict=True)]
+        return dict(data, market=dict(data['market'],meta=meta,rows=stocks),finance=dict(data['finance'],estimates=sales))
 
 
 class Manager:
@@ -159,13 +168,13 @@ class Manager:
                 if self.view.sync:
                     self.view.sync.pause()
                 return
-            if action not in ('all','due','directory','quotes','earnings','estimates'):
+            if action not in (('all','due',*INTERVAL) if csv is None else imports.COLUMNS):
                 raise ValueError('対象外のデータです。')
             if self.error or not self.view.sync:
                 raise ValueError(self.error or '全米財務DBが必要です。')
             if self.active():
                 raise ValueError('更新中です。終了するまでお待ちください。')
-            if self.config_error or period not in RANGES or (csv is not None and action not in INTERVAL):
+            if self.config_error or period not in RANGES:
                 raise ValueError(self.config_error or '更新設定が不正です。')
             if action=='due' and not any(self.deadline(k)<=time.time() for k in INTERVAL):
                 return
@@ -222,7 +231,7 @@ class Manager:
                 if result.get('error'):
                     result['status']='failed'
                 result.setdefault('status','ok')
-                if result['status']=='ok':
+                if result['status']=='ok' and stage in INTERVAL:
                     self.last = {**self.last,stage:time.time()}
                 self.results = {**self.results,stage:dict(result,finished=time.time())}
                 self.generation = time.time_ns()//1_000_000
@@ -242,21 +251,32 @@ class Manager:
             self.stage = ''
 
     def directory(self,directory=None):
+        online = directory is None
         directory = directory or listings.fetch_directory(self.view.base)
         previous = self.view.base['market']
         listings.validate(directory,previous,date.today())
         delta = listings.changes(previous, directory)
         data = listings.overlay(self.original,directory)
-        candidate = View(data,self.db,self.store,self.sync_factory)
+        supplement = self.view.supplement
+        warnings = []
+        if online and not self.stop.is_set():
+            rates, warning = fx.refresh(supplement['rates'], date.today())
+            warnings.append(warning)
+            caps, warning = market_caps.collect(directory['rows'], directory['ciks'], supplement['caps'],
+                                                self.stop, self.progress, date.today())
+            warnings.append(warning)
+            supplement = dict(rates=rates, caps=caps)
+        candidate = View(data,self.db,self.store,self.sync_factory,supplement)
         if self.stop.is_set():
             return {}
         # Validate the entire result before replacing the last usable universe.
         encode(candidate.current[0])
         previous_ids=self.view.ids
-        self.store.write(directory=directory)
+        self.store.write(directory=directory,supplement=supplement)
         self.view = candidate
         self.last={k:v for k,v in self.last.items() if k=='directory' or not (delta['added'] or candidate.ids!=previous_ids)}
         return dict(delta,renames=data['market']['meta']['renames'],count=len(candidate.allowed),
+                    warning=' '.join(filter(None,warnings)),
                     issuerSource=directory['meta'].get('issuerSource'),unchecked=len(candidate.sync.missing))
 
     def earnings(self, focus):
@@ -295,6 +315,20 @@ class Manager:
             return dict(error='停止しました。')
         if kind=='directory':
             return dict(self.directory(records),source='CSV')
+        if kind=='caps':
+            meta = view.base['market']['meta']
+            day = (meta.get('quoteFetchedAt') or meta.get('observed',''))[:10]
+            for stock, ref in zip(view.current[0]['market']['rows'], view.current[0]['finance']['rows'], strict=True):
+                t = stock['ticker']
+                if t in records:
+                    old = reference_cap(stock,ref,meta,day,date.today())
+                    if old and (stock.get('cap') or old['day'] > records[t]['day']):
+                        raise ValueError(f'{t} は名簿に時価総額があるか、新しい参考値が保存済みです。')
+            supplement = dict(view.supplement, caps={**view.supplement['caps'], **records})
+            candidate = View(view.base,self.db,self.store,self.sync_factory,supplement)
+            self.store.write(supplement=supplement)
+            self.view = candidate
+            return dict(count=len(records),source='CSV')
         if kind=='earnings':
             sync=view.sync
             changes={}

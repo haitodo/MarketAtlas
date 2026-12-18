@@ -177,6 +177,7 @@ class OperationsTests(unittest.TestCase):
         q={'ABC':quote(day)}
         e={'ABC':dict(observed=day.isoformat(),current={'avg':120,'n':3,'currency':'USD'})}
         with patch('server.listings.fetch_directory',return_value=directory), \
+             patch('server.operations.fx.refresh',side_effect=lambda rates,*_:(rates,'')), \
              patch('server.operations.fetch_quotes',return_value=q), \
              patch('server.operations.estimates.fetch',return_value=e):
             mgr.run('all','ABC')

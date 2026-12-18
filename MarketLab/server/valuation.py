@@ -43,6 +43,18 @@ def positive(n):
     return type(n) in (int, float) and math.isfinite(n) and n > 0
 
 
+def reference_cap(stock, ref, meta, directory, today):
+    """Direct observations can be shown independently of automatic valuation."""
+    if (positive(stock.get('cap')) and stock.get('matched', True)
+            and not expired(directory, MAX_AGE['directory'], today)):
+        return dict(cap=stock['cap'], day=directory,
+                    source='CSV' if meta.get('issuerSource') == 'CSV' else 'Nasdaq')
+    sample = stock.get('supplementalCap')
+    if (sample and ref.get('cik') and sample['cik'] == ref['cik'] and positive(sample['cap'])
+            and not expired(sample['day'], MAX_AGE['directory'], today)):
+        return dict(cap=sample['cap'], day=sample['day'], source=sample.get('source','Stock Analysis'))
+
+
 def ratio(x, y, scale=1):
     if x is not None and positive(y):
         return x / y * scale
@@ -114,6 +126,11 @@ def reprice(data, quotes, today=None):
         if t != stock['ticker']:
             raise ValueError('名簿不一致')
         q = quotes.get(t)
+        # Supplements fill display columns only. They are not audited
+        # denominators for multiples, regressions or DCF calculations.
+        for item in ref.get('comparison', {}).values():
+            for key in item['fields']:
+                ref['values'].pop(key, None)
         issue = age_issue(stock,ref,q,directory,today) or share_check(stock, ref, q, classes[ref['cik']])
         cap = None if issue else q['price']*ref['dcf']['shares']*1e6
         annual=ref.get('sec',{}).get('y',{}).get('end') or ref.get('end')
@@ -138,7 +155,8 @@ def reprice(data, quotes, today=None):
             ref['values']['market_cap_usd_m'] = cap/1e6
         if t in benefits:
             benefits[t]['cap_m'] = ref['values'].get('market_cap_usd_m')
-        market.append(dict(stock, cap=cap, price=q and q['price'], volume=q and q.get('volume'),
+        reference = reference_cap(stock,ref,meta,directory,today) if cap is None else None
+        market.append(dict(stock, cap=cap, referenceCap=reference, price=q and q['price'], volume=q and q.get('volume'),
                            change=q and q.get('change')))
     refresh_peers(fin, market)
     pca = project_finance(rows)
@@ -147,7 +165,8 @@ def reprice(data, quotes, today=None):
     for ref, stock in zip(rows, market, strict=True):
         t = ref['ticker']
         b=ref.get('dcf') or {}
-        fields[t] = dict(cap=stock['cap'], values={k:ref['values'].get(k) for k in CAP_KEYS},
+        fields[t] = dict(cap=stock['cap'], referenceCap=stock['referenceCap'],
+                         values={k:ref['values'].get(k) for k in CAP_KEYS},
                          basis=dict(price=(quotes.get(t) or {}).get('day'),directory=directory,
                                     annual=ref.get('sec',{}).get('y',{}).get('end') or ref.get('end'),
                                     filed=ref.get('filed'),annualUrl=ref.get('url'),

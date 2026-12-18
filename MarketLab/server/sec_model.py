@@ -4,6 +4,7 @@ from contextlib import closing
 from copy import deepcopy
 from datetime import date
 from math import isfinite, cbrt
+import re
 
 from tools.compute_finance import INFO, check_units, fields, values
 from tools.peer_valuation import peer_valuation
@@ -252,6 +253,9 @@ def apply_issuer(fin, ref, stock, reports, classes):
         if quarter:
             replace.update(QUARTER_KEYS)
             notes.append(f"単独四半期 {quarter['end']}（{quarter['currency']}）")
+        elif previous := re.search(r'単独四半期 [^。]+', ref['note']):
+            # Backfilling a missing 10-K leaves the newer quarter in place.
+            notes.append(previous[0])
         for key in replace:
             amount = calculated.get(key)
             if amount is not None and isfinite(amount):

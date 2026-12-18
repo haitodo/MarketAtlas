@@ -3,7 +3,7 @@ import React,{useState,useMemo,useEffect,useRef} from 'react'
 import {Bookmark,ChevronRight,ExternalLink,Search,X,Network,ArrowUpRight} from 'lucide-react'
 import {create} from 'zustand'
 import {persistValue,storedValue} from './backup'
-import {MAX_COMPARISON_AXES,num,pct,fmt,search,leaderMatch,available,financeDataCount,type Universe,type Dataset,type Row,type Axis,type Metric} from './model'
+import {MAX_COMPARISON_AXES,num,pct,fmt,search,leaderMatch,available,financeDataCount,supplementLabel,type Universe,type Dataset,type Row,type Axis,type Metric} from './model'
 
 export function stored<T>(key:string,fallback:T):T{
  try{return JSON.parse(storedValue(key)??'null')??fallback}catch{return fallback}
@@ -88,7 +88,7 @@ export function DataNotes({d}:{d:Dataset}){
  return <>
  <h3>米国上場株の範囲</h3>
  <p>株価・出来高は通常取引のYahoo Finance配信値（遅延あり）。起動時と「株価更新」で取得します。取得できない場合は保存日足または直前の取得結果を表示します。今週・今月・今年は各期間開始前の最終取引日、年数指定は応当日以前の最終取引日の終値比です。取引日は米国、時刻は日本時間です。配当は含みません。</p>
- <p>{d.market.meta.managed?'時価総額と倍率は照合済み株数と表示株価で再計算します。日足の基準日は '+(d.market.meta.historyDay||'原版の2026-12-11')+'。調査資料と株価の基準日は異なります。':'収録時点の固定データです。'}</p><p>{d.market.meta.notes}</p>
+ <p>{d.market.meta.managed?'時価総額と倍率は照合済み株数と表示株価で再計算します。一覧の † は参考時価総額または決算履歴からの補足です。日足の基準日は '+(d.market.meta.historyDay||'原版の2026-12-11')+'。調査資料と株価の基準日は異なります。':'収録時点の固定データです。'}</p><p>{d.market.meta.notes}</p>
  <p>候補 {num(d.market.rows.length)} 件のうち、時価総額 {num(d.market.rows.filter(r=>(r.cap||0)>0).length)} 件、騰落率 {num(d.market.rows.filter(r=>r.change!=null).length)} 件。表示の件数は証券単位です。売買代金概算は株価 × 出来高で求めています。</p>
  <div className="linkset"><a href="https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt" target="_blank" rel="noreferrer">Nasdaq Trader <ExternalLink/></a><a href="https://github.com/zyhe16/top-us-stock-tickers" target="_blank" rel="noreferrer">市況データ <ExternalLink/></a><a href="https://www.nasdaq.com/legal" target="_blank" rel="noreferrer">利用条件 <ExternalLink/></a></div>
  {finance&&<><h3>全米財務　{num(finance.rows.length)} 銘柄 · {finance.axes.length} 指標</h3>
@@ -190,6 +190,7 @@ function FinancialRecord({r,u}:{r:Row,u:Universe}){
      <summary className="dict-row"><div>{a.label}<small>{a.group} · {a.unit}</small></div><b>{fmt(a,r.values[a.key])}</b></summary>
      <div className="definition">
        <code>{a.key}</code>
+       {supplementLabel(r,a.key)&&<p>† {supplementLabel(r,a.key)}</p>}
        <p>{a.method}</p><p><b>出典</b>　{a.source||'未確認'}</p>
        {r.values[a.key]==null?<p>欠損　{!data?.end?data?.note||'対応する決算期を確認できません。':'必要な数値がそろわないか、計算条件を満たしていません。'}</p>:
         <p>収録値　{r.values[a.key]} {a.unit}</p>}

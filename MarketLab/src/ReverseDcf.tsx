@@ -92,7 +92,7 @@ export default function ReverseDcf({row,data,ready,pick,close,detail,launch,draf
   const price=quote?.price??(quote?.live?null:quote?.dailyQuote?.price)??null
   const priceStamp=quote?.price!=null?quote.quoteSource+' · '+quote.quoteTime:price!=null?'保存終値 · '+quote?.dailyQuote?.day:'株価未取得'
   const original:Record<keyof Basis,number|null>={
-    price,sales:period?.sales??partialYear?.values.revenue_ttm_usd_m??null,
+    price,sales:period?.sales??(partialYear?.comparison?.y?.fields.includes('revenue_ttm_usd_m')?null:partialYear?.values.revenue_ttm_usd_m)??null,
     margin:period?.margin??partialYear?.values.operating_margin_pct??null,shares:bridge?.shares??null,
     netDebt:bridge?.debt!=null&&bridge.cash!=null?round(bridge.debt-bridge.cash):null,
     other:round((bridge?.securities??0)-(bridge?.otherClaims??0))

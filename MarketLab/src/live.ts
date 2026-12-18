@@ -4,7 +4,7 @@ import type {Benefit} from './Benefits'
 
 export const archive=location.protocol==='file:'||new URLSearchParams(location.search).get('archive')==='1'
 type Point=[number|null,number|null,number|null]
-type PriceRow={cap:number|null,issue:string|null,dcfIssue:string|null,basis?:Record<string,string>,values:Record<string,number|null>,market:Point,finance:Point,
+type PriceRow={cap:number|null,referenceCap?:{cap:number,day:string,source:string}|null,issue:string|null,dcfIssue:string|null,basis?:Record<string,string>,values:Record<string,number|null>,market:Point,finance:Point,
  screen?:Partial<Benefit>,model?:[number,string,string,number]}
 type Pricing={rows:Record<string,PriceRow>,marketPca:PCA|null,pca:PCA|null,checked:string}
 const coords=([projection_x,projection_y,projection_z]:Point=[null,null,null])=>({projection_x,projection_y,projection_z})
@@ -14,21 +14,28 @@ const multiples=['market_cap_usd_m','pe_trailing','psr_derived','pb_ratio','fcf_
 const missing=Object.fromEntries(multiples.map(k=>[k,null]))
 function merge(d:Dataset,f:Financials,p?:Pricing,error=''){
  const h={...f.network?.h},benefits=f.benefits?{...f.benefits}:undefined
- const rows=f.rows.map(r=>{
+ const rows=f.rows.map((r,i)=>{
    const t=r.ticker,x=p?.rows[t]
+   const reference=x?x.referenceCap:d.market.rows[i].referenceCap
    if(h[t])h[t]={...h[t],model:x?.model||undefined}
    if(benefits?.[t])benefits[t]={...benefits[t],...(x?.screen??{psr:null,gap:null,peer_psr:null,
      candidate:false,implied_3y:null,relative_z:null,cap_m:null})}
    const dcf=r.dcf&&(!x||x.issue)?{...r.dcf,shares:undefined}:x?.dcfIssue?{...r.dcf,debt:undefined,cash:undefined}:r.dcf
-   return {...r,dcf,...coords(x?.finance),values:{...r.values,...(x?.values??missing)}}
+   const values={...r.values,...(x?.values??missing)}
+   if(reference){
+     values.market_cap_usd_m=reference.cap/1e6
+     if(benefits?.[t])benefits[t].cap_m=values.market_cap_usd_m
+   }
+   return {...r,dcf,...coords(x?.finance),values}
  })
  const axes=f.axes.map(a=>multiples.includes(a.key)?{...a,count:rows.filter(r=>r.values[a.key]!=null).length,
     source:'株価・照合済み株数 / 通期実績・直近の現金と負債 / 同業再計算',
-    method:a.key==='market_cap_usd_m'?'株価 × 照合済み株数（百万米ドル）':a.method}:a)
+    method:a.key==='market_cap_usd_m'?'株価 × 照合済み株数（百万米ドル）。照合保留時は名簿・Stock Analysis の参考値。':a.method}:a)
  const marketRows=d.market.rows.map((r):Market=>{
-   const x=p?.rows[r.ticker]
-   return {...r,...coords(x?.market),live:true,checked:p?.checked,dcfIssue:x?.dcfIssue,basis:x?.basis,cap:x?.cap??null,
-     valuationIssue:x?x.issue:error||'評価を再計算中',capDay:x?.cap?r.quoteDay:null}
+   const x=p?.rows[r.ticker],reference=x?x.referenceCap:r.referenceCap
+   return {...r,...coords(x?.market),live:true,checked:p?.checked,dcfIssue:x?.dcfIssue,basis:x?.basis,
+     cap:x?.cap??reference?.cap??null,capDay:reference?.day??(x?.cap?r.quoteDay:null),
+     capReference:reference?.source,valuationIssue:x?x.issue:error||'評価を再計算中'}
  })
  return {...d,finance:{...f,rows,axes,benefits,pca:p?.pca??null,network:f.network?{...f.network,h}:undefined},
    market:{...d.market,pca:p?.marketPca??null,rows:marketRows}}

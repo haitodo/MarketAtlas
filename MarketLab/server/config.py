@@ -43,7 +43,7 @@ def policy(path=CONFIG):
             raise ValueError('CSV配信元が不正です。')
         check_url(url,'')
     for kind,fields in cfg.get('columns',{}).items():
-        if kind not in KINDS or not isinstance(fields,dict) or not all(isinstance(x,str) and x for x in fields.values()):
+        if kind not in (*KINDS, 'caps') or not isinstance(fields,dict) or not all(isinstance(x,str) and x for x in fields.values()):
             raise ValueError('CSV列名の設定が不正です。')
     folder=cfg.get('backupFolder')
     if folder is not None and (not isinstance(folder,str) or not Path(folder).is_absolute()):

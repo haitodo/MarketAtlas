@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState,type ReactNode} from 'react'
 import {ArrowUpRight,Building2,ChevronLeft,ChevronRight,ExternalLink,Table2,UsersRound,X} from 'lucide-react'
-import {compact,num,usd,type Financials,type FinanceRow,type Row} from './model'
+import {compact,num,usd,statementBasis,type Financials,type FinanceRow,type Row} from './model'
 import type {Financial} from './Network'
 import Overlay from './Overlay'
 import Payouts,{PayoutSummary} from './Payouts'
@@ -323,7 +323,14 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
      {[['市場',r.exchange],['国・地域',country(r.groups.country)],['IPO年',meta?.ipoYear||'—'],['時価総額',meta?.cap?usd(meta.cap):'—']].map(([key,val])=><div className="flexline" key={key}><span>{key}</span><b>{val}</b></div>)}
      {fin&&<><div className="flexline"><span>実績PER</span><b>{multiple(fin.values.pe_trailing)}</b></div>
       <div className="flexline"><span>PSR</span><b>{multiple(fin.values.psr_derived)}</b></div>
-      <small>市況 {meta?.capDay||'未取得'}{fin.end&&fin.form!=='10-Q'&&<span> · {fin.end}期</span>}</small>
+      <small>{meta?.capReference?'時価総額は '+meta.capReference+' の参考値':'市況'} {meta?.capDay||'未取得'}{fin.end&&fin.form!=='10-Q'&&<span> · {fin.end}期</span>}</small>
+      {fin.comparison&&<details><summary>† 比較表の決算補足</summary>
+        {Object.entries(fin.comparison).map(([k,item])=><div key={k}>
+          {k==='y'?'通期':'四半期'}　{statementBasis(item)}
+          <small>{item.fields.map(key=>data?.axes.find(a=>a.key===key)?.label).filter(Boolean).join('・')}</small>
+        </div>)}
+        <small>比較用の補足額は自動評価に使いません。</small>
+      </details>}
       {meta?.basis&&<details><summary>評価の基準日</summary>
        {([['株価',meta.basis.price,''],['名簿市況',meta.basis.directory,''],['通期',meta.basis.annual,meta.basis.annualUrl],
           [meta.basis.shareBasis==='estimate'?'株数（推計）':'株数',meta.basis.shares,meta.basis.shareUrl],['純負債',meta.basis.balance,meta.basis.balanceUrl]]).map(([k,d,url])=>
@@ -339,6 +346,7 @@ export default function Company({r,p,fin,data,comparison,settings,universe,list,
     {end!=null&&Date.parse(data?.asOf??'')-time(end)*86400000>548*86400000&&<small className="warn">最後の測定日は基準日の18カ月以上前です。</small>}
     {hasStaff&&<StaffComparison company={fin} group={group}/>}
     <div className="cp-links">
+     {meta?.capReference==='Stock Analysis'&&<a href={'https://stockanalysis.com/stocks/'+r.ticker.toLowerCase()+'/'} target="_blank" rel="noreferrer">時価総額の出典 <ExternalLink size={11}/></a>}
      {fin?.secWaiting&&<a className="warn" href={fin.secWaiting.url} target="_blank" rel="noreferrer">SEC 数値待ち · {fin.secWaiting.form} {fin.secWaiting.filed} <ExternalLink size={11}/></a>}
      {latest&&latest.currency===currency&&<a href={latest.url} target="_blank" rel="noreferrer">
       {periods[freq]}更新 · {latest.form} {latest.filed}

@@ -15,7 +15,8 @@ uv run --python 3.14 --with-requirements requirements.txt python -m unittest dis
 起動・配信元・保留基準・復元については [運用手順](../OPERATIONS.md) を参照。
 
 - Windows では `Start.cmd --maintain` でブラウザーなしの定期実行が可能。実行中のサーバーがある場合はフォルダーの一致を確認してから処理を委譲する。サーバー開始時にはDBを点検し、破損時は整合性と読み込みの検査に通過した復元点を利用する。
-- `POST /api/import?kind=quotes` などでUTF-8のCSVを送る。対象は directory、quotes、earnings、estimates で、X-MarketAtlas は import。GET /api/template?kind=quotes でひな形、GET /api/history?ticker=AAPL で保存した日足・決算・予想・月別指標を返す。価格の一括取得・検査・保存は operations に集約した。GET /api/quotes は照会のみ。
+- `POST /api/import?kind=quotes` などでUTF-8のCSVを送る。対象は directory、quotes、earnings、estimates、caps（参考時価総額の手動補充）で、X-MarketAtlas は import。GET /api/template?kind=quotes でひな形、GET /api/history?ticker=AAPL で保存した日足・決算・予想・月別指標を返す。価格の一括取得・検査・保存は operations に集約した。GET /api/quotes は照会のみ。
+- 名簿のオンライン更新時には ECB・BIS の為替と、時価総額のない銘柄の Stock Analysis 公開値も補充する。`comparison.py` が追加した決算の金額は `comparison` に、株数照合が保留中の参考時価総額は `referenceCap` に根拠を記録する。[補完の条件](../OPERATIONS.md#決算と時価総額の補完)
 - `POST /api/settings` で atlas.v1. の設定差分を保存。X-MarketAtlas は settings。サーバーの設定は新しいタブのデータ読込時に反映される。バックアップの運用試験は server/test_resilience.py と tests/operations.mjs を参照。
 
 - `GET /api/operations` は一括処理の進捗、結果、更新目安、保存世代を返す。`POST /api/operations?action=all` は名簿、株価、決算、予想を順に実行する。`due` は期限が来たものだけを実行する。個別処理と `stop` にも対応する。
@@ -26,7 +27,7 @@ uv run --python 3.14 --with-requirements requirements.txt python -m unittest dis
 ## SEC更新
 
 - `GET /api/earnings` で保存状況と進捗を取得する。`POST /api/earnings?action=start` で全件確認し、`pause` と `resume` で一時停止・再開する。更新操作には `X-MarketAtlas: earnings` ヘッダーが必要。`focus` は優先銘柄を指定する任意のパラメーター。起動時の一括更新が有効で確認期限に達した場合にも決算を照会する。
-- `sec_feed.py` は data.sec.gov のみを使い、全ワーカー合計でリクエストの開始を180ミリ秒以上空ける。403・429は停止、接続障害と5xxは間隔を空けて最大3回試行する。`sec_sync.py` で提出番号と取得済みの数値を保存し、発行体が異なるデータや確認済みの同一提出の再取得を防ぐ。
+- `sec_feed.py` は data.sec.gov のみを使い、全ワーカー合計でリクエストの開始を180ミリ秒以上空ける。403・429は停止、接続障害と5xxは間隔を空けて最大3回試行する。`sec_sync.py` で発行体別に提出番号と取得済みの数値を保存する。通期と四半期の数値待ちを別々に判定し、売上高・純利益の一部しか届いていない提出は7日間再確認する。訂正報告書の一部項目のみの訂正は再確認の対象外。
 - `sec_facts.py` で実際の提出日・決算期・通貨を照合し、累計の差額には同一会計基準・タグ・期首を要求する。`sec_model.py` で原版から再計算する。`GET /api/dataset` は最新の反映済み全体、`GET /api/earnings/results` は画面更新用の累積差分を返す。
 - `pnpm run build` 後の `pnpm run test:earnings` は一時保存先と模擬SEC応答でWindowsのブラウザー操作を確認する。通常のSEC更新ファイルには触れない。
 

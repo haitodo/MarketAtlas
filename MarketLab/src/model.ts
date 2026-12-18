@@ -15,13 +15,24 @@ export type Market={ticker:string,name:string,exchange:string|null,sector:string
 export type Metric={metric_id:string,definition_ja:string,unit:string,status:string,layer:string,kind:string,snapshot_non_null:number|null,primary_view:string,formula_review:boolean,calculation_or_rule?:string,finance_count?:number,finance_method?:string,finance_source?:string,finance_status?:'reported'|'derived'|'macro'|'pending'|'category'}
 export type PCA={variance:number[],features:string[],loadings:number[][],count?:number}
 type SecFiling={filed:string,form:string,url:string}
+type Supplement={end:string,currency:string,fields:string[],rate?:number,source?:string}
+type Comparison=Partial<Record<'y'|'q',Supplement>>
 export type FinanceRow={ticker:string,cik:string|null,issuer:string|null,end:string|null,filed:string|null,form:string|null,url:string|null,note:string,values:Record<string,number|null>,projection_x:number|null,projection_y:number|null,projection_z:number|null,dcf?:import('./dcf').Bridge,
- sec?:Partial<Record<'q'|'y'|'s',SecFiling&{end:string,currency:string,eps:number|null}>>,secWaiting?:SecFiling}
+ comparison?:Comparison,sec?:Partial<Record<'q'|'y'|'s',SecFiling&{end:string,currency:string,eps:number|null}>>,secWaiting?:SecFiling}
 export type FAxis={key:string,label:string,unit:string,count:number,method:string,source:string,group:string}
 export type Financials={asOf:string,secVersion?:string,notes:string,rows:FinanceRow[],axes:FAxis[],pca:PCA|null,estimates?:import('./growthModel').Estimates,benefits?:Record<string,import('./Benefits').Benefit>,reviews?:Record<string,import('./Evidence').Review>,network?:import('./Network').GraphData,profiles?:Record<string,import('./Company').Profile>,leadership?:LeadershipData,culture?:CultureData}
 export type Dataset={seed:Seed[],market:{meta:{source:string,url:string,observed:string,asOf:string|null,notes:string,financeIssue?:string,[key:string]:any},rows:Market[],pca?:PCA|null},pca:PCA|null,sbi:Sbi[],metrics:Metric[],finance?:Financials,outlook?:import('./outlookModel').OutlookSnapshot,context?:import('./ContextPanel').ContextData}
 export type Axis={key:string,label:string,format:(n:number)=>string,log?:boolean,unit?:string,bound?:number,group?:string,method?:string,source?:string,count?:number}
-export type Row={id:string,ticker:string,name:string,exchange:string,values:Record<string,number|null>,groups:Record<Group,string>,sbi?:Sbi,seed?:Seed,market?:Market,finance?:FinanceRow,barrier?:Barrier,search:string,listing:string,leaders?:Leader[]}
+export type Row={id:string,ticker:string,name:string,exchange:string,values:Record<string,number|null>,groups:Record<Group,string>,sbi?:Sbi,seed?:Seed,market?:Market,finance?:FinanceRow,comparison?:Comparison,barrier?:Barrier,search:string,listing:string,leaders?:Leader[]}
+export function statementBasis(item:Supplement){
+ return item.end+'期の決算履歴'+(item.rate?' · '+item.source+' 期間平均で換算（1 '+item.currency+' = '+num(item.rate,9)+' USD）':'（米ドル）')
+}
+export function supplementLabel(row:Row,key:string){
+ const m=row.market
+ if((key==='cap'||key==='market_cap_usd_m')&&m?.capReference)return m.capReference+' · '+m.capDay+' の参考値（自動評価の対象外）'
+ const item=row.comparison?.[key==='q_sales'?'q':'y']
+ return item?.fields.includes(key)?statementBasis(item):undefined
+}
 export type Brush=Record<string,[number,number]>
 export const palette=['#52d9be','#68a8fa','#b9a0fa','#f3bb6c','#69cfef','#e98897','#9bd781','#e49dd9','#95abc3','#9b92fc','#e99769','#61bfa8','#8893a8']
 export const pos='#4dd8b6',neg='#ff8595'
@@ -135,7 +146,7 @@ function extract(data:Dataset,scope:Scope,financial:FAxis[]){
  const sbiMap=new Map(stocks.map(r=>[r.ticker,r])),seedMap=new Map(data.seed.map(r=>[r.ticker,r]))
  const pub=new Map(data.market.rows.map(r=>[r.ticker,r]))
  const issuers=new Map(data.finance?.rows.map(r=>[r.ticker,r.cik]))
- const sbiValues=scope==='sbi'?new Map(data.finance?.rows.map(r=>[r.ticker,r.values])):undefined
+ const sbiValues=scope==='sbi'?new Map(data.finance?.rows.map(r=>[r.ticker,r])):undefined
  const counts=new Map<string,number>()
  data.market.rows.forEach(r=>counts.set(r.ticker,(counts.get(r.ticker)||0)+1))
  const finance=scope==='finance',universe=scope==='market'||finance
@@ -148,7 +159,7 @@ function extract(data:Dataset,scope:Scope,financial:FAxis[]){
    // A financial snapshot uses the exact same listing row as its market quote.
    // Refuse to join a mismatched dataset by array position.
    const record=universe?data.finance?.rows[i]:undefined
-   const fin=record?.ticker===t?record:undefined
+   const fin=record?.ticker===t?record:m?sbiValues?.get(t):undefined
    const f=scope==='seed'?obj as Seed:universe&&!shared||multi||counts.get(t)!>1?undefined:seedMap.get(t)
    const name=scope==='seed'?f!.name_ja:scope==='sbi'?s!.name_raw:m!.name
    const rawMarket=scope==='seed'?f!.exchange:scope==='sbi'?s!.market_raw:m!.exchange
@@ -162,9 +173,9 @@ function extract(data:Dataset,scope:Scope,financial:FAxis[]){
      factors.forEach(([key],j)=>{v[key]=barrier?.points?.[j]??null})
      for(const k of ['cap','price','volume','change','projection_x','projection_y','projection_z']) v[k]=value(m?.[k])
      v.turnover=v.volume!=null&&v.price!=null?v.volume*v.price:null
-     v.rotation=v.cap!=null&&v.cap>0&&v.turnover!=null?100*v.turnover/v.cap:null
+     v.rotation=!m?.capReference&&v.cap!=null&&v.cap>0&&v.turnover!=null?100*v.turnover/v.cap:null
      // Only unambiguous SBI/market ticker matches have a market record.
-     const values=fin?.values??(m?sbiValues?.get(t):undefined)
+     const values=fin?.values
      for(const a of financial)v[a.key]=value(values?.[a.key])
      if(finance){
        for(const k of ['projection_x','projection_y','projection_z'] as const)v[k]=value(fin?.[k])
@@ -197,7 +208,7 @@ function extract(data:Dataset,scope:Scope,financial:FAxis[]){
    const id=universe?'us:'+t+(shared?'':'#'+(fin?.cik??'unverified'))+((counts.get(t)??0)>1?'@'+i:''):scope==='seed'?f!.seed_id:s!.row_id
    const cik=m&&(universe?fin?.cik:issuers.get(t))
    const leaders=cik?data.finance?.leadership?.byCik[cik]:undefined
-   return {id,ticker:t,name,exchange,values:v,groups,sbi:s,market:m,finance:finance?fin:undefined,barrier,seed:f,listing,leaders,search:[t,name,s?.name_raw,f?.name_en,f?.name_ja,m?.industry,m?.name,fin?.issuer,fin?.cik,...(leaders||[]).map(leaderNames)].filter(Boolean).join(' ').normalize('NFKC').toLowerCase()}
+   return {id,ticker:t,name,exchange,values:v,groups,sbi:s,market:m,finance:finance?fin:undefined,comparison:fin?.comparison,barrier,seed:f,listing,leaders,search:[t,name,s?.name_raw,f?.name_en,f?.name_ja,m?.industry,m?.name,fin?.issuer,fin?.cik,...(leaders||[]).map(leaderNames)].filter(Boolean).join(' ').normalize('NFKC').toLowerCase()}
  })
 }
 const benefitAxes=[
@@ -297,12 +308,14 @@ export function search(rows:Row[],q:string){
 export function download(items:Row[],axes:Axis[],scope:Scope){
  const finance=scope==='finance'
  const meta=finance?['cik','issuer','period_end','filed','form','source_url','note','finance_count']:[]
- const lines=[['row_id','ticker','name','exchange','SBI_記号照合','sector','theme','出典区分',...meta,...(scope==='seed'?[]:['quote_time','change_period','base_date','base_close']),...axes.map(a=>a.key)],...items.map(r=>{
+ const extra=scope!=='seed'&&items.some(r=>r.market?.live)
+ const lines=[['row_id','ticker','name','exchange','SBI_記号照合','sector','theme','出典区分',...meta,...(scope==='seed'?[]:['quote_time','change_period','base_date','base_close']),...(extra?['cap_day','cap_reference','statement_supplements']:[]),...axes.map(a=>a.key)],...items.map(r=>{
    const f=r.finance
    return [r.id,r.ticker,r.name,r.exchange,r.listing,r.groups.sector,r.groups.theme,
      scope==='seed'?'旧調査・未検証':finance?'全米財務・市況':'銘柄照合・補足資料',
      ...(finance?[f?.cik,f?.issuer,f?.end,f?.filed,f?.form,f?.url,f?.note,financeDataCount(f,axes)]:[]),
      ...(scope==='seed'?[]:[r.market?.quoteTime,r.market?.period,r.market?.base?.[0],r.market?.base?.[1]]),
+      ...(extra?[r.market?.capDay,r.market?.capReference,r.comparison&&JSON.stringify(r.comparison)]:[]),
      ...axes.map(a=>r.values[a.key])]
  })]
  saveCSV(lines,'market-atlas-'+scope+'.csv')

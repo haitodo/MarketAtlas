@@ -67,11 +67,13 @@ def nasdaq_market(traded,today):
 def unchanged_ids(previous, stocks):
     # Never attach the previous issuer to an IPO, a renamed company or a
     # reused symbol while the official correspondence table is unavailable.
-    def identity(s):
-        return (s['ticker'],s['name'],s['kind'])
     ids = {r['ticker']:r['cik'] for r in previous['finance']['rows'] if r.get('cik')}
     known = {identity(s):ids[s['ticker']] for s in previous['market']['rows'] if s['ticker'] in ids}
     return {s['ticker']:known[identity(s)] for s in stocks if identity(s) in known}
+
+
+def identity(stock):
+    return stock['ticker'], stock['name'], stock['kind']
 
 
 def fetch_directory(previous):
@@ -153,6 +155,12 @@ def overlay(base, directory):
         stock = dict(item, refreshedListing=True)
         source = None
         if cik and old_refs.get(t,{}).get('cik')==cik:
+            source = t
+            same.add(t)
+        elif (not cik and t in old_refs and not old_refs[t]['cik']
+              and identity(stock) == identity(old_stocks[t])):
+            # Banks filing with the FDIC may never have an SEC CIK. Keep
+            # their own reports, with the SEC/valuation hold still in place.
             source = t
             same.add(t)
         elif cik and len(old_symbols[cik])==by_cik[cik]==1:

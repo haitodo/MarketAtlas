@@ -27,7 +27,7 @@ const date=(n:number)=>String(n).replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3')
 export function operatingPeriods(r:Row,data:Financials){
   const series=data.network?.h[r.ticker]?.q??[]
   const v=r.values,end=r.finance?.end
-  const sales=v.revenue_ttm_usd_m,margin=v.operating_margin_pct
+  const sales=r.comparison?.y?.fields.includes('revenue_ttm_usd_m')?null:v.revenue_ttm_usd_m,margin=v.operating_margin_pct
   const annual:Period|null=end&&sales!=null&&sales>0&&margin!=null?{sales,margin,end}:null
   function sumFour(q:typeof series):Period|null{
     if(q.length!==4||!q.every(([d,s,op],i)=>{

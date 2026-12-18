@@ -22,7 +22,7 @@ export function annualWindow(data:Financials,ref:FinanceRow){
   if(!ref.end||ref.form==='10-Q')return
   const end=Number(ref.end.replace('-',''))
   const local=data.profiles?.[ref.ticker]?.y
-  const usd=ref.values.revenue_ttm_usd_m
+  const usd=ref.comparison?.y?.fields.includes('revenue_ttm_usd_m')?null:ref.values.revenue_ttm_usd_m
   const series=usd!=null?data.network?.h[ref.ticker]?.y:local?.periods
   if(!series||usd==null&&(!local||local.currency==='USD'))return
   if(series.length<4)return

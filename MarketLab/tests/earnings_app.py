@@ -56,6 +56,8 @@ def main():
                 return {t:dict(price=120,volume=80,stamp=1797368401,day=date.today().isoformat(),
                                bases={'day':['2026-12-14',110]}) for t in batch}
             with patch('server.listings.fetch_directory',side_effect=updated_directory), \
+                 patch('server.operations.fx.refresh',side_effect=lambda rates,*_:(rates,'')), \
+                 patch('server.operations.market_caps.collect',side_effect=lambda stocks,ids,caps,*_:(caps,'')), \
                  patch('server.operations.fetch_quotes',side_effect=prices), \
                  patch('server.quotes.chart',side_effect=OSError('offline')), \
                  patch('server.quality.quotes.BATCH',6000):

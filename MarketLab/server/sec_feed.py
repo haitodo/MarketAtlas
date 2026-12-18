@@ -83,6 +83,10 @@ def issuers(data):
         for freq in ('y', 'q', 's'):
             days = [s[-1][0] for s in [chart.get(freq), profile.get(freq, {}).get('periods')] if s]
             last = date.fromisoformat(str(max(days))).isoformat() if days else ''
+            # A historical chart can already include this period even though
+            # the cross-section has only a 10-Q and no annual statement.
+            if freq == 'y' and ref.get('form') in (None, '10-Q'):
+                last = ''
             item['ends'][freq] = min(item['ends'].get(freq, last), last)
     return targets, missing
 
@@ -138,10 +142,26 @@ def filings(client, cik, target, base):
 def waiting_for(selected, reports):
     # An 8-K can consist of an XBRL cover page plus untagged exhibits. A
     # periodic filing may also appear in submissions before Company Facts.
-    covered = {r['acc'] for r in reports}
-    latest = max((r['filed'] for r in reports if r['form'] in REGULAR), default='')
-    waiting = [[filed, form, acc] for acc, (filed, form, _) in selected.items()
-               if acc not in covered and filed > latest and form in REGULAR | {'8-K'}]
+    # A derived Q4 alone does not cover a 10-K. A newer quarterly
+    # statement also cannot close a pending full year (or vice versa).
+    covered = set()
+    latest = {'y':'', 'q':'', '8-K':''}
+    for r in reports:
+        form = r['form'].removesuffix('/A')
+        if form in REGULAR:
+            freq = 'q' if form == '10-Q' else 'y'
+            if r['freq'] != freq:
+                continue
+            latest[freq] = max(latest[freq], r['filed'])
+            latest['8-K'] = max(latest['8-K'], r['filed'])
+        covered.add(r['acc'])
+    waiting = []
+    for acc, (filed, form, _) in selected.items():
+        if acc in covered or form not in REGULAR | {'8-K'}:
+            continue
+        freq = 'y' if form in ANNUAL else 'q' if form == '10-Q' else '8-K'
+        if filed > latest[freq]:
+            waiting.append([filed, form, acc])
     return sorted(waiting, reverse=True)[:1]
 
 
@@ -151,12 +171,16 @@ def check(client, cik, target, base, previous):
     if not selected:
         return previous or {}
     if previous and selected == previous.get('filings') and not previous.get('waiting'):
-        # Recheck recent foreign filings and amendments whose financial tags
-        # may not yet be present, without re-fetching years of cover-only 8-Ks.
+        # A newly published filing sometimes has income tags before revenue
+        # or vice versa. Retry incomplete recent statements for a week.
         covered = {r['acc'] for r in previous.get('reports', [])}
         recent = (date.today()-timedelta(days=7)).isoformat()
-        if not any(acc not in covered and filed >= recent and (form.startswith('6-K') or form.endswith('/A'))
-                   for acc, (filed, form, _) in selected.items()):
+        # Amendments frequently restate just one amount by design.
+        incomplete = any(r['filed'] >= recent and not r['form'].endswith('/A')
+                         and not {'sales','net'} <= r['current'].keys()
+                         for r in previous.get('reports', []))
+        if not incomplete and not any(acc not in covered and filed >= recent and
+                (form.startswith('6-K') or form.endswith('/A')) for acc, (filed, form, _) in selected.items()):
             return previous
     try:
         doc = client.get(f'api/xbrl/companyfacts/CIK{cik}.json')
@@ -172,9 +196,24 @@ def check(client, cik, target, base, previous):
     for r in reports:
         key=(r['acc'],r['freq'],r['end'],r['currency'])
         old=merged.get(key)
-        if old and old.get('source')!='CSV' and not old['current'].keys()<=r['current'].keys():
-            # Same accession, possibly incomplete response. Amendments have their own accession.
-            continue
+        if old and old.get('source')!='CSV':
+            # An incomplete re-fetch can add a field while omitting a
+            # different one. Require the very same filing and taxonomy.
+            if any(old.get(k) != r.get(k) for k in ('filed','form','ifrs')):
+                continue
+            for name in ('current','prior'):
+                a,b = old[name],r[name]
+                if name=='prior' and (old.get('prev'),old.get('priorAcc')) != (r.get('prev'),r.get('priorAcc')):
+                    if not b:
+                        r.update(prior=a, prev=old.get('prev'), priorAcc=old.get('priorAcc'))
+                    continue
+                if any(a[k] != b[k] for k in a.keys() & b.keys()):
+                    r[name] = a
+                    continue
+                combined = a | b
+                if 'cfo' in combined and 'capex' in combined and combined['cfo'][2:] != combined['capex'][2:]:
+                    combined.pop('capex' if 'cfo' in a else 'cfo')
+                r[name] = combined
         merged[key]=r
     reports = list(merged.values())
     return dict(filings=selected, reports=reports, waiting=waiting_for(selected, reports))

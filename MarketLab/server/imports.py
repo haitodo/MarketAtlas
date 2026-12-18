@@ -12,6 +12,7 @@ from .sec_feed import ACCESSION, REGULAR
 LIMIT=32_000_000
 COLUMNS={
     'directory':'ticker,cik,name,kind,exchange,sector,industry,price,cap,day,country',
+    'caps':'ticker,cik,day,currency,cap',
     'quotes':'ticker,cik,day,close,volume,open,high,low',
     'earnings':'ticker,cik,end,filed,form,accession,frequency,currency,sales,op,net,cfo,capex,cash,debt,shares,equity,repurchase,dividend',
     'estimates':'ticker,cik,observed,currency,year_ago,current,next,current_n,next_n,period_end',
@@ -68,7 +69,7 @@ def parse(kind,blob,view,today=None):
                 cik=cik.zfill(10)
             if kind!='directory' and t!='^GSPC' and (not cik or view.ids.get(t)!=cik):
                 raise ValueError('名簿にない記号またはCIK不一致です。')
-            if kind in ('directory','estimates') and t in doc:
+            if kind in ('directory','estimates','caps') and t in doc:
                 raise ValueError('銘柄が重複しています。')
             if kind in ('directory','quotes'):
                 day=iso(r['day'],today)
@@ -80,6 +81,14 @@ def parse(kind,blob,view,today=None):
                          cap=number(r['cap'],True),volume=None,change=None,ipoYear=None,sp500=None,matched=True)
                 row.update({k:r[k] or None for k in ('industry','sector','exchange','country')})
                 doc[t]=(row,cik)
+            elif kind=='caps':
+                from .valuation import MAX_AGE, expired
+                day=iso(r['day'],today)
+                cap=number(r['cap'],True)
+                if (r['currency']!='USD' or not cap or cap>=1e15
+                        or expired(day,MAX_AGE['directory'],today)):
+                    raise ValueError('参考時価総額の基準日・通貨・金額を確認してください。')
+                doc[t]=dict(cik=cik,day=day,cap=cap,source='CSV')
             elif kind=='quotes':
                 close=number(r['close'],True)
                 vol=number(r['volume'],True)
